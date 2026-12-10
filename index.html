@@ -19,7 +19,7 @@
   <div id="app"></div>
 
   <script>
-    const STORAGE_KEY = 'madrasa_erp_v10_attendance_notifications';
+    const STORAGE_KEY = 'madrasa_erp_v11_monthly_fee_ledger_apr2026';
 
     const I18N = {
       ml: {
@@ -72,8 +72,14 @@
         confirmDeleteMsg: 'എന്ന വിദ്യാർത്ഥിയുടെ വിവരങ്ങൾ സ്ഥിരമായി ഡിലീറ്റ് ചെയ്യണമെന്ന് ഉറപ്പാണോ?',
         confirmDeleteBtn: 'അതെ, ഡിലീറ്റ് ചെയ്യുക',
         toastDeleted: 'വിദ്യാർത്ഥിയുടെ വിവരങ്ങൾ നീക്കം ചെയ്തു!',
-        feesTitle: 'ഫീസ് കളക്ഷൻ, മദ്രസ രസീത് നമ്പർ & PDF റിപ്പോർട്ടുകൾ',
-        feesSub: 'ഫീസ് അടച്ച തീയതിയും മദ്രസ രസീത് നമ്പറും രേഖപ്പെടുത്താം; അടച്ചവരുടെയും ബാക്കിയുള്ളവരുടെയും ലിസ്റ്റ് PDF ആയി ഡൗൺലോഡ് ചെയ്യാം.',
+        feesTitle: 'മാസം തിരിച്ചുള്ള ഫീസ് രജിസ്റ്റർ, മദ്രസ രസീത് നമ്പർ & PDF (2026 ഏപ്രിൽ മുതൽ)',
+        feesSub: 'ഓരോ മാസത്തെയും (2026 ഏപ്രിൽ മുതൽ) ഫീസ് അടച്ച തീയതിയും മദ്രസ രസീത് നമ്പറും രേഖപ്പെടുത്താനും, മുൻ മാസങ്ങളിലെ മുഴുവൻ ഫീസ് ഹിസ്റ്ററി കാണാനും സാധിക്കും.',
+        selectFeeMonth: 'മാസം തിരഞ്ഞെടുക്കുക (Select Month):',
+        viewFeeCardBtn: '📒 ഫീസ് ഹിസ്റ്ററി (Apr 2026–)',
+        downloadLedgerPdfBtn: '📄 Fee Card PDF',
+        modalLedgerTitle: '📒 വിദ്യാർത്ഥിയുടെ മാസം തിരിച്ചുള്ള ഫീസ് രജിസ്റ്റർ (2026 ഏപ്രിൽ മുതൽ)',
+        modalLedgerSub: 'ഓരോ മാസത്തിനും നേരെയുള്ള ബട്ടൺ അമർത്തി അന്ന് അടച്ച തീയതിയും രസീത് നമ്പറും രേഖപ്പെടുത്താം:',
+        paidMonthsCount: 'അടച്ച മാസങ്ങൾ',
         downloadPaidPdfBtn: '📥 ഫീസ് അടച്ചവരുടെ ലിസ്റ്റ് (PDF)',
         downloadPendingPdfBtn: '📥 ബാലൻസ് ഉള്ളവരുടെ ലിസ്റ്റ് (PDF)',
         paidBadge: 'അടച്ചു (Paid)',
@@ -208,8 +214,14 @@
         confirmDeleteMsg: 'Are you sure you want to permanently delete this student record?',
         confirmDeleteBtn: 'Yes, Delete Permanently',
         toastDeleted: 'Student record deleted!',
-        feesTitle: 'Fee Collection, Madrasa Receipt No & PDF Reports',
-        feesSub: 'Record exact payment dates & Madrasa receipt numbers, and export Paid or Pending lists as PDF.',
+        feesTitle: 'Month-Wise Fee Register, Madrasa Receipt No & PDF (From Apr 2026)',
+        feesSub: 'Record exact payment dates and Madrasa receipt numbers for every month from April 2026 onwards and view complete student fee ledgers.',
+        selectFeeMonth: 'Select Month:',
+        viewFeeCardBtn: '📒 Fee Ledger (Apr 2026–)',
+        downloadLedgerPdfBtn: '📄 Fee Card PDF',
+        modalLedgerTitle: '📒 Student Month-Wise Fee Ledger (From April 2026)',
+        modalLedgerSub: 'Click any month below to record or edit the exact payment date and Madrasa receipt number:',
+        paidMonthsCount: 'Months Paid',
         downloadPaidPdfBtn: '📥 Paid Students List (PDF)',
         downloadPendingPdfBtn: '📥 Pending Balance List (PDF)',
         paidBadge: 'Paid',
@@ -393,6 +405,65 @@
     };
 
     const CLASSES = ['Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5', 'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10', '+1', '+2'];
+    const FEE_MONTHS = [
+      { key: '2026-04', ml: '2026 ഏപ്രിൽ (Apr 2026)', en: 'April 2026' },
+      { key: '2026-05', ml: '2026 മെയ് (May 2026)', en: 'May 2026' },
+      { key: '2026-06', ml: '2026 ജൂൺ (Jun 2026)', en: 'June 2026' },
+      { key: '2026-07', ml: '2026 ജൂലൈ (Jul 2026)', en: 'July 2026' },
+      { key: '2026-08', ml: '2026 ഓഗസ്റ്റ് (Aug 2026)', en: 'August 2026' },
+      { key: '2026-09', ml: '2026 സെപ്റ്റംബർ (Sep 2026)', en: 'September 2026' },
+      { key: '2026-10', ml: '2026 ഒക്ടോബർ (Oct 2026)', en: 'October 2026' },
+      { key: '2026-11', ml: '2026 നവംബർ (Nov 2026)', en: 'November 2026' },
+      { key: '2026-12', ml: '2026 ഡിസംബർ (Dec 2026)', en: 'December 2026' },
+      { key: '2027-01', ml: '2027 ജനുവരി (Jan 2027)', en: 'January 2027' },
+      { key: '2027-02', ml: '2027 ഫെബ്രുവരി (Feb 2027)', en: 'February 2027' },
+      { key: '2027-03', ml: '2027 മാർച്ച് (Mar 2027)', en: 'March 2027' }
+    ];
+
+    function ensureFeeLedger(s) {
+      if (!s.feeLedger) {
+        s.feeLedger = {};
+        // Seed April 2026 to Nov 2026 sample history so user sees how past months look
+        const pastMonths = [
+          { key: '2026-04', date: '2026-04-06', rcp: 'RCP-101' },
+          { key: '2026-05', date: '2026-05-05', rcp: 'RCP-142' },
+          { key: '2026-06', date: '2026-06-07', rcp: 'RCP-189' },
+          { key: '2026-07', date: '2026-07-04', rcp: 'RCP-225' },
+          { key: '2026-08', date: '2026-08-06', rcp: 'RCP-268' },
+          { key: '2026-09', date: '2026-09-05', rcp: 'RCP-310' },
+          { key: '2026-10', date: '2026-10-08', rcp: 'RCP-354' },
+          { key: '2026-11', date: '2026-11-05', rcp: 'RCP-388' }
+        ];
+        pastMonths.forEach((pm, idx) => {
+          s.feeLedger[pm.key] = {
+            paid: true,
+            date: pm.date,
+            receiptNo: `${pm.rcp}/${s.admNo.split('-')[1] || idx+1}`,
+            amount: s.feeAmount
+          };
+        });
+        if (s.feePaid) {
+          s.feeLedger['2026-12'] = {
+            paid: true,
+            date: s.paidDate || '2026-12-05',
+            receiptNo: s.receiptNo || 'RCP-401',
+            amount: s.feeAmount
+          };
+        }
+      }
+      return s.feeLedger;
+    }
+
+    function getMonthRecord(s, monthKey) {
+      const ledger = ensureFeeLedger(s);
+      return ledger[monthKey] || { paid: false, date: '', receiptNo: '', amount: s.feeAmount };
+    }
+
+    function monthLabel(monthKey) {
+      const m = FEE_MONTHS.find(x => x.key === monthKey);
+      if (!m) return monthKey;
+      return state.lang === 'en' ? m.en : m.ml;
+    }
 
     function loadState() {
       try {
@@ -436,7 +507,10 @@
       searchQuery: '',
       editingStudent: null,
       deletingStudent: null,
+      selectedFeeMonth: '2026-12',
+      ledgerModalStudentId: null,
       paymentModalStudent: null,
+      paymentMonthKey: '2026-12',
       waModalData: null, // { phone, studentName, parentName, text }
       showAddStudent: false,
       showEditMadrasa: false,
@@ -553,19 +627,23 @@ Your child *${s.name}* (${s.cls}, Adm: ${s.admNo}) has arrived and is marked *PR
       generatePdfFromHtml(html, `Attendance_Report_${ui.classFilter}.pdf`, false);
     }
 
-    function openFeeReminderModal(studentId) {
+    function openFeeReminderModal(studentId, monthKey = null) {
       const s = state.students.find(x => x.id === studentId);
       if (!s) return;
+      const mKey = monthKey || ui.selectedFeeMonth || '2026-12';
+      const mName = monthLabel(mKey);
+      const rec = getMonthRecord(s, mKey);
+      const amt = rec.amount || s.feeAmount;
       const defaultMsg = state.lang === 'en'
         ? `Assalamu Alaikum *${s.parent}*,
 
-This is a kind reminder from *${state.madrasa.nameEn}* regarding the monthly fee (₹${s.feeAmount}) for *${s.name}* (${s.cls}, Adm: ${s.admNo}).
+This is a kind reminder from *${state.madrasa.nameEn}* regarding the monthly fee for *${mName}* (₹${amt}) for *${s.name}* (${s.cls}, Adm: ${s.admNo}).
 
 Please arrange the payment at your earliest convenience.
 - Madrasa Office (${state.madrasa.phone})`
         : `അസ്സലാമു അലൈക്കും *${s.parent}*,
 
-*${state.madrasa.nameMl}* - ൽ പഠിക്കുന്ന *${s.name}* (${s.cls}, Adm: ${s.admNo}) എന്ന വിദ്യാർത്ഥിയുടെ ഈ മാസത്തെ മദ്റസ ഫീസ് (₹${s.feeAmount}) അടയ്ക്കാനുള്ള ഓർമ്മപ്പെടുത്തലാണ്.
+*${state.madrasa.nameMl}* - ൽ പഠിക്കുന്ന *${s.name}* (${s.cls}, Adm: ${s.admNo}) എന്ന വിദ്യാർത്ഥിയുടെ *${mName}* മാസത്തെ മദ്റസ ഫീസ് (₹${amt}) അടയ്ക്കാനുള്ള ഓർമ്മപ്പെടുത്തലാണ്.
 
 ദയവായി ഫീസ് അടച്ച് സഹകരിക്കുക.
 - മദ്റസ ഓഫീസ് (${state.madrasa.phone})`;
@@ -737,21 +815,27 @@ Click below to download the PDF Progress Card and log Daily Salah for *${s.name}
 
     function downloadFeesPDF(type) {
       const isPaid = type === 'paid';
-      const list = state.students.filter(s => s.feePaid === isPaid);
-      const totalAmt = list.reduce((sum, s) => sum + (Number(s.feeAmount) || 0), 0);
-      const title = isPaid ? 'FEE PAID STUDENTS LIST (ഫീസ് അടച്ചവരുടെ പട്ടിക)' : 'FEE PENDING BALANCE LIST (ഫീസ് അടയ്ക്കാൻ ബാക്കിയുള്ളവരുടെ പട്ടിക)';
+      const mKey = ui.selectedFeeMonth || '2026-12';
+      const mName = monthLabel(mKey);
+      const list = state.students.filter(s => getMonthRecord(s, mKey).paid === isPaid);
+      const totalAmt = list.reduce((sum, s) => sum + (Number(getMonthRecord(s, mKey).amount || s.feeAmount) || 0), 0);
+      const title = isPaid
+        ? `FEE PAID LIST — ${mName} (ഫീസ് അടച്ചവരുടെ പട്ടിക)`
+        : `FEE PENDING BALANCE LIST — ${mName} (ഫീസ് ബാക്കിയുള്ളവരുടെ പട്ടിക)`;
 
-      const rows = list.map((s, i) => `
+      const rows = list.map((s, i) => {
+        const rec = getMonthRecord(s, mKey);
+        return `
         <tr>
           <td style="border:1px solid #cbd5e1; padding:6px;">${i+1}</td>
           <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">${s.admNo}</td>
           <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">${s.name}</td>
           <td style="border:1px solid #cbd5e1; padding:6px;">${s.cls}</td>
           <td style="border:1px solid #cbd5e1; padding:6px;">${s.parent} (${s.whatsapp})</td>
-          <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">₹${s.feeAmount}</td>
-          <td style="border:1px solid #cbd5e1; padding:6px;">${isPaid ? `${s.receiptNo || '-'} (${s.paidDate || '-'})` : 'Pending'}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">₹${rec.amount || s.feeAmount}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${isPaid ? `${rec.receiptNo || '-'} (${rec.date || '-'})` : 'Pending'}</td>
         </tr>
-      `).join('');
+      `}).join('');
 
       const html = `
         <div style="padding:20px; background:#fff; color:#1e293b;">
@@ -779,29 +863,85 @@ Click below to download the PDF Progress Card and log Daily Salah for *${s.name}
       generatePdfFromHtml(html, isPaid ? 'Fee_Paid_List.pdf' : 'Fee_Pending_Balance_List.pdf', false);
     }
 
-    function downloadFeeReceiptPDF(studentId) {
+    function downloadFeeReceiptPDF(studentId, monthKey = null) {
       const s = state.students.find(x => x.id === studentId);
       if (!s) return;
+      const mKey = monthKey || ui.selectedFeeMonth || '2026-12';
+      const rec = getMonthRecord(s, mKey);
       const html = `
         <div style="padding:24px; background:#fff; border:2px solid #065f46; border-radius:12px; color:#1e293b;">
-          ${pdfHeaderHtml('OFFICIAL FEE RECEIPT / ഫീസ് രസീത്')}
+          ${pdfHeaderHtml(`OFFICIAL FEE RECEIPT — ${monthLabel(mKey)}`)}
           <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; margin-bottom:14px; background:#f8fafc; padding:10px; border-radius:8px;">
-            <span>Receipt No: <b style="color:#065f46;">${s.receiptNo || 'N/A'}</b></span>
-            <span>Payment Date: <b>${s.paidDate || '-'}</b></span>
+            <span>Receipt No: <b style="color:#065f46;">${rec.receiptNo || 'N/A'}</b></span>
+            <span>Payment Date: <b>${rec.date || '-'}</b></span>
           </div>
           <table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:18px;">
-            <tr><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700; width:40%;">Student Name (വിദ്യാർത്ഥി)</td><td style="border:1px solid #cbd5e1; padding:8px;">${s.name}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700; width:40%;">Fee Month (മാസം)</td><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700;">${monthLabel(mKey)}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700;">Student Name (വിദ്യാർത്ഥി)</td><td style="border:1px solid #cbd5e1; padding:8px;">${s.name}</td></tr>
             <tr><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700;">Admission No & Class</td><td style="border:1px solid #cbd5e1; padding:8px;">${s.admNo} — ${s.cls}</td></tr>
             <tr><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700;">Parent / Guardian</td><td style="border:1px solid #cbd5e1; padding:8px;">${s.parent} (${s.whatsapp})</td></tr>
-            <tr><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700;">Amount Paid (അടച്ച തുക)</td><td style="border:1px solid #cbd5e1; padding:8px; font-size:15px; font-weight:800; color:#065f46;">₹${s.feeAmount} /- (PAID)</td></tr>
+            <tr><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700;">Amount Paid (അടച്ച തുക)</td><td style="border:1px solid #cbd5e1; padding:8px; font-size:15px; font-weight:800; color:#065f46;">₹${rec.amount || s.feeAmount} /- (PAID)</td></tr>
           </table>
           <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; margin-top:24px;">
-            <span>Date: ${s.paidDate || new Date().toISOString().slice(0,10)}</span>
+            <span>Date: ${rec.date || new Date().toISOString().slice(0,10)}</span>
             <span>Authorized Sign & Seal: ___________________</span>
           </div>
         </div>
       `;
-      generatePdfFromHtml(html, `Receipt_${s.receiptNo || s.admNo}.pdf`, false);
+      generatePdfFromHtml(html, `Receipt_${rec.receiptNo || s.admNo}_${mKey}.pdf`, false);
+    }
+
+    function downloadStudentFeeLedgerPDF(studentId) {
+      const s = state.students.find(x => x.id === studentId);
+      if (!s) return;
+      let totalPaid = 0, paidCount = 0;
+      const rows = FEE_MONTHS.map((m, idx) => {
+        const rec = getMonthRecord(s, m.key);
+        if (rec.paid) {
+          totalPaid += (Number(rec.amount || s.feeAmount) || 0);
+          paidCount++;
+        }
+        return `
+          <tr>
+            <td style="border:1px solid #cbd5e1; padding:6px; text-align:center;">${idx+1}</td>
+            <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">${m.ml}</td>
+            <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700; color:${rec.paid ? '#065f46' : '#be123c'};">${rec.paid ? 'PAID (അടച്ചു)' : 'PENDING (ബാക്കി)'}</td>
+            <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">${rec.paid ? (rec.receiptNo || '-') : '-'}</td>
+            <td style="border:1px solid #cbd5e1; padding:6px;">${rec.paid ? (rec.date || '-') : '-'}</td>
+            <td style="border:1px solid #cbd5e1; padding:6px; text-align:right; font-weight:700;">₹${rec.amount || s.feeAmount}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const html = `
+        <div style="padding:20px; background:#fff; border:2px solid #065f46; border-radius:10px; color:#1e293b;">
+          ${pdfHeaderHtml('STUDENT FEE LEDGER / ഫീസ് രജിസ്റ്റർ (2026 ഏപ്രിൽ മുതൽ)')}
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:12px; background:#f8fafc; padding:10px; border-radius:8px; margin-bottom:12px;">
+            <div><b>Student Name:</b> ${s.name}</div>
+            <div><b>Admission No:</b> ${s.admNo}</div>
+            <div><b>Class:</b> ${s.cls}</div>
+            <div><b>Parent:</b> ${s.parent} (${s.whatsapp})</div>
+          </div>
+          <table style="width:100%; border-collapse:collapse; font-size:11px; margin-bottom:12px;">
+            <thead>
+              <tr style="background:#ecfdf5;">
+                <th style="border:1px solid #cbd5e1; padding:6px;">#</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">മാസം (Month)</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">സ്റ്റാറ്റസ് (Status)</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">രസീത് നമ്പർ (Receipt No)</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">അടച്ച തീയതി (Paid Date)</th>
+                <th style="border:1px solid #cbd5e1; padding:6px; text-align:right;">തുക (Amount)</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <div style="display:flex; justify-content:space-between; background:#f0fdf4; padding:10px; border-radius:8px; font-size:12px; font-weight:800;">
+            <span>Paid Months: ${paidCount} / ${FEE_MONTHS.length}</span>
+            <span style="color:#065f46;">Total Amount Paid: ₹${totalPaid}</span>
+          </div>
+        </div>
+      `;
+      generatePdfFromHtml(html, `Fee_Ledger_${s.admNo}_${s.name}.pdf`, false);
     }
 
     function downloadClassMarklistPDF() {
@@ -998,7 +1138,8 @@ Click below to download the PDF Progress Card and log Daily Salah for *${s.name}
         return matchCls && matchQ;
       });
 
-      const pendingFees = state.students.filter(s => !s.feePaid);
+      const activeFeeMonth = ui.selectedFeeMonth || '2026-12';
+      const pendingFees = state.students.filter(s => !getMonthRecord(s, activeFeeMonth).paid);
       const presentCount = state.students.filter(s => s.attendance === 'Present').length;
       const madrasaTitle = state.lang === 'en' ? state.madrasa.nameEn : state.madrasa.nameMl;
       const attPct = state.students.length ? Math.round((presentCount/state.students.length)*100) : 0;
@@ -1159,6 +1300,7 @@ Click below to download the PDF Progress Card and log Daily Salah for *${s.name}
                           </div>
                         </td>
                         <td class="p-3 flex flex-wrap gap-1.5">
+                          <button onclick="ui.ledgerModalStudentId='${s.id}'; render()" class="px-2.5 py-1 bg-emerald-100 hover:bg-emerald-200 text-emerald-950 rounded-lg text-xs font-bold">📒 Fees</button>
                           <button onclick="ui.editingStudent=JSON.parse(JSON.stringify(state.students.find(x=>x.id==='${s.id}'))); render()" class="px-2.5 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg text-xs font-bold">✏️ Edit</button>
                           <button onclick="sharePortalWhatsApp('${s.id}')" class="px-2.5 py-1 bg-sky-100 hover:bg-sky-200 text-sky-900 rounded-lg text-xs font-bold">🔗 Link</button>
                           <button onclick="ui.deletingStudent=state.students.find(x=>x.id==='${s.id}'); render()" class="px-2.5 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded-lg text-xs font-bold">${t('deleteBtn')}</button>
@@ -1173,7 +1315,7 @@ Click below to download the PDF Progress Card and log Daily Salah for *${s.name}
 
           ${ui.activeTab === 'fees' ? `
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-              <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-100">
                 <div>
                   <h2 class="font-bold text-lg text-slate-800">${t('feesTitle')}</h2>
                   <p class="text-xs text-slate-500">${t('feesSub')}</p>
@@ -1184,6 +1326,19 @@ Click below to download the PDF Progress Card and log Daily Salah for *${s.name}
                 </div>
               </div>
 
+              <!-- Month Selector Bar (April 2026 to March 2027) -->
+              <div class="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-extrabold text-emerald-950">📅 ${t('selectFeeMonth')}</span>
+                  <select onchange="ui.selectedFeeMonth=this.value; render()" class="px-3 py-2 bg-white border border-emerald-400 rounded-xl text-xs font-extrabold text-emerald-950">
+                    ${FEE_MONTHS.map(m => `<option value="${m.key}" ${activeFeeMonth===m.key?'selected':''}>${state.lang==='en' ? m.en : m.ml}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="text-xs font-bold text-emerald-800">
+                  ${monthLabel(activeFeeMonth)} — Paid: ${state.students.filter(s => getMonthRecord(s, activeFeeMonth).paid).length} / ${state.students.length}
+                </div>
+              </div>
+
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm">
                   <thead class="bg-slate-100 text-slate-600 text-xs">
@@ -1191,37 +1346,45 @@ Click below to download the PDF Progress Card and log Daily Salah for *${s.name}
                       <th class="p-3">${t('thStudent')}</th>
                       <th class="p-3">${t('thClass')}</th>
                       <th class="p-3">${t('thFee')}</th>
-                      <th class="p-3">${t('thStatus')}</th>
+                      <th class="p-3">${t('thStatus')} (${monthLabel(activeFeeMonth)})</th>
                       <th class="p-3">${t('thReceiptDate')}</th>
                       <th class="p-3">${t('thAction')}</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-slate-100">
-                    ${state.students.map(s => `
+                    ${state.students.map(s => {
+                      const rec = getMonthRecord(s, activeFeeMonth);
+                      const ledger = ensureFeeLedger(s);
+                      const paidMonthsTotal = Object.values(ledger).filter(x => x.paid).length;
+                      return `
                       <tr>
-                        <td class="p-3 font-bold">${s.name} <span class="text-xs font-normal text-slate-400">(${s.admNo})</span></td>
-                        <td class="p-3 text-xs font-semibold">${s.cls}</td>
-                        <td class="p-3 font-bold">₹${s.feeAmount}</td>
                         <td class="p-3">
-                          <span class="px-2.5 py-1 rounded-full text-xs font-bold ${s.feePaid ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
-                            ${s.feePaid ? t('paidBadge') : t('pendingBadge')}
+                          <div class="font-bold">${s.name} <span class="text-xs font-normal text-slate-400">(${s.admNo})</span></div>
+                          <div class="text-[11px] text-emerald-700 font-semibold">${t('paidMonthsCount')}: ${paidMonthsTotal} / ${FEE_MONTHS.length}</div>
+                        </td>
+                        <td class="p-3 text-xs font-semibold">${s.cls}</td>
+                        <td class="p-3 font-bold">₹${rec.amount || s.feeAmount}</td>
+                        <td class="p-3">
+                          <span class="px-2.5 py-1 rounded-full text-xs font-bold ${rec.paid ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
+                            ${rec.paid ? t('paidBadge') : t('pendingBadge')}
                           </span>
                         </td>
                         <td class="p-3 text-xs font-mono">
-                          ${s.feePaid ? `<span class="font-bold text-emerald-900">${s.receiptNo || 'No Receipt #'}</span><br/><span class="text-slate-500">${s.paidDate || '-'}</span>` : '<span class="text-slate-400">-</span>'}
+                          ${rec.paid ? `<span class="font-bold text-emerald-900">${rec.receiptNo || 'No Receipt #'}</span><br/><span class="text-slate-500">${rec.date || '-'}</span>` : '<span class="text-slate-400">-</span>'}
                         </td>
                         <td class="p-3 flex flex-wrap gap-1.5">
-                          ${s.feePaid ? `
-                            <button onclick="openPaymentModal('${s.id}')" class="px-2.5 py-1.5 bg-amber-100 text-amber-900 rounded-lg text-xs font-bold">${t('editReceiptBtn')}</button>
-                            <button onclick="downloadFeeReceiptPDF('${s.id}')" class="px-2.5 py-1.5 bg-slate-800 text-white rounded-lg text-xs font-bold">${t('downloadReceiptPdfBtn')}</button>
-                            <button onclick="markFeeUnpaid('${s.id}')" class="px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold">${t('markUnpaidBtn')}</button>
+                          <button onclick="ui.ledgerModalStudentId='${s.id}'; render()" class="px-2.5 py-1.5 bg-sky-100 hover:bg-sky-200 text-sky-950 rounded-lg text-xs font-bold">${t('viewFeeCardBtn')}</button>
+                          ${rec.paid ? `
+                            <button onclick="openPaymentModal('${s.id}', '${activeFeeMonth}')" class="px-2.5 py-1.5 bg-amber-100 text-amber-900 rounded-lg text-xs font-bold">${t('editReceiptBtn')}</button>
+                            <button onclick="downloadFeeReceiptPDF('${s.id}', '${activeFeeMonth}')" class="px-2.5 py-1.5 bg-slate-800 text-white rounded-lg text-xs font-bold">${t('downloadReceiptPdfBtn')}</button>
+                            <button onclick="markFeeUnpaid('${s.id}', '${activeFeeMonth}')" class="px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold">${t('markUnpaidBtn')}</button>
                           ` : `
-                            <button onclick="openPaymentModal('${s.id}')" class="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-bold">${t('recordPaymentBtn')}</button>
-                            <button onclick="openFeeReminderModal('${s.id}')" class="px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white rounded-lg text-xs font-bold">${t('sendWaBtn')}</button>
+                            <button onclick="openPaymentModal('${s.id}', '${activeFeeMonth}')" class="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-bold">${t('recordPaymentBtn')}</button>
+                            <button onclick="openFeeReminderModal('${s.id}', '${activeFeeMonth}')" class="px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white rounded-lg text-xs font-bold">${t('sendWaBtn')}</button>
                           `}
                         </td>
                       </tr>
-                    `).join('')}
+                    `}).join('')}
                   </tbody>
                 </table>
               </div>
@@ -1377,33 +1540,104 @@ Click below to download the PDF Progress Card and log Daily Salah for *${s.name}
           ` : ''}
         </main>
 
-        <!-- Fee Payment & Madrasa Receipt Modal -->
-        ${ui.paymentModalStudent ? `
+        <!-- Student Complete Month-Wise Fee Ledger Modal (April 2026 Onwards) -->
+        ${ui.ledgerModalStudentId ? (() => {
+          const ls = state.students.find(x => x.id === ui.ledgerModalStudentId);
+          if (!ls) return '';
+          return `
           <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-xl max-h-[90vh] overflow-y-auto">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div>
+                  <h3 class="font-bold text-base text-emerald-950">${t('modalLedgerTitle')}</h3>
+                  <p class="text-xs text-slate-600"><b>${ls.name}</b> (${ls.cls} • ${ls.admNo}) — ${t('modalLedgerSub')}</p>
+                </div>
+                <button onclick="downloadStudentFeeLedgerPDF('${ls.id}')" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold">${t('downloadLedgerPdfBtn')}</button>
+              </div>
+
+              <div class="overflow-x-auto mt-3">
+                <table class="w-full text-left text-xs border border-slate-200">
+                  <thead class="bg-slate-100 text-slate-700">
+                    <tr>
+                      <th class="p-2.5">മാസം (Month)</th>
+                      <th class="p-2.5">സ്റ്റാറ്റസ്</th>
+                      <th class="p-2.5">രസീത് നമ്പർ</th>
+                      <th class="p-2.5">അടച്ച തീയതി</th>
+                      <th class="p-2.5">തുക</th>
+                      <th class="p-2.5">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${FEE_MONTHS.map(m => {
+                      const rec = getMonthRecord(ls, m.key);
+                      return `
+                        <tr class="${rec.paid ? 'bg-emerald-50/40' : ''}">
+                          <td class="p-2.5 font-bold">${state.lang==='en' ? m.en : m.ml}</td>
+                          <td class="p-2.5">
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${rec.paid ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
+                              ${rec.paid ? t('paidBadge') : t('pendingBadge')}
+                            </span>
+                          </td>
+                          <td class="p-2.5 font-mono font-bold text-emerald-900">${rec.paid ? (rec.receiptNo || '-') : '-'}</td>
+                          <td class="p-2.5 font-mono">${rec.paid ? (rec.date || '-') : '-'}</td>
+                          <td class="p-2.5 font-bold">₹${rec.amount || ls.feeAmount}</td>
+                          <td class="p-2.5 flex gap-1">
+                            <button onclick="openPaymentModal('${ls.id}', '${m.key}')" class="px-2.5 py-1 bg-emerald-700 text-white rounded text-[11px] font-bold">${rec.paid ? '✏️ Edit' : '+ Add Receipt'}</button>
+                            ${rec.paid ? `<button onclick="downloadFeeReceiptPDF('${ls.id}', '${m.key}')" class="px-2 py-1 bg-slate-800 text-white rounded text-[11px] font-bold">🧾</button>` : ''}
+                          </td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="flex justify-end mt-4">
+                <button onclick="ui.ledgerModalStudentId=null; render()" class="px-4 py-2 bg-slate-200 rounded-xl text-xs font-bold">${t('closeBtn')}</button>
+              </div>
+            </div>
+          </div>
+          `;
+        })() : ''}
+
+        <!-- Fee Payment & Madrasa Receipt Modal (Month-Aware) -->
+        ${ui.paymentModalStudent ? (() => {
+          const pmStudent = ui.paymentModalStudent;
+          const pmMonth = ui.paymentMonthKey || ui.selectedFeeMonth || '2026-12';
+          const pmRec = getMonthRecord(pmStudent, pmMonth);
+          return `
+          <div class="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4">
             <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl">
               <h3 class="font-bold text-base mb-1">${t('modalFeePayment')}</h3>
-              <p class="text-xs text-slate-500 mb-4"><b>${ui.paymentModalStudent.name}</b> (${ui.paymentModalStudent.cls} • ${ui.paymentModalStudent.admNo})</p>
+              <p class="text-xs text-slate-600 mb-3"><b>${pmStudent.name}</b> (${pmStudent.cls} • ${pmStudent.admNo})</p>
               <div class="space-y-3 text-xs">
                 <div>
+                  <label class="font-bold block mb-1">ഫീസ് മാസം (Fee Month)</label>
+                  <select id="pay-month" onchange="ui.paymentMonthKey=this.value; render()" class="w-full px-3 py-2 border rounded-xl font-bold bg-emerald-50">
+                    ${FEE_MONTHS.map(m => `<option value="${m.key}" ${pmMonth===m.key?'selected':''}>${state.lang==='en' ? m.en : m.ml}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
                   <label class="font-bold block mb-1">മദ്രസ രസീത് നമ്പർ (Madrasa Receipt No)</label>
-                  <input id="pay-receipt" type="text" value="${ui.paymentModalStudent.receiptNo || ''}" placeholder="ഉദാ: RCP-405" class="w-full px-3 py-2 border rounded-xl font-bold uppercase" />
+                  <input id="pay-receipt" type="text" value="${pmRec.receiptNo || ''}" placeholder="ഉദാ: RCP-405" class="w-full px-3 py-2 border rounded-xl font-bold uppercase" />
                 </div>
                 <div>
                   <label class="font-bold block mb-1">ഫീസ് അടച്ച തീയതി (Payment Date)</label>
-                  <input id="pay-date" type="date" value="${ui.paymentModalStudent.paidDate || new Date().toISOString().slice(0,10)}" class="w-full px-3 py-2 border rounded-xl font-bold" />
+                  <input id="pay-date" type="date" value="${pmRec.date || new Date().toISOString().slice(0,10)}" class="w-full px-3 py-2 border rounded-xl font-bold" />
                 </div>
                 <div>
                   <label class="font-bold block mb-1">അടച്ച തുക (Amount ₹)</label>
-                  <input id="pay-amt" type="number" value="${ui.paymentModalStudent.feeAmount}" class="w-full px-3 py-2 border rounded-xl font-bold" />
+                  <input id="pay-amt" type="number" value="${pmRec.amount || pmStudent.feeAmount}" class="w-full px-3 py-2 border rounded-xl font-bold" />
                 </div>
               </div>
               <div class="flex justify-end gap-2 mt-4">
                 <button onclick="ui.paymentModalStudent=null; render()" class="px-4 py-2 border rounded-xl text-xs font-bold">${t('cancelBtn')}</button>
-                <button onclick="saveFeePayment('${ui.paymentModalStudent.id}')" class="px-4 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold">${t('saveLockBtn')}</button>
+                <button onclick="saveFeePayment('${pmStudent.id}')" class="px-4 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold">${t('saveLockBtn')}</button>
               </div>
             </div>
           </div>
-        ` : ''}
+          `;
+        })() : ''}
 
         <!-- Editable WhatsApp Reminder Modal -->
         ${ui.waModalData ? `
@@ -1642,7 +1876,7 @@ Click below to download the PDF Progress Card and log Daily Salah for *${s.name}
             ${ui.parentSubTab === 'result' ? `
               <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
                 <div class="flex flex-wrap justify-end gap-2 mb-3">
-                  ${found.feePaid ? `<button onclick="downloadFeeReceiptPDF('${found.id}')" class="px-3 py-2 bg-emerald-700 text-white rounded-xl text-xs font-bold">${t('downloadReceiptPdfBtn')}</button>` : ''}
+                  <button onclick="downloadStudentFeeLedgerPDF('${found.id}')" class="px-3 py-2 bg-emerald-700 text-white rounded-xl text-xs font-bold">${t('downloadLedgerPdfBtn')}</button>
                   <button onclick="downloadReportPDF('${found.id}')" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold">${t('downloadPdfBtn')}</button>
                 </div>
                 <div id="pdf-report-card" class="p-5 border-2 border-emerald-800 rounded-xl bg-white">
@@ -1737,9 +1971,11 @@ Click below to download the PDF Progress Card and log Daily Salah for *${s.name}
       }
     }
 
-    function openPaymentModal(id) {
+    function openPaymentModal(id, monthKey = null) {
       const s = state.students.find(x => x.id === id);
       if (s) {
+        ensureFeeLedger(s);
+        ui.paymentMonthKey = monthKey || ui.selectedFeeMonth || '2026-12';
         ui.paymentModalStudent = JSON.parse(JSON.stringify(s));
         render();
       }
@@ -1748,10 +1984,24 @@ Click below to download the PDF Progress Card and log Daily Salah for *${s.name}
     function saveFeePayment(id) {
       const s = state.students.find(x => x.id === id);
       if (s) {
-        s.feePaid = true;
-        s.receiptNo = document.getElementById('pay-receipt').value.trim() || ('RCP-' + Math.floor(100 + Math.random()*900));
-        s.paidDate = document.getElementById('pay-date').value || new Date().toISOString().slice(0,10);
-        s.feeAmount = Number(document.getElementById('pay-amt').value) || s.feeAmount;
+        const ledger = ensureFeeLedger(s);
+        const mKey = document.getElementById('pay-month').value || ui.paymentMonthKey || '2026-12';
+        const rcp = document.getElementById('pay-receipt').value.trim() || ('RCP-' + Math.floor(100 + Math.random()*900));
+        const pDate = document.getElementById('pay-date').value || new Date().toISOString().slice(0,10);
+        const amt = Number(document.getElementById('pay-amt').value) || s.feeAmount;
+
+        ledger[mKey] = {
+          paid: true,
+          date: pDate,
+          receiptNo: rcp,
+          amount: amt
+        };
+
+        if (mKey === (ui.selectedFeeMonth || '2026-12')) {
+          s.feePaid = true;
+          s.receiptNo = rcp;
+          s.paidDate = pDate;
+        }
         saveState();
         ui.paymentModalStudent = null;
         showToast(t('toastSaved'));
@@ -1759,12 +2009,17 @@ Click below to download the PDF Progress Card and log Daily Salah for *${s.name}
       }
     }
 
-    function markFeeUnpaid(id) {
+    function markFeeUnpaid(id, monthKey = null) {
       const s = state.students.find(x => x.id === id);
       if (s) {
-        s.feePaid = false;
-        s.receiptNo = '';
-        s.paidDate = '';
+        const ledger = ensureFeeLedger(s);
+        const mKey = monthKey || ui.selectedFeeMonth || '2026-12';
+        ledger[mKey] = { paid: false, date: '', receiptNo: '', amount: s.feeAmount };
+        if (mKey === (ui.selectedFeeMonth || '2026-12')) {
+          s.feePaid = false;
+          s.receiptNo = '';
+          s.paidDate = '';
+        }
         saveState();
         showToast(t('toastSaved'));
         render();
