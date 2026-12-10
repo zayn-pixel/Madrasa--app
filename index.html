@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Madrasathul Anwar Islamiyya — Complete Bilingual ERP & PDF Reporting System</title>
+  <meta name="theme-color" content="#065f46" />
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen pb-24 md:pb-8">
+  <div id="app"></div>
+
+  <script>
+    const STORAGE_KEY = 'madrasa_erp_v10_attendance_notifications';
+
+    const I18N = {
+      ml: {
+        editName: '✏️ പേര് മാറ്റുക',
+        shareLinkBtn: '🔗 രക്ഷിതാക്കൾക്ക് ലിങ്ക്',
+        parentPortalBtn: '👨‍👩‍👧 Parent Portal',
+        adminBackBtn: '← Admin Dashboard',
+        parentPortalSub: 'രക്ഷിതാക്കൾക്കും വിദ്യാർത്ഥികൾക്കും ഉള്ള പോർട്ടൽ',
+        tabDashboard: '📊 ഡാഷ്‌ബോർഡ്',
+        tabStudents: '🎓 കുട്ടികൾ (Class 1–+2)',
+        tabFees: '💰 ഫീസ്, രസീത് & PDF',
+        tabExams: '📝 പരീക്ഷ & ക്ലാസ് മാർക്ക് PDF',
+        tabGrades: '🏆 ഗ്രേഡ് സിസ്റ്റം (Diary)',
+        tabSalah: '🕌 നിസ്കാര ചാർട്ട് & PDF',
+        tabStaff: '👳 ഉസ്താദുമാർ & ബാക്കപ്പ്',
+        totalStudents: 'ആകെ വിദ്യാർത്ഥികൾ',
+        classRange: 'Class 1 മുതൽ +2 വരെ',
+        todayAttendance: 'ഇന്നത്തെ ഹാജർ',
+        pendingFees: 'ഫീസ് ബാക്കിയുള്ളവർ',
+        sendReminderLink: 'റിമൈൻഡർ അയക്കുക →',
+        waSender: 'WhatsApp Sender',
+        normalWaActive: 'Normal WhatsApp Active',
+        pendingListTitle: 'ഫീസ് അടയ്ക്കാൻ ബാക്കിയുള്ളവരുടെ ലിസ്റ്റ്',
+        givePortalLink: '🔗 രക്ഷിതാക്കൾക്ക് പോർട്ടൽ ലിങ്ക് നൽകുക',
+        thAdm: 'Adm No',
+        thStudent: 'വിദ്യാർത്ഥി',
+        thClass: 'ക്ലാസ്',
+        thParentWa: 'രക്ഷിതാവ് & നമ്പർ',
+        thFee: 'ഫീസ്',
+        thAction: 'Action',
+        thAttendance: 'ഹാജർ',
+        autoAttNotifyLabel: 'അറ്റൻഡൻസ് മാറ്റുമ്പോൾ ഉടൻ WhatsApp നോട്ടിഫിക്കേഷൻ തുറക്കുക (Auto-Alert)',
+        sendAttAlertBtn: '🔔 Notify Parent',
+        absentAlertTitle: '🚨 ഇന്നത്തെ ഹാജർ അറിയിപ്പ് (Attendance Alert)',
+        presentAlertTitle: '✅ ഇന്നത്തെ ഹാജർ സ്ഥിരീകരിച്ചു (Present Today)',
+        absentAlertBody: 'ഇന്ന് മദ്റസയിൽ ഹാജരായിട്ടില്ല (Absent).',
+        presentAlertBody: 'ഇന്ന് മദ്റസയിൽ കൃത്യമായി ഹാജരായിട്ടുണ്ട് (Present).',
+        downloadAttPdfBtn: '📥 Attendance Report PDF',
+        thStatus: 'സ്റ്റാറ്റസ്',
+        thReceiptDate: 'രസീത് നമ്പർ & തീയതി',
+        waReminderBtn: '📲 Edit & Send WhatsApp',
+        studentsTitle: 'വിദ്യാർത്ഥികളുടെ പട്ടിക (Class 1 മുതൽ +2 വരെ)',
+        studentsSub: 'കുട്ടികളെ ചേർക്കാനും തിരുത്താനും ഡിലീറ്റ് ചെയ്യാനും, മുഴുവൻ ലിസ്റ്റ് PDF ഡൗൺലോഡ് ചെയ്യാനും സാധിക്കും.',
+        addStudentBtn: '+ പുതിയ കുട്ടിയെ ചേർക്കുക',
+        downloadStudentsPdfBtn: '📥 Download Student List PDF',
+        searchPlaceholder: 'പേര് അല്ലെങ്കിൽ Adm No തിരയുക...',
+        allClasses: 'എല്ലാ ക്ലാസുകളും (All Classes)',
+        deleteBtn: '🗑️ Delete',
+        confirmDeleteTitle: 'വിദ്യാർത്ഥിയെ ഒഴിവാക്കുക (Delete Student)',
+        confirmDeleteMsg: 'എന്ന വിദ്യാർത്ഥിയുടെ വിവരങ്ങൾ സ്ഥിരമായി ഡിലീറ്റ് ചെയ്യണമെന്ന് ഉറപ്പാണോ?',
+        confirmDeleteBtn: 'അതെ, ഡിലീറ്റ് ചെയ്യുക',
+        toastDeleted: 'വിദ്യാർത്ഥിയുടെ വിവരങ്ങൾ നീക്കം ചെയ്തു!',
+        feesTitle: 'ഫീസ് കളക്ഷൻ, മദ്രസ രസീത് നമ്പർ & PDF റിപ്പോർട്ടുകൾ',
+        feesSub: 'ഫീസ് അടച്ച തീയതിയും മദ്രസ രസീത് നമ്പറും രേഖപ്പെടുത്താം; അടച്ചവരുടെയും ബാക്കിയുള്ളവരുടെയും ലിസ്റ്റ് PDF ആയി ഡൗൺലോഡ് ചെയ്യാം.',
+        downloadPaidPdfBtn: '📥 ഫീസ് അടച്ചവരുടെ ലിസ്റ്റ് (PDF)',
+        downloadPendingPdfBtn: '📥 ബാലൻസ് ഉള്ളവരുടെ ലിസ്റ്റ് (PDF)',
+        paidBadge: 'അടച്ചു (Paid)',
+        pendingBadge: 'ബാക്കി (Pending)',
+        recordPaymentBtn: '💳 ഫീസ് & രസീത് ചേർക്കുക',
+        editReceiptBtn: '✏️ രസീത് തിരുത്തുക',
+        markUnpaidBtn: 'Unpaid ആക്കുക',
+        downloadReceiptPdfBtn: '🧾 Receipt PDF',
+        sendWaBtn: '📲 Edit & Send WhatsApp',
+        examsTitle: 'പരീക്ഷാ മാർക്കുകളും ക്ലാസ് തിരിച്ചുള്ള മാർക്ക് ലിസ്റ്റ് PDF-ഉം',
+        examsSub: 'ഓരോ ക്ലാസിന്റെയും മാർക്ക് ലിസ്റ്റ് PDF ആയി ഡൗൺലോഡ് ചെയ്യാനും, വിഷയങ്ങൾ തിരിച്ചുള്ള ഗ്രേഡ് നൽകാനും സാധിക്കും.',
+        selectClassMarklist: 'മാർക്ക് ലിസ്റ്റ് PDF-നായി ക്ലാസ് തിരഞ്ഞെടുക്കുക:',
+        downloadClassMarklistPdf: '📥 Download Class Marklist PDF',
+        sendResultLinkBtn: '🔗 റിസൾട്ട് ലിങ്ക് രക്ഷിതാക്കൾക്ക് അയക്കുക',
+        sendStudentLink: '📲 Send Result Link',
+        gradesTitle: '🏆 മദ്രസ ഡയറി ഗ്രേഡ് സിസ്റ്റം (Grade Rules)',
+        gradesSub: 'ഓരോ വിഷയത്തിനും ലഭിക്കുന്ന മാർക്ക് അനുസരിച്ച് ഏത് ഗ്രേഡ് നൽകണമെന്ന് ഇവിടെ സെറ്റ് ചെയ്യാം.',
+        addGradeBtn: '+ പുതിയ ഗ്രേഡ്',
+        markLabel: 'മാർക്ക്:',
+        fromLabel: 'മുതൽ',
+        toLabel: 'വരെ',
+        saveGradesBtn: '💾 ഗ്രേഡ് റൂളുകൾ സേവ് ചെയ്യുക',
+        salahTitle: '🕌 വിദ്യാർത്ഥികളുടെ നിസ്കാര ചാർട്ട് & വ്യക്തിഗത PDF റിപ്പോർട്ട്',
+        salahSub: 'മദ്രസ അടക്കുന്നത് വരെയുള്ള നിസ്കാരങ്ങളുടെ ചാർട്ട് ഓരോ കുട്ടിക്കും സെപ്പറേറ്റ് ആയി PDF ഡൗൺലോഡ് ചെയ്യാം.',
+        downloadAllSalahPdf: '📥 മുഴുവൻ നിസ്കാര റിപ്പോർട്ട് (PDF)',
+        downloadIndividualSalahPdf: '📄 Salah Chart PDF',
+        fajr: 'സുബ്ഹി',
+        dhuhr: 'ളുഹർ',
+        asr: 'അസർ',
+        maghrib: 'മഗ്‌രിബ്',
+        isha: 'ഇശാ',
+        jamaah: '🕌 ജമാഅത്ത്',
+        alone: '🤲 ഒറ്റയ്ക്ക്',
+        qaza: '⏳ ഖളാ',
+        jamaahFull: '🕌 ജമാഅത്തായി',
+        aloneFull: '🤲 ഒറ്റയ്ക്ക്',
+        qazaFull: '⏳ ഖളാ ആയി',
+        ustadsTitle: '👳 ഉസ്താദുമാരുടെ വിവരങ്ങൾ',
+        backupTitle: '💾 ഡാറ്റാ ബാക്കപ്പ് & സുരക്ഷ',
+        backupSub: 'നിങ്ങൾ വരുത്തുന്ന എല്ലാ മാറ്റങ്ങളും ബ്രൗസറിൽ ലോക്ക് ചെയ്ത് സേവ് ആകുന്നതാണ്.',
+        downloadBackupBtn: '📥 Download JSON Backup',
+        parentSearchTitle: 'കുട്ടിയുടെ ക്ലാസും അഡ്മിഷൻ നമ്പറും നൽകുക',
+        viewDetailsBtn: '🔍 വിവരങ്ങൾ കാണുക',
+        notFoundMsg: 'നൽകിയ ക്ലാസിലും അഡ്മിഷൻ നമ്പറിലും വിദ്യാർത്ഥിയെ കണ്ടെത്തിയില്ല (ഉദാ: Class 1, ADM-101).',
+        subTabResult: '📄 പരീക്ഷാ ഫലം (PDF Report)',
+        subTabSalah: '🕌 നിസ്കാര ട്രാക്കർ (Daily Salah)',
+        downloadPdfBtn: '📥 Download PDF Progress Card',
+        downloadParentSalahPdf: '📥 Download My Salah Chart PDF',
+        reportTitle: 'PROGRESS REPORT CARD',
+        lblStudentName: 'വിദ്യാർത്ഥിയുടെ പേര്:',
+        lblAdmNo: 'Admission No:',
+        lblClass: 'ക്ലാസ്:',
+        lblParent: 'രക്ഷിതാവ്:',
+        thSubject: 'വിഷയം (Subject)',
+        thMark: 'മാർക്ക് (100)',
+        thGrade: 'ഗ്രേഡ് (Grade)',
+        thRemark: 'റിമാർക്ക്',
+        lblTotalMarks: 'ആകെ മാർക്ക്:',
+        lblSadarSign: 'സദർ മുഅല്ലിം ഒപ്പ്:',
+        salahEntryTitle: '🕌 ഇന്നത്തെ 5 നേരത്തെ നിസ്കാരങ്ങൾ രേഖപ്പെടുത്തുക',
+        salahEntrySub: 'ഓരോ നിസ്കാരത്തിനും താഴെ അനുയോജ്യമായ ഓപ്ഷൻ തിരഞ്ഞെടുക്കുക:',
+        modalEditMadrasa: 'സ്ഥാപനത്തിന്റെ പേരും വിവരങ്ങളും മാറ്റുക',
+        modalEditStudent: 'വിദ്യാർത്ഥിയുടെ വിവരങ്ങൾ തിരുത്തുക',
+        modalAddStudent: '+ പുതിയ വിദ്യാർത്ഥിയെ ചേർക്കുക',
+        modalFeePayment: '💳 ഫീസ് അടച്ച തീയതിയും മദ്രസ രസീത് നമ്പറും രേഖപ്പെടുത്തുക',
+        modalWaEditTitle: '📲 WhatsApp റിമൈൻഡർ സന്ദേശം എഡിറ്റ് ചെയ്ത് അയക്കുക',
+        modalWaEditSub: 'മെസ്സേജിൽ ആവശ്യമായ മാറ്റങ്ങൾ വരുത്തിയ ശേഷം Send WhatsApp അമർത്തുക:',
+        sendNowWaBtn: '🚀 Send via WhatsApp Now',
+        modalShareTitle: '🔗 രക്ഷിതാക്കൾക്ക് ഷെയർ ചെയ്യാനുള്ള ലിങ്കുകൾ',
+        modalShareSub: 'ഈ ലിങ്കുകൾ വഴി രക്ഷിതാക്കൾക്ക് റിസൾട്ട് PDF ഡൗൺലോഡ് ചെയ്യാനും നിസ്കാരം ടിക്ക് ചെയ്യാനും സാധിക്കും.',
+        sharePublicTitle: '1. പൊതുവായ പേരന്റ് പോർട്ടൽ ലിങ്ക് (WhatsApp ഗ്രൂപ്പിലേക്ക്)',
+        shareStudentTitle: '2. ഓരോ കുട്ടിക്കും പ്രത്യേക ഡയറക്ട് ലിങ്ക്',
+        copyLinkBtn: '📋 Copy Link',
+        shareWaBtn: '📲 Share via WhatsApp',
+        sendToParentBtn: '📲 Send to Parent',
+        cancelBtn: 'Cancel',
+        saveBtn: 'Save Changes',
+        saveLockBtn: '💾 Save & Lock',
+        closeBtn: 'Close',
+        toastSaved: 'വിവരങ്ങൾ സ്ഥിരമായി സേവ് ചെയ്തു!',
+        toastCopied: 'ലിങ്ക് കോപ്പി ചെയ്തു! WhatsApp-ൽ പേസ്റ്റ് ചെയ്യാം.',
+        toastPdf: 'PDF തയ്യാറാക്കുന്നു...',
+        toastSalah: 'നിസ്കാര വിവരം സേവ് ചെയ്തു!'
+      },
+      en: {
+        editName: '✏️ Edit Madrasa',
+        shareLinkBtn: '🔗 Parent Links',
+        parentPortalBtn: '👨‍👩‍👧 Parent Portal',
+        adminBackBtn: '← Admin Dashboard',
+        parentPortalSub: 'Parent & Student Self-Service Portal',
+        tabDashboard: '📊 Dashboard',
+        tabStudents: '🎓 Students (Class 1–+2)',
+        tabFees: '💰 Fees, Receipts & PDF',
+        tabExams: '📝 Exams & Class Marklist PDF',
+        tabGrades: '🏆 Grade System (Diary)',
+        tabSalah: '🕌 Salah Chart & PDF',
+        tabStaff: '👳 Ustads & Backup',
+        totalStudents: 'Total Students',
+        classRange: 'Class 1 to +2',
+        todayAttendance: "Today's Attendance",
+        pendingFees: 'Pending Fees',
+        sendReminderLink: 'Send Reminders →',
+        waSender: 'WhatsApp Sender',
+        normalWaActive: 'Normal WhatsApp Active',
+        pendingListTitle: 'Students with Pending Fees',
+        givePortalLink: '🔗 Share Parent Portal Link',
+        thAdm: 'Adm No',
+        thStudent: 'Student',
+        thClass: 'Class',
+        thParentWa: 'Parent & WhatsApp',
+        thFee: 'Fee',
+        thAction: 'Action',
+        thAttendance: 'Attendance',
+        autoAttNotifyLabel: 'Auto-open WhatsApp Notification when Attendance is toggled',
+        sendAttAlertBtn: '🔔 Notify Parent',
+        absentAlertTitle: '🚨 Today’s Attendance Alert (Absent)',
+        presentAlertTitle: '✅ Today’s Attendance Confirmed (Present)',
+        absentAlertBody: 'is marked ABSENT at Madrasa today.',
+        presentAlertBody: 'is marked PRESENT at Madrasa today.',
+        downloadAttPdfBtn: '📥 Attendance Report PDF',
+        thStatus: 'Status',
+        thReceiptDate: 'Receipt No & Date',
+        waReminderBtn: '📲 Edit & Send WhatsApp',
+        studentsTitle: 'Student Directory (Class 1 to +2)',
+        studentsSub: 'Add, edit, delete students or download the full directory as PDF.',
+        addStudentBtn: '+ Add New Student',
+        downloadStudentsPdfBtn: '📥 Download Student List PDF',
+        searchPlaceholder: 'Search by name or Adm No...',
+        allClasses: 'All Classes (Class 1 – +2)',
+        deleteBtn: '🗑️ Delete',
+        confirmDeleteTitle: 'Remove / Delete Student',
+        confirmDeleteMsg: 'Are you sure you want to permanently delete this student record?',
+        confirmDeleteBtn: 'Yes, Delete Permanently',
+        toastDeleted: 'Student record deleted!',
+        feesTitle: 'Fee Collection, Madrasa Receipt No & PDF Reports',
+        feesSub: 'Record exact payment dates & Madrasa receipt numbers, and export Paid or Pending lists as PDF.',
+        downloadPaidPdfBtn: '📥 Paid Students List (PDF)',
+        downloadPendingPdfBtn: '📥 Pending Balance List (PDF)',
+        paidBadge: 'Paid',
+        pendingBadge: 'Pending',
+        recordPaymentBtn: '💳 Record Payment & Receipt',
+        editReceiptBtn: '✏️ Edit Receipt',
+        markUnpaidBtn: 'Mark Unpaid',
+        downloadReceiptPdfBtn: '🧾 Receipt PDF',
+        sendWaBtn: '📲 Edit & Send WhatsApp',
+        examsTitle: 'Exam Marks & Class-Wise Marklist PDFs',
+        examsSub: 'Download class-wise consolidated marklists as PDF and assign subject-wise grades.',
+        selectClassMarklist: 'Select Class for Marklist PDF:',
+        downloadClassMarklistPdf: '📥 Download Class Marklist PDF',
+        sendResultLinkBtn: '🔗 Share Result Link with Parents',
+        sendStudentLink: '📲 Send Result Link',
+        gradesTitle: '🏆 Madrasa Diary Grade Rules',
+        gradesSub: 'Configure custom mark ranges for each subject grade.',
+        addGradeBtn: '+ Add Grade',
+        markLabel: 'Marks:',
+        fromLabel: 'to',
+        toLabel: '',
+        saveGradesBtn: '💾 Save Grade Rules',
+        salahTitle: '🕌 Student Salah Chart & Individual PDF Reports',
+        salahSub: 'Download separate Salah tracking charts (until Madrasa closing) as PDF for each student.',
+        downloadAllSalahPdf: '📥 Download All Salah Report (PDF)',
+        downloadIndividualSalahPdf: '📄 Salah Chart PDF',
+        fajr: 'Fajr',
+        dhuhr: 'Dhuhr',
+        asr: 'Asr',
+        maghrib: 'Maghrib',
+        isha: 'Isha',
+        jamaah: '🕌 Jamaah',
+        alone: '🤲 Alone',
+        qaza: '⏳ Qaza',
+        jamaahFull: '🕌 Prayed in Jamaah',
+        aloneFull: '🤲 Prayed Alone',
+        qazaFull: '⏳ Qaza',
+        ustadsTitle: '👳 Ustads & Faculty Directory',
+        backupTitle: '💾 Data Backup & Security',
+        backupSub: 'All edits remain locked permanently in browser storage.',
+        downloadBackupBtn: '📥 Download JSON Backup',
+        parentSearchTitle: 'Enter Student Class & Admission Number',
+        viewDetailsBtn: '🔍 View Details',
+        notFoundMsg: 'No student found with the selected Class & Admission Number (Try: Class 1, ADM-101).',
+        subTabResult: '📄 Exam Result (PDF Report)',
+        subTabSalah: '🕌 Daily Salah Tracker',
+        downloadPdfBtn: '📥 Download PDF Progress Card',
+        downloadParentSalahPdf: '📥 Download My Salah Chart PDF',
+        reportTitle: 'PROGRESS REPORT CARD',
+        lblStudentName: 'Student Name:',
+        lblAdmNo: 'Admission No:',
+        lblClass: 'Class:',
+        lblParent: 'Parent / Guardian:',
+        thSubject: 'Subject',
+        thMark: 'Marks (100)',
+        thGrade: 'Grade',
+        thRemark: 'Remarks',
+        lblTotalMarks: 'Total Marks:',
+        lblSadarSign: 'Sadar Muallim Signature:',
+        salahEntryTitle: "🕌 Log Today's 5 Daily Prayers",
+        salahEntrySub: 'Select the status for each prayer below:',
+        modalEditMadrasa: 'Edit Madrasa Profile & Details',
+        modalEditStudent: 'Edit Student Details',
+        modalAddStudent: '+ Add New Student',
+        modalFeePayment: '💳 Record Payment Date & Madrasa Receipt Number',
+        modalWaEditTitle: '📲 Edit & Send WhatsApp Reminder Message',
+        modalWaEditSub: 'Customize the message below before sending via WhatsApp:',
+        sendNowWaBtn: '🚀 Send via WhatsApp Now',
+        modalShareTitle: '🔗 Shareable Links for Parents',
+        modalShareSub: 'Parents can open these links to download PDF Progress Reports and log daily prayers.',
+        sharePublicTitle: '1. Public Parent Portal Link (For WhatsApp Groups)',
+        shareStudentTitle: '2. Direct Student Link (Auto-opens student profile)',
+        copyLinkBtn: '📋 Copy Link',
+        shareWaBtn: '📲 Share via WhatsApp',
+        sendToParentBtn: '📲 Send to Parent',
+        cancelBtn: 'Cancel',
+        saveBtn: 'Save Changes',
+        saveLockBtn: '💾 Save & Lock',
+        closeBtn: 'Close',
+        toastSaved: 'Changes saved & locked permanently!',
+        toastCopied: 'Link copied! Paste it in WhatsApp.',
+        toastPdf: 'Generating PDF...',
+        toastSalah: 'Salah status saved!'
+      }
+    };
+
+    const SUBJECT_EN = {
+      'ഖുർആൻ & തജ്‌വീദ്': 'Quran & Tajweed',
+      'ഫിഖ്ഹ്': 'Fiqh',
+      'അഖീദ': 'Aqeedah',
+      'താരീഖ്': 'Tareekh (History)',
+      'അറബിക്': 'Arabic',
+      'അഖ്‌ലാഖ്': 'Akhlaq'
+    };
+
+    const DEFAULT_DATA = {
+      lang: 'ml',
+      autoAttendanceNotify: true,
+      madrasa: {
+        nameMl: 'മദ്റസത്തുൽ അൻവാർ ഇസ്‌ലാമിയ്യ',
+        nameEn: 'MADRASATHUL ANWAR ISLAMIYYA',
+        regNo: 'REG-2026/KL-114',
+        sadar: 'ഉസ്താദ് അബ്ദുറഹ്മാൻ ഫൈസി',
+        phone: '8089763305',
+        address: 'Cheruvannur, Kozhikode, Kerala'
+      },
+      gradeRules: [
+        { id: 'g1', grade: 'A+', min: 90, max: 100, remark: 'Distinction / മികച്ച വിജയം' },
+        { id: 'g2', grade: 'A', min: 80, max: 89, remark: 'First Class / ഉന്നത വിജയം' },
+        { id: 'g3', grade: 'B+', min: 70, max: 79, remark: 'Very Good / നല്ല വിജയം' },
+        { id: 'g4', grade: 'B', min: 60, max: 69, remark: 'Good / വിജയം' },
+        { id: 'g5', grade: 'C', min: 50, max: 59, remark: 'Average / ശരാശരി' },
+        { id: 'g6', grade: 'D', min: 35, max: 49, remark: 'Pass / പാസ്സ്' },
+        { id: 'g7', grade: 'Failed', min: 0, max: 34, remark: 'Needs Improvement' }
+      ],
+      subjects: ['ഖുർആൻ & തജ്‌വീദ്', 'ഫിഖ്ഹ്', 'അഖീദ', 'താരീഖ്', 'അറബിക്', 'അഖ്‌ലാഖ്'],
+      students: [
+        {
+          id: 's1', admNo: 'ADM-101', name: 'മുഹമ്മദ് റയ്യാൻ (Muhammed Rayyan)', cls: 'Class 1', parent: 'അബ്ദുൽ കരീം',
+          whatsapp: '8089763305', feeAmount: 300, feePaid: false, paidDate: '', receiptNo: '', attendance: 'Present',
+          marks: { 'ഖുർആൻ & തജ്‌വീദ്': 95, 'ഫിഖ്ഹ്': 88, 'അഖീദ': 92, 'താരീഖ്': 84, 'അറബിക്': 90, 'അഖ്‌ലാഖ്': 96 },
+          salah: { fajr: 'jamaah', dhuhr: 'jamaah', asr: 'alone', maghrib: 'jamaah', isha: 'jamaah' },
+          salahHistory: [
+            { date: '2026-12-08', fajr: 'jamaah', dhuhr: 'jamaah', asr: 'jamaah', maghrib: 'jamaah', isha: 'jamaah' },
+            { date: '2026-12-09', fajr: 'jamaah', dhuhr: 'alone', asr: 'jamaah', maghrib: 'jamaah', isha: 'jamaah' },
+            { date: '2026-12-10', fajr: 'jamaah', dhuhr: 'jamaah', asr: 'alone', maghrib: 'jamaah', isha: 'jamaah' }
+          ]
+        },
+        {
+          id: 's2', admNo: 'ADM-102', name: 'ഫാത്തിമ ഹിബ (Fathima Hiba)', cls: 'Class 1', parent: 'മുഹമ്മദ് അഷ്റഫ്',
+          whatsapp: '9847012345', feeAmount: 300, feePaid: true, paidDate: '2026-12-05', receiptNo: 'RCP-401', attendance: 'Present',
+          marks: { 'ഖുർആൻ & തജ്‌വീദ്': 91, 'ഫിഖ്ഹ്': 85, 'അഖീദ': 79, 'താരീഖ്': 88, 'അറബിക്': 82, 'അഖ്‌ലാഖ്': 94 },
+          salah: { fajr: 'alone', dhuhr: 'alone', asr: 'alone', maghrib: 'alone', isha: 'qaza' },
+          salahHistory: [
+            { date: '2026-12-09', fajr: 'alone', dhuhr: 'alone', asr: 'alone', maghrib: 'alone', isha: 'alone' },
+            { date: '2026-12-10', fajr: 'alone', dhuhr: 'alone', asr: 'alone', maghrib: 'alone', isha: 'qaza' }
+          ]
+        },
+        {
+          id: 's3', admNo: 'ADM-103', name: 'അഹമ്മദ് സിയാൻ (Ahmed Ziyan)', cls: 'Class 5', parent: 'നൗഷാദ് കെ',
+          whatsapp: '9846054321', feeAmount: 350, feePaid: false, paidDate: '', receiptNo: '', attendance: 'Absent',
+          marks: { 'ഖുർആൻ & തജ്‌വീദ്': 76, 'ഫിഖ്ഹ്': 72, 'അഖീദ': 68, 'താരീഖ്': 74, 'അറബിക്': 65, 'അഖ്‌ലാഖ്': 81 },
+          salah: { fajr: 'qaza', dhuhr: 'jamaah', asr: 'jamaah', maghrib: 'jamaah', isha: 'alone' },
+          salahHistory: [
+            { date: '2026-12-10', fajr: 'qaza', dhuhr: 'jamaah', asr: 'jamaah', maghrib: 'jamaah', isha: 'alone' }
+          ]
+        },
+        {
+          id: 's4', admNo: 'ADM-104', name: 'ആയിഷ നസ്‌റിൻ (Ayisha Nasrin)', cls: 'Class 7', parent: 'ഹംസക്കോയ',
+          whatsapp: '9447112233', feeAmount: 400, feePaid: false, paidDate: '', receiptNo: '', attendance: 'Present',
+          marks: { 'ഖുർആൻ & തജ്‌വീദ്': 94, 'ഫിഖ്ഹ്': 91, 'അഖീദ': 89, 'താരീഖ്': 93, 'അറബിക്': 87, 'അഖ്‌ലാഖ്': 95 },
+          salah: { fajr: 'alone', dhuhr: 'alone', asr: 'alone', maghrib: 'alone', isha: 'alone' },
+          salahHistory: [
+            { date: '2026-12-10', fajr: 'alone', dhuhr: 'alone', asr: 'alone', maghrib: 'alone', isha: 'alone' }
+          ]
+        },
+        {
+          id: 's5', admNo: 'ADM-105', name: 'മുഹമ്മദ് ഷാദിൽ (Muhammed Shadil)', cls: '+1', parent: 'അബൂബക്കർ സിദ്ദീഖ്',
+          whatsapp: '9745098765', feeAmount: 500, feePaid: true, paidDate: '2026-12-03', receiptNo: 'RCP-402', attendance: 'Present',
+          marks: { 'ഖുർആൻ & തജ്‌വീദ്': 86, 'ഫിഖ്ഹ്': 84, 'അഖീദ': 80, 'താരീഖ്': 78, 'അറബിക്': 85, 'അഖ്‌ലാഖ്': 90 },
+          salah: { fajr: 'jamaah', dhuhr: 'jamaah', asr: 'jamaah', maghrib: 'jamaah', isha: 'jamaah' },
+          salahHistory: [
+            { date: '2026-12-10', fajr: 'jamaah', dhuhr: 'jamaah', asr: 'jamaah', maghrib: 'jamaah', isha: 'jamaah' }
+          ]
+        },
+        {
+          id: 's6', admNo: 'ADM-106', name: 'മർയം സഫ (Maryam Safa)', cls: '+2', parent: 'ഉസ്മാൻ ഹാജി',
+          whatsapp: '9947665544', feeAmount: 500, feePaid: false, paidDate: '', receiptNo: '', attendance: 'Present',
+          marks: { 'ഖുർആൻ & തജ്‌വീദ്': 97, 'ഫിഖ്ഹ്': 93, 'അഖീദ': 95, 'താരീഖ്': 91, 'അറബിക്': 94, 'അഖ്‌ലാഖ്': 98 },
+          salah: { fajr: 'alone', dhuhr: 'alone', asr: 'alone', maghrib: 'alone', isha: 'alone' },
+          salahHistory: [
+            { date: '2026-12-10', fajr: 'alone', dhuhr: 'alone', asr: 'alone', maghrib: 'alone', isha: 'alone' }
+          ]
+        }
+      ],
+      ustads: [
+        { id: 'u1', name: 'ഉസ്താദ് അബ്ദുറഹ്മാൻ ഫൈസി (Ustad Abdurahman Faizy)', role: 'Sadar Muallim', classes: '+1, +2', phone: '8089763305' },
+        { id: 'u2', name: 'ഉസ്താദ് മുഹമ്മദ് ബാഖവി (Ustad Muhammed Baqavi)', role: 'Senior Muallim', classes: 'Class 5 - 10', phone: '9847111222' },
+        { id: 'u3', name: 'ഉസ്താദ് അബ്ദുല്ല ദാരിമി (Ustad Abdulla Darimi)', role: 'Junior Muallim', classes: 'Class 1 - 4', phone: '9846333444' }
+      ]
+    };
+
+    const CLASSES = ['Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5', 'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10', '+1', '+2'];
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DATA));
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    let state = loadState();
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N['ml'][key] || key;
+    }
+
+    function subLabel(sub) {
+      return state.lang === 'en' ? (SUBJECT_EN[sub] || sub) : sub;
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      saveState();
+      render();
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialPortal = urlParams.get('portal') === 'parent';
+    const prefillAdm = urlParams.get('adm') || '';
+    const prefillCls = urlParams.get('cls') || '';
+
+    let ui = {
+      isParentPortal: initialPortal,
+      standaloneParent: initialPortal,
+      activeTab: 'dashboard',
+      classFilter: 'ALL',
+      marklistClass: 'Class 1',
+      searchQuery: '',
+      editingStudent: null,
+      deletingStudent: null,
+      paymentModalStudent: null,
+      waModalData: null, // { phone, studentName, parentName, text }
+      showAddStudent: false,
+      showEditMadrasa: false,
+      showShareModal: false,
+      shareStudentId: state.students[0] ? state.students[0].id : '',
+      parentSearchCls: prefillCls || 'Class 1',
+      parentSearchAdm: prefillAdm || 'ADM-101',
+      parentSubTab: 'result',
+      toast: ''
+    };
+
+    function showToast(msg) {
+      ui.toast = msg;
+      render();
+      setTimeout(() => { ui.toast = ''; render(); }, 3000);
+    }
+
+    function getSubjectGrade(mark) {
+      const m = Number(mark) || 0;
+      for (const r of state.gradeRules) {
+        if (m >= r.min && m <= r.max) return r;
+      }
+      return { grade: '-', remark: '' };
+    }
+
+    function buildWhatsAppUrl(phone, text) {
+      const clean = String(phone).replace(/\D/g, '');
+      const fullPhone = clean.length === 10 ? '91' + clean : clean;
+      return `https://api.whatsapp.com/send?phone=${fullPhone}&text=${encodeURIComponent(text)}`;
+    }
+
+    // Open Editable WhatsApp Modal before sending
+    function sendAttendanceNotification(studentId, autoTriggered = false) {
+      const s = state.students.find(x => x.id === studentId);
+      if (!s) return;
+      const todayStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      const isAbsent = s.attendance === 'Absent';
+      const defaultMsg = state.lang === 'en'
+        ? (isAbsent
+            ? `Assalamu Alaikum *${s.parent}*,
+
+🚨 *ATTENDANCE ALERT (${todayStr})*
+Your child *${s.name}* (${s.cls}, Adm: ${s.admNo}) is marked *ABSENT* today at *${state.madrasa.nameEn}*.
+
+If on leave, please inform the Ustad.
+- Madrasa Office (${state.madrasa.phone})`
+            : `Assalamu Alaikum *${s.parent}*,
+
+✅ *ATTENDANCE UPDATE (${todayStr})*
+Your child *${s.name}* (${s.cls}, Adm: ${s.admNo}) has arrived and is marked *PRESENT* today at *${state.madrasa.nameEn}*.
+- Madrasa Office (${state.madrasa.phone})`)
+        : (isAbsent
+            ? `അസ്സലാമു അലൈക്കും *${s.parent}*,
+
+🚨 *മദ്റസ ഹാജർ അറിയിപ്പ് (${todayStr})*
+നിങ്ങളുടെ മകൻ/മകൾ *${s.name}* (${s.cls}, Adm: ${s.admNo}) ഇന്ന് *${state.madrasa.nameMl}*-ൽ ഹാജരായിട്ടില്ല *(ABSENT)*.
+
+അവധി ആണെങ്കിൽ ദയവായി ഉസ്താദിനെ അറിയിക്കുക.
+- മദ്റസ ഓഫീസ് (${state.madrasa.phone})`
+            : `അസ്സലാമു അലൈക്കും *${s.parent}*,
+
+✅ *മദ്റസ ഹാജർ അറിയിപ്പ് (${todayStr})*
+നിങ്ങളുടെ മകൻ/മകൾ *${s.name}* (${s.cls}, Adm: ${s.admNo}) ഇന്ന് *${state.madrasa.nameMl}*-ൽ കൃത്യമായി ഹാജരായിട്ടുണ്ട് *(PRESENT)*.
+- മദ്റസ ഓഫീസ് (${state.madrasa.phone})`);
+
+      ui.waModalData = {
+        phone: s.whatsapp,
+        studentName: s.name,
+        parentName: s.parent,
+        text: defaultMsg
+      };
+      render();
+    }
+
+    function toggleAutoAttNotify(checked) {
+      state.autoAttendanceNotify = checked;
+      saveState();
+      showToast(t('toastSaved'));
+      render();
+    }
+
+    function downloadAttendanceReportPDF() {
+      const list = state.students.filter(s => ui.classFilter === 'ALL' || s.cls === ui.classFilter);
+      const todayStr = new Date().toLocaleDateString();
+      const rows = list.map((s, i) => `
+        <tr>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${i+1}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">${s.admNo}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">${s.name}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${s.cls}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${s.parent} (${s.whatsapp})</td>
+          <td style="border:1px solid #cbd5e1; padding:6px; font-weight:800; color:${s.attendance==='Present' ? '#065f46' : '#be123c'};">${s.attendance}</td>
+        </tr>
+      `).join('');
+
+      const html = `
+        <div style="padding:20px; background:#fff; color:#1e293b;">
+          ${pdfHeaderHtml(`DAILY ATTENDANCE REPORT — ${todayStr} (${ui.classFilter === 'ALL' ? 'All Classes' : ui.classFilter})`)}
+          <table style="width:100%; border-collapse:collapse; font-size:11px;">
+            <thead>
+              <tr style="background:#ecfdf5;">
+                <th style="border:1px solid #cbd5e1; padding:6px;">#</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Adm No</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Student Name</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Class</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Parent & Contact</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Attendance Status</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+      generatePdfFromHtml(html, `Attendance_Report_${ui.classFilter}.pdf`, false);
+    }
+
+    function openFeeReminderModal(studentId) {
+      const s = state.students.find(x => x.id === studentId);
+      if (!s) return;
+      const defaultMsg = state.lang === 'en'
+        ? `Assalamu Alaikum *${s.parent}*,
+
+This is a kind reminder from *${state.madrasa.nameEn}* regarding the monthly fee (₹${s.feeAmount}) for *${s.name}* (${s.cls}, Adm: ${s.admNo}).
+
+Please arrange the payment at your earliest convenience.
+- Madrasa Office (${state.madrasa.phone})`
+        : `അസ്സലാമു അലൈക്കും *${s.parent}*,
+
+*${state.madrasa.nameMl}* - ൽ പഠിക്കുന്ന *${s.name}* (${s.cls}, Adm: ${s.admNo}) എന്ന വിദ്യാർത്ഥിയുടെ ഈ മാസത്തെ മദ്റസ ഫീസ് (₹${s.feeAmount}) അടയ്ക്കാനുള്ള ഓർമ്മപ്പെടുത്തലാണ്.
+
+ദയവായി ഫീസ് അടച്ച് സഹകരിക്കുക.
+- മദ്റസ ഓഫീസ് (${state.madrasa.phone})`;
+      ui.waModalData = {
+        phone: s.whatsapp,
+        studentName: s.name,
+        parentName: s.parent,
+        text: defaultMsg
+      };
+      render();
+    }
+
+    function sendEditedWhatsAppNow() {
+      if (!ui.waModalData) return;
+      const phone = document.getElementById('wa-edit-phone').value.trim();
+      const text = document.getElementById('wa-edit-text').value;
+      window.open(buildWhatsAppUrl(phone, text), '_blank');
+      ui.waModalData = null;
+      render();
+    }
+
+    function getPortalShareUrl(studentId = null) {
+      const base = window.location.origin + window.location.pathname;
+      if (!studentId) return `${base}?portal=parent`;
+      const s = state.students.find(x => x.id === studentId);
+      if (!s) return `${base}?portal=parent`;
+      return `${base}?portal=parent&cls=${encodeURIComponent(s.cls)}&adm=${encodeURIComponent(s.admNo)}`;
+    }
+
+    function sharePortalWhatsApp(studentId = null) {
+      const link = getPortalShareUrl(studentId);
+      if (!studentId) {
+        const msg = state.lang === 'en'
+          ? `Assalamu Alaikum Parents,
+
+Use the link below to download Progress Report Cards (PDF) and log Daily Salah for *${state.madrasa.nameEn}*:
+
+🔗 ${link}`
+          : `അസ്സലാമു അലൈക്കും രക്ഷിതാക്കളേ,
+
+*${state.madrasa.nameMl}* പരീക്ഷാ ഫലം (Progress Report PDF) ഡൗൺലോഡ് ചെയ്യാനും, കുട്ടികളുടെ 5 നേരത്തെ നിസ്കാരം രേഖപ്പെടുത്താനും താഴെ കാണുന്ന ലിങ്ക് ഉപയോഗിക്കുക:
+
+🔗 ${link}`;
+        ui.waModalData = { phone: state.madrasa.phone, studentName: 'All Parents', parentName: 'Parents Group', text: msg };
+        ui.showShareModal = false;
+        render();
+      } else {
+        const s = state.students.find(x => x.id === studentId);
+        if (!s) return;
+        const msg = state.lang === 'en'
+          ? `Assalamu Alaikum *${s.parent}*,
+
+Click below to download the PDF Progress Card and log Daily Salah for *${s.name}* (${s.cls}):
+
+🔗 ${link}`
+          : `അസ്സലാമു അലൈക്കും *${s.parent}*,
+
+*${s.name}* (${s.cls}) എന്ന കുട്ടിയുടെ പ്രോഗ്രസ് കാർഡ് PDF ഡൗൺലോഡ് ചെയ്യാനും നിസ്കാരം രേഖപ്പെടുത്താനും താഴെ കാണുന്ന ലിങ്കിൽ ക്ലിക്ക് ചെയ്യുക:
+
+🔗 ${link}`;
+        ui.waModalData = { phone: s.whatsapp, studentName: s.name, parentName: s.parent, text: msg };
+        ui.showShareModal = false;
+        render();
+      }
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text);
+      showToast(t('toastCopied'));
+    }
+
+    // Fixed Universal HTML-to-PDF Generator (Visible On-Screen Overlay Capture so mobile browsers never render blank pages)
+    function generatePdfFromHtml(htmlString, filename, landscape = false) {
+      showToast(t('toastPdf'));
+      const overlay = document.createElement('div');
+      overlay.style.position = 'fixed';
+      overlay.style.inset = '0';
+      overlay.style.zIndex = '9999';
+      overlay.style.backgroundColor = 'rgba(15, 23, 42, 0.85)';
+      overlay.style.overflowY = 'auto';
+      overlay.style.padding = '16px';
+      overlay.style.display = 'flex';
+      overlay.style.flexDirection = 'column';
+      overlay.style.alignItems = 'center';
+
+      const statusBanner = document.createElement('div');
+      statusBanner.style.color = '#ffffff';
+      statusBanner.style.fontWeight = '700';
+      statusBanner.style.fontSize = '14px';
+      statusBanner.style.marginBottom = '12px';
+      statusBanner.style.padding = '8px 16px';
+      statusBanner.style.background = '#065f46';
+      statusBanner.style.borderRadius = '10px';
+      statusBanner.innerText = '⏳ PDF തയ്യാറാക്കുന്നു... ദയവായി 2 സെക്കൻഡ് കാത്തിരിക്കുക';
+
+      const wrapper = document.createElement('div');
+      wrapper.style.width = landscape ? '1020px' : '740px';
+      wrapper.style.maxWidth = '100%';
+      wrapper.style.backgroundColor = '#ffffff';
+      wrapper.style.color = '#0f172a';
+      wrapper.style.boxShadow = '0 20px 25px -5px rgba(0,0,0,0.3)';
+      wrapper.innerHTML = htmlString;
+
+      overlay.appendChild(statusBanner);
+      overlay.appendChild(wrapper);
+      document.body.appendChild(overlay);
+
+      setTimeout(() => {
+        html2pdf().set({
+          margin: 6,
+          filename: filename,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, scrollY: 0, backgroundColor: '#ffffff' },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: landscape ? 'landscape' : 'portrait' }
+        }).from(wrapper).save().then(() => {
+          if (document.body.contains(overlay)) document.body.removeChild(overlay);
+          showToast('✅ PDF ഡൗൺലോഡ് പൂർത്തിയായി!');
+        }).catch(() => {
+          if (document.body.contains(overlay)) document.body.removeChild(overlay);
+        });
+      }, 350);
+    }
+
+    function pdfHeaderHtml(subtitle) {
+      return `
+        <div style="text-align:center; border-bottom:2px solid #065f46; padding-bottom:10px; margin-bottom:14px; font-family:'Noto Sans Malayalam',sans-serif;">
+          <h2 style="margin:0; font-size:20px; font-weight:800; color:#022c22;">${state.madrasa.nameMl}</h2>
+          <p style="margin:2px 0; font-size:12px; font-weight:700; color:#334155;">${state.madrasa.nameEn} (${state.madrasa.regNo})</p>
+          <p style="margin:0; font-size:11px; color:#64748b;">${state.madrasa.address} • Phone: ${state.madrasa.phone}</p>
+          <div style="margin-top:8px; display:inline-block; background:#065f46; color:#fff; padding:3px 14px; border-radius:20px; font-size:12px; font-weight:700;">${subtitle}</div>
+        </div>
+      `;
+    }
+
+    function downloadStudentListPDF() {
+      const list = state.students.filter(s => ui.classFilter === 'ALL' || s.cls === ui.classFilter);
+      const rows = list.map((s, i) => `
+        <tr>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${i+1}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">${s.admNo}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">${s.name}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${s.cls}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${s.parent}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${s.whatsapp}</td>
+        </tr>
+      `).join('');
+
+      const html = `
+        <div style="padding:20px; background:#fff; color:#1e293b;">
+          ${pdfHeaderHtml(`STUDENT DIRECTORY (${ui.classFilter === 'ALL' ? 'Class 1 to +2' : ui.classFilter})`)}
+          <table style="width:100%; border-collapse:collapse; font-size:11px;">
+            <thead>
+              <tr style="background:#ecfdf5;">
+                <th style="border:1px solid #cbd5e1; padding:6px;">#</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Adm No</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Student Name</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Class</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Parent</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">WhatsApp</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <p style="margin-top:12px; font-size:11px; font-weight:700;">Total Students: ${list.length} | Generated on: ${new Date().toLocaleDateString()}</p>
+        </div>
+      `;
+      generatePdfFromHtml(html, `Madrasa_Students_${ui.classFilter}.pdf`, false);
+    }
+
+    function downloadFeesPDF(type) {
+      const isPaid = type === 'paid';
+      const list = state.students.filter(s => s.feePaid === isPaid);
+      const totalAmt = list.reduce((sum, s) => sum + (Number(s.feeAmount) || 0), 0);
+      const title = isPaid ? 'FEE PAID STUDENTS LIST (ഫീസ് അടച്ചവരുടെ പട്ടിക)' : 'FEE PENDING BALANCE LIST (ഫീസ് അടയ്ക്കാൻ ബാക്കിയുള്ളവരുടെ പട്ടിക)';
+
+      const rows = list.map((s, i) => `
+        <tr>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${i+1}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">${s.admNo}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">${s.name}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${s.cls}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${s.parent} (${s.whatsapp})</td>
+          <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">₹${s.feeAmount}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${isPaid ? `${s.receiptNo || '-'} (${s.paidDate || '-'})` : 'Pending'}</td>
+        </tr>
+      `).join('');
+
+      const html = `
+        <div style="padding:20px; background:#fff; color:#1e293b;">
+          ${pdfHeaderHtml(title)}
+          <table style="width:100%; border-collapse:collapse; font-size:11px;">
+            <thead>
+              <tr style="background:${isPaid ? '#ecfdf5' : '#fff1f2'};">
+                <th style="border:1px solid #cbd5e1; padding:6px;">#</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Adm No</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Student Name</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Class</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Parent & Contact</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Amount</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">${isPaid ? 'Receipt No & Date' : 'Status'}</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <div style="margin-top:14px; display:flex; justify-content:space-between; font-size:12px; font-weight:800;">
+            <span>Total Students: ${list.length}</span>
+            <span>Total ${isPaid ? 'Collected' : 'Pending Balance'}: ₹${totalAmt}</span>
+          </div>
+        </div>
+      `;
+      generatePdfFromHtml(html, isPaid ? 'Fee_Paid_List.pdf' : 'Fee_Pending_Balance_List.pdf', false);
+    }
+
+    function downloadFeeReceiptPDF(studentId) {
+      const s = state.students.find(x => x.id === studentId);
+      if (!s) return;
+      const html = `
+        <div style="padding:24px; background:#fff; border:2px solid #065f46; border-radius:12px; color:#1e293b;">
+          ${pdfHeaderHtml('OFFICIAL FEE RECEIPT / ഫീസ് രസീത്')}
+          <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; margin-bottom:14px; background:#f8fafc; padding:10px; border-radius:8px;">
+            <span>Receipt No: <b style="color:#065f46;">${s.receiptNo || 'N/A'}</b></span>
+            <span>Payment Date: <b>${s.paidDate || '-'}</b></span>
+          </div>
+          <table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:18px;">
+            <tr><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700; width:40%;">Student Name (വിദ്യാർത്ഥി)</td><td style="border:1px solid #cbd5e1; padding:8px;">${s.name}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700;">Admission No & Class</td><td style="border:1px solid #cbd5e1; padding:8px;">${s.admNo} — ${s.cls}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700;">Parent / Guardian</td><td style="border:1px solid #cbd5e1; padding:8px;">${s.parent} (${s.whatsapp})</td></tr>
+            <tr><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700;">Amount Paid (അടച്ച തുക)</td><td style="border:1px solid #cbd5e1; padding:8px; font-size:15px; font-weight:800; color:#065f46;">₹${s.feeAmount} /- (PAID)</td></tr>
+          </table>
+          <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; margin-top:24px;">
+            <span>Date: ${s.paidDate || new Date().toISOString().slice(0,10)}</span>
+            <span>Authorized Sign & Seal: ___________________</span>
+          </div>
+        </div>
+      `;
+      generatePdfFromHtml(html, `Receipt_${s.receiptNo || s.admNo}.pdf`, false);
+    }
+
+    function downloadClassMarklistPDF() {
+      const cls = ui.marklistClass;
+      const list = state.students.filter(s => s.cls === cls);
+      const subHeaders = state.subjects.map(sub => `<th style="border:1px solid #cbd5e1; padding:6px;">${subLabel(sub)}</th>`).join('');
+      const rows = list.map((s, idx) => {
+        let total = 0;
+        const cells = state.subjects.map(sub => {
+          const m = Number(s.marks[sub]) || 0;
+          total += m;
+          const gr = getSubjectGrade(m).grade;
+          return `<td style="border:1px solid #cbd5e1; padding:6px; text-align:center;"><b>${m}</b> (${gr})</td>`;
+        }).join('');
+        return `
+          <tr>
+            <td style="border:1px solid #cbd5e1; padding:6px; text-align:center;">${idx+1}</td>
+            <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">${s.admNo}</td>
+            <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">${s.name}</td>
+            ${cells}
+            <td style="border:1px solid #cbd5e1; padding:6px; text-align:center; font-weight:800; background:#f0fdf4;">${total} / ${state.subjects.length*100}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const html = `
+        <div style="padding:20px; background:#fff; color:#1e293b;">
+          ${pdfHeaderHtml(`CONSOLIDATED CLASS MARKLIST — ${cls}`)}
+          <table style="width:100%; border-collapse:collapse; font-size:11px;">
+            <thead>
+              <tr style="background:#ecfdf5;">
+                <th style="border:1px solid #cbd5e1; padding:6px;">#</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Adm No</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Student Name</th>
+                ${subHeaders}
+                <th style="border:1px solid #cbd5e1; padding:6px;">Total</th>
+              </tr>
+            </thead>
+            <tbody>${rows.length ? rows : `<tr><td colspan="10" style="padding:12px; text-align:center;">No students in ${cls}</td></tr>`}</tbody>
+          </table>
+          <div style="margin-top:16px; display:flex; justify-content:space-between; font-size:11px; font-weight:700;">
+            <span>Class Teacher Sign: _________________</span>
+            <span>Sadar Muallim Sign: _________________</span>
+          </div>
+        </div>
+      `;
+      generatePdfFromHtml(html, `Marklist_${cls.replace(' ','_')}.pdf`, true);
+    }
+
+    function salahBadgeText(v) {
+      if (v === 'jamaah') return 'Jamaah (ജമാഅത്ത്)';
+      if (v === 'alone') return 'Alone (ഒറ്റയ്ക്ക്)';
+      return 'Qaza (ഖളാ)';
+    }
+
+    function downloadIndividualSalahPDF(studentId) {
+      const s = state.students.find(x => x.id === studentId);
+      if (!s) return;
+      const history = (s.salahHistory && s.salahHistory.length) ? s.salahHistory : [
+        { date: new Date().toISOString().slice(0,10), ...s.salah }
+      ];
+
+      let jamaahTotal = 0, aloneTotal = 0, qazaTotal = 0;
+      const rows = history.map((h, i) => {
+        ['fajr','dhuhr','asr','maghrib','isha'].forEach(p => {
+          if (h[p] === 'jamaah') jamaahTotal++;
+          else if (h[p] === 'alone') aloneTotal++;
+          else qazaTotal++;
+        });
+        return `
+          <tr>
+            <td style="border:1px solid #cbd5e1; padding:6px; text-align:center;">${i+1}</td>
+            <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">${h.date}</td>
+            <td style="border:1px solid #cbd5e1; padding:6px;">${salahBadgeText(h.fajr)}</td>
+            <td style="border:1px solid #cbd5e1; padding:6px;">${salahBadgeText(h.dhuhr)}</td>
+            <td style="border:1px solid #cbd5e1; padding:6px;">${salahBadgeText(h.asr)}</td>
+            <td style="border:1px solid #cbd5e1; padding:6px;">${salahBadgeText(h.maghrib)}</td>
+            <td style="border:1px solid #cbd5e1; padding:6px;">${salahBadgeText(h.isha)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const html = `
+        <div style="padding:20px; background:#fff; border:2px solid #065f46; border-radius:10px; color:#1e293b;">
+          ${pdfHeaderHtml('STUDENT SALAH TRACKING CHART (നിസ്കാര ചാർട്ട്)')}
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:12px; background:#f8fafc; padding:10px; border-radius:8px; margin-bottom:12px;">
+            <div><b>Student Name:</b> ${s.name}</div>
+            <div><b>Admission No:</b> ${s.admNo}</div>
+            <div><b>Class:</b> ${s.cls}</div>
+            <div><b>Parent:</b> ${s.parent} (${s.whatsapp})</div>
+          </div>
+          <table style="width:100%; border-collapse:collapse; font-size:11px; margin-bottom:14px;">
+            <thead>
+              <tr style="background:#ecfdf5;">
+                <th style="border:1px solid #cbd5e1; padding:6px;">#</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Date</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Subhi (Fajr)</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Dhuhr</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Asr</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Maghrib</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Isha</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <div style="display:flex; justify-content:space-between; background:#f0fdf4; padding:10px; border-radius:8px; font-size:12px; font-weight:800;">
+            <span style="color:#065f46;">🕌 Jamaah: ${jamaahTotal}</span>
+            <span style="color:#0369a1;">🤲 Alone: ${aloneTotal}</span>
+            <span style="color:#b45309;">⏳ Qaza: ${qazaTotal}</span>
+          </div>
+          <div style="margin-top:18px; display:flex; justify-content:space-between; font-size:11px; font-weight:700;">
+            <span>Parent Sign: _________________</span>
+            <span>Ustad Sign: _________________</span>
+          </div>
+        </div>
+      `;
+      generatePdfFromHtml(html, `Salah_Chart_${s.admNo}_${s.name}.pdf`, false);
+    }
+
+    function downloadAllSalahReportPDF() {
+      const rows = state.students.map((s, i) => `
+        <tr>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${i+1}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">${s.name} (${s.admNo})</td>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${s.cls}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${salahBadgeText(s.salah.fajr)}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${salahBadgeText(s.salah.dhuhr)}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${salahBadgeText(s.salah.asr)}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${salahBadgeText(s.salah.maghrib)}</td>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${salahBadgeText(s.salah.isha)}</td>
+        </tr>
+      `).join('');
+
+      const html = `
+        <div style="padding:20px; background:#fff; color:#1e293b;">
+          ${pdfHeaderHtml(`ALL STUDENTS SALAH REPORT — ${new Date().toLocaleDateString()}`)}
+          <table style="width:100%; border-collapse:collapse; font-size:11px;">
+            <thead>
+              <tr style="background:#ecfdf5;">
+                <th style="border:1px solid #cbd5e1; padding:6px;">#</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Student</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Class</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Fajr</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Dhuhr</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Asr</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Maghrib</th>
+                <th style="border:1px solid #cbd5e1; padding:6px;">Isha</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+      generatePdfFromHtml(html, `All_Students_Salah_Report.pdf`, true);
+    }
+
+    function downloadReportPDF(studentId) {
+      const el = document.getElementById('pdf-report-card');
+      const s = state.students.find(x => x.id === studentId);
+      if (!el || !s) return;
+      generatePdfFromHtml(el.outerHTML, `${s.admNo}_${s.name}_Progress_Report.pdf`, false);
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `madrasa_backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      showToast(t('toastSaved'));
+    }
+
+    function renderLangSwitch() {
+      return `
+        <div class="inline-flex rounded-lg bg-emerald-950 p-0.5 border border-emerald-700 text-xs font-bold">
+          <button onclick="setLanguage('ml')" class="px-2.5 py-1 rounded-md transition ${state.lang==='ml' ? 'bg-amber-400 text-emerald-950' : 'text-emerald-200 hover:text-white'}">മലയാളം</button>
+          <button onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md transition ${state.lang==='en' ? 'bg-amber-400 text-emerald-950' : 'text-emerald-200 hover:text-white'}">English</button>
+        </div>
+      `;
+    }
+
+    function render() {
+      const root = document.getElementById('app');
+      if (ui.isParentPortal) {
+        root.innerHTML = renderParentPortal();
+        return;
+      }
+
+      const filteredStudents = state.students.filter(s => {
+        const matchCls = ui.classFilter === 'ALL' || s.cls === ui.classFilter;
+        const q = ui.searchQuery.toLowerCase();
+        const matchQ = !q || s.name.toLowerCase().includes(q) || s.admNo.toLowerCase().includes(q) || s.parent.toLowerCase().includes(q);
+        return matchCls && matchQ;
+      });
+
+      const pendingFees = state.students.filter(s => !s.feePaid);
+      const presentCount = state.students.filter(s => s.attendance === 'Present').length;
+      const madrasaTitle = state.lang === 'en' ? state.madrasa.nameEn : state.madrasa.nameMl;
+      const attPct = state.students.length ? Math.round((presentCount/state.students.length)*100) : 0;
+
+      root.innerHTML = `
+        ${ui.toast ? `<div class="fixed top-4 right-4 z-50 bg-emerald-800 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-semibold">${ui.toast}</div>` : ''}
+
+        <header class="bg-emerald-900 text-white sticky top-0 z-30 shadow-md">
+          <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-extrabold text-xl">🕌</div>
+              <div>
+                <h1 class="font-bold text-base md:text-lg leading-tight">${madrasaTitle}</h1>
+                <p class="text-[11px] text-emerald-200">${state.madrasa.regNo} • ${state.madrasa.address}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${renderLangSwitch()}
+              <button onclick="ui.showEditMadrasa=true; render()" class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-xs font-semibold border border-emerald-700">${t('editName')}</button>
+              <button onclick="ui.showShareModal=true; render()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-semibold">${t('shareLinkBtn')}</button>
+              <button onclick="ui.isParentPortal=true; render()" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-bold">${t('parentPortalBtn')}</button>
+            </div>
+          </div>
+
+          <nav class="bg-emerald-950/60 border-t border-emerald-800 overflow-x-auto no-scrollbar">
+            <div class="max-w-7xl mx-auto px-4 flex gap-1 py-1.5 text-xs md:text-sm font-semibold whitespace-nowrap">
+              ${[
+                ['dashboard', t('tabDashboard')],
+                ['students', t('tabStudents')],
+                ['fees', t('tabFees')],
+                ['exams', t('tabExams')],
+                ['grades', t('tabGrades')],
+                ['salah', t('tabSalah')],
+                ['staff', t('tabStaff')]
+              ].map(([id, label]) => `
+                <button onclick="ui.activeTab='${id}'; render()" class="px-3 py-2 rounded-lg transition ${ui.activeTab === id ? 'bg-amber-400 text-emerald-950 font-bold' : 'text-emerald-100 hover:bg-emerald-800'}">${label}</button>
+              `).join('')}
+            </div>
+          </nav>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 py-6">
+          ${ui.activeTab === 'dashboard' ? `
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+              <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <p class="text-xs text-slate-500 font-semibold">${t('totalStudents')}</p>
+                <p class="text-2xl font-extrabold text-emerald-800 mt-1">${state.students.length}</p>
+                <p class="text-[11px] text-slate-400 mt-1">${t('classRange')}</p>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <p class="text-xs text-slate-500 font-semibold">${t('todayAttendance')}</p>
+                <p class="text-2xl font-extrabold text-sky-700 mt-1">${presentCount} / ${state.students.length}</p>
+                <p class="text-[11px] text-emerald-600 mt-1">${attPct}% Present</p>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <p class="text-xs text-slate-500 font-semibold">${t('pendingFees')}</p>
+                <p class="text-2xl font-extrabold text-rose-600 mt-1">${pendingFees.length}</p>
+                <button onclick="ui.activeTab='fees'; render()" class="text-[11px] text-rose-600 underline mt-1 font-semibold">${t('sendReminderLink')}</button>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <p class="text-xs text-slate-500 font-semibold">${t('waSender')}</p>
+                <p class="text-lg font-extrabold text-emerald-700 mt-1">${state.madrasa.phone}</p>
+                <p class="text-[11px] text-slate-500 mt-1">${t('normalWaActive')}</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h2 class="font-bold text-base text-slate-800">${t('pendingListTitle')}</h2>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="downloadFeesPDF('pending')" class="px-3 py-1.5 bg-rose-600 text-white rounded-lg text-xs font-bold">${t('downloadPendingPdfBtn')}</button>
+                  <button onclick="ui.showShareModal=true; render()" class="px-3 py-1.5 bg-emerald-700 text-white rounded-lg text-xs font-semibold">${t('givePortalLink')}</button>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                  <thead class="bg-slate-100 text-slate-600 text-xs">
+                    <tr>
+                      <th class="p-3 rounded-l-lg">${t('thAdm')}</th>
+                      <th class="p-3">${t('thStudent')}</th>
+                      <th class="p-3">${t('thClass')}</th>
+                      <th class="p-3">${t('thParentWa')}</th>
+                      <th class="p-3">${t('thFee')}</th>
+                      <th class="p-3 rounded-r-lg">${t('thAction')}</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${pendingFees.map(s => `
+                      <tr>
+                        <td class="p-3 font-mono text-xs font-bold">${s.admNo}</td>
+                        <td class="p-3 font-bold">${s.name}</td>
+                        <td class="p-3"><span class="px-2 py-0.5 bg-emerald-50 text-emerald-800 rounded text-xs font-semibold">${s.cls}</span></td>
+                        <td class="p-3 text-xs">${s.parent} (${s.whatsapp})</td>
+                        <td class="p-3 font-bold text-rose-600">₹${s.feeAmount}</td>
+                        <td class="p-3">
+                          <button onclick="openFeeReminderModal('${s.id}')" class="px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white rounded-lg text-xs font-bold">${t('waReminderBtn')}</button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ''}
+
+          ${ui.activeTab === 'students' ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div>
+                  <h2 class="font-bold text-lg text-slate-800">${t('studentsTitle')}</h2>
+                  <p class="text-xs text-slate-500">${t('studentsSub')}</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="downloadAttendanceReportPDF()" class="px-3 py-2 bg-sky-700 hover:bg-sky-800 text-white rounded-xl text-xs font-bold">${t('downloadAttPdfBtn')}</button>
+                  <button onclick="downloadStudentListPDF()" class="px-3 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold">${t('downloadStudentsPdfBtn')}</button>
+                  <button onclick="ui.showAddStudent=true; render()" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold">${t('addStudentBtn')}</button>
+                </div>
+              </div>
+
+              <div class="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2">
+                <label class="flex items-center gap-2 text-xs font-bold text-amber-950 cursor-pointer">
+                  <input type="checkbox" ${state.autoAttendanceNotify ? 'checked' : ''} onchange="toggleAutoAttNotify(this.checked)" class="w-4 h-4 accent-emerald-700 rounded" />
+                  <span>🔔 ${t('autoAttNotifyLabel')}</span>
+                </label>
+              </div>
+
+              <div class="flex flex-wrap gap-2 mb-4">
+                <input type="text" placeholder="${t('searchPlaceholder')}" value="${ui.searchQuery}" oninput="ui.searchQuery=this.value; render()" class="px-3 py-2 border border-slate-300 rounded-xl text-xs w-full md:w-64" />
+                <select onchange="ui.classFilter=this.value; render()" class="px-3 py-2 border border-slate-300 rounded-xl text-xs font-semibold">
+                  <option value="ALL" ${ui.classFilter==='ALL'?'selected':''}>${t('allClasses')}</option>
+                  ${CLASSES.map(c => `<option value="${c}" ${ui.classFilter===c?'selected':''}>${c}</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                  <thead class="bg-slate-100 text-slate-600 text-xs">
+                    <tr>
+                      <th class="p-3">${t('thAdm')}</th>
+                      <th class="p-3">${t('thStudent')}</th>
+                      <th class="p-3">${t('thClass')}</th>
+                      <th class="p-3">${t('thParentWa')}</th>
+                      <th class="p-3">${t('thAttendance')}</th>
+                      <th class="p-3">${t('thAction')}</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${filteredStudents.map(s => `
+                      <tr>
+                        <td class="p-3 font-mono text-xs font-bold">${s.admNo}</td>
+                        <td class="p-3 font-bold text-slate-800">${s.name}</td>
+                        <td class="p-3"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-900 rounded text-xs font-bold">${s.cls}</span></td>
+                        <td class="p-3 text-xs">${s.parent} (${s.whatsapp})</td>
+                        <td class="p-3">
+                          <div class="flex items-center gap-1.5">
+                            <button onclick="toggleAttendance('${s.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${s.attendance==='Present' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">${s.attendance}</button>
+                            <button onclick="sendAttendanceNotification('${s.id}')" title="Send Attendance WhatsApp Notification" class="px-2 py-1 rounded-lg bg-green-600 hover:bg-green-700 text-white text-[11px] font-bold">${t('sendAttAlertBtn')}</button>
+                          </div>
+                        </td>
+                        <td class="p-3 flex flex-wrap gap-1.5">
+                          <button onclick="ui.editingStudent=JSON.parse(JSON.stringify(state.students.find(x=>x.id==='${s.id}'))); render()" class="px-2.5 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg text-xs font-bold">✏️ Edit</button>
+                          <button onclick="sharePortalWhatsApp('${s.id}')" class="px-2.5 py-1 bg-sky-100 hover:bg-sky-200 text-sky-900 rounded-lg text-xs font-bold">🔗 Link</button>
+                          <button onclick="ui.deletingStudent=state.students.find(x=>x.id==='${s.id}'); render()" class="px-2.5 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded-lg text-xs font-bold">${t('deleteBtn')}</button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ''}
+
+          ${ui.activeTab === 'fees' ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+                <div>
+                  <h2 class="font-bold text-lg text-slate-800">${t('feesTitle')}</h2>
+                  <p class="text-xs text-slate-500">${t('feesSub')}</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="downloadFeesPDF('paid')" class="px-3 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold">${t('downloadPaidPdfBtn')}</button>
+                  <button onclick="downloadFeesPDF('pending')" class="px-3 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold">${t('downloadPendingPdfBtn')}</button>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                  <thead class="bg-slate-100 text-slate-600 text-xs">
+                    <tr>
+                      <th class="p-3">${t('thStudent')}</th>
+                      <th class="p-3">${t('thClass')}</th>
+                      <th class="p-3">${t('thFee')}</th>
+                      <th class="p-3">${t('thStatus')}</th>
+                      <th class="p-3">${t('thReceiptDate')}</th>
+                      <th class="p-3">${t('thAction')}</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${state.students.map(s => `
+                      <tr>
+                        <td class="p-3 font-bold">${s.name} <span class="text-xs font-normal text-slate-400">(${s.admNo})</span></td>
+                        <td class="p-3 text-xs font-semibold">${s.cls}</td>
+                        <td class="p-3 font-bold">₹${s.feeAmount}</td>
+                        <td class="p-3">
+                          <span class="px-2.5 py-1 rounded-full text-xs font-bold ${s.feePaid ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
+                            ${s.feePaid ? t('paidBadge') : t('pendingBadge')}
+                          </span>
+                        </td>
+                        <td class="p-3 text-xs font-mono">
+                          ${s.feePaid ? `<span class="font-bold text-emerald-900">${s.receiptNo || 'No Receipt #'}</span><br/><span class="text-slate-500">${s.paidDate || '-'}</span>` : '<span class="text-slate-400">-</span>'}
+                        </td>
+                        <td class="p-3 flex flex-wrap gap-1.5">
+                          ${s.feePaid ? `
+                            <button onclick="openPaymentModal('${s.id}')" class="px-2.5 py-1.5 bg-amber-100 text-amber-900 rounded-lg text-xs font-bold">${t('editReceiptBtn')}</button>
+                            <button onclick="downloadFeeReceiptPDF('${s.id}')" class="px-2.5 py-1.5 bg-slate-800 text-white rounded-lg text-xs font-bold">${t('downloadReceiptPdfBtn')}</button>
+                            <button onclick="markFeeUnpaid('${s.id}')" class="px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold">${t('markUnpaidBtn')}</button>
+                          ` : `
+                            <button onclick="openPaymentModal('${s.id}')" class="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-bold">${t('recordPaymentBtn')}</button>
+                            <button onclick="openFeeReminderModal('${s.id}')" class="px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white rounded-lg text-xs font-bold">${t('sendWaBtn')}</button>
+                          `}
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ''}
+
+          ${ui.activeTab === 'exams' ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-100">
+                <div>
+                  <h2 class="font-bold text-lg text-slate-800">${t('examsTitle')}</h2>
+                  <p class="text-xs text-slate-500">${t('examsSub')}</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 bg-emerald-50 p-2 rounded-xl border border-emerald-200">
+                  <span class="text-xs font-bold text-emerald-900">${t('selectClassMarklist')}</span>
+                  <select onchange="ui.marklistClass=this.value; render()" class="px-2.5 py-1.5 bg-white border border-emerald-300 rounded-lg text-xs font-bold">
+                    ${CLASSES.map(c => `<option value="${c}" ${ui.marklistClass===c?'selected':''}>${c}</option>`).join('')}
+                  </select>
+                  <button onclick="downloadClassMarklistPDF()" class="px-3 py-1.5 bg-emerald-800 hover:bg-emerald-900 text-white rounded-lg text-xs font-bold">${t('downloadClassMarklistPdf')}</button>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                ${state.students.map(s => `
+                  <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                      <div>
+                        <span class="font-mono text-xs font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">${s.admNo}</span>
+                        <span class="font-bold text-base ml-2">${s.name}</span>
+                        <span class="text-xs text-slate-500 ml-1">(${s.cls})</span>
+                      </div>
+                      <button onclick="sharePortalWhatsApp('${s.id}')" class="px-3 py-1 bg-green-600 text-white rounded-lg text-xs font-bold">${t('sendStudentLink')}</button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
+                      ${state.subjects.map(sub => {
+                        const val = s.marks[sub] ?? 0;
+                        const gr = getSubjectGrade(val);
+                        return `
+                          <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                            <label class="block text-[11px] font-bold text-slate-600 truncate">${subLabel(sub)}</label>
+                            <div class="flex items-center justify-between gap-1 mt-1">
+                              <input type="number" min="0" max="100" value="${val}" onchange="updateMark('${s.id}', '${sub}', this.value)" class="w-14 px-2 py-1 border border-slate-300 rounded text-xs font-bold" />
+                              <span class="px-2 py-0.5 rounded text-xs font-extrabold ${gr.grade==='Failed' ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-900'}">${gr.grade}</span>
+                            </div>
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${ui.activeTab === 'grades' ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm max-w-3xl">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 class="font-bold text-lg text-slate-800">${t('gradesTitle')}</h2>
+                  <p class="text-xs text-slate-500">${t('gradesSub')}</p>
+                </div>
+                <button onclick="addGradeRule()" class="px-3 py-2 bg-emerald-700 text-white rounded-xl text-xs font-bold">${t('addGradeBtn')}</button>
+              </div>
+              <div class="space-y-2">
+                ${state.gradeRules.map((g, idx) => `
+                  <div class="flex flex-wrap items-center gap-2 p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <input type="text" value="${g.grade}" onchange="updateGradeRule(${idx}, 'grade', this.value)" class="w-20 px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-extrabold text-center" />
+                    <span class="text-xs text-slate-500">${t('markLabel')}</span>
+                    <input type="number" value="${g.min}" onchange="updateGradeRule(${idx}, 'min', Number(this.value))" class="w-16 px-2 py-1.5 border border-slate-300 rounded-lg text-xs font-bold text-center" />
+                    <span class="text-xs text-slate-500">${t('fromLabel')}</span>
+                    <input type="number" value="${g.max}" onchange="updateGradeRule(${idx}, 'max', Number(this.value))" class="w-16 px-2 py-1.5 border border-slate-300 rounded-lg text-xs font-bold text-center" />
+                    <span class="text-xs text-slate-500">${t('toLabel')}</span>
+                    <input type="text" value="${g.remark}" onchange="updateGradeRule(${idx}, 'remark', this.value)" class="flex-1 min-w-[140px] px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs" />
+                    <button onclick="deleteGradeRule(${idx})" class="px-2.5 py-1.5 bg-rose-100 text-rose-700 rounded-lg text-xs font-bold">✕</button>
+                  </div>
+                `).join('')}
+              </div>
+              <button onclick="saveState(); showToast(t('toastSaved'))" class="mt-4 px-5 py-2.5 bg-emerald-800 text-white rounded-xl text-xs font-bold">${t('saveGradesBtn')}</button>
+            </div>
+          ` : ''}
+
+          ${ui.activeTab === 'salah' ? `
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <h2 class="font-bold text-lg text-slate-800">${t('salahTitle')}</h2>
+                  <p class="text-xs text-slate-500">${t('salahSub')}</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="downloadAllSalahReportPDF()" class="px-3 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold">${t('downloadAllSalahPdf')}</button>
+                  <button onclick="ui.showShareModal=true; render()" class="px-3 py-2 bg-sky-600 text-white rounded-xl text-xs font-bold">${t('givePortalLink')}</button>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-slate-100 text-slate-600">
+                    <tr>
+                      <th class="p-3">${t('thStudent')}</th>
+                      <th class="p-3">${t('thClass')}</th>
+                      <th class="p-3">${t('fajr')}</th>
+                      <th class="p-3">${t('dhuhr')}</th>
+                      <th class="p-3">${t('asr')}</th>
+                      <th class="p-3">${t('maghrib')}</th>
+                      <th class="p-3">${t('isha')}</th>
+                      <th class="p-3">${t('thAction')}</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${state.students.map(s => `
+                      <tr>
+                        <td class="p-3 font-bold text-sm">${s.name}</td>
+                        <td class="p-3">${s.cls}</td>
+                        ${['fajr','dhuhr','asr','maghrib','isha'].map(p => {
+                          const v = s.salah[p];
+                          const badge = v==='jamaah' ? `<span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">${t('jamaah')}</span>`
+                                      : v==='alone' ? `<span class="px-2 py-0.5 bg-sky-100 text-sky-800 rounded font-bold">${t('alone')}</span>`
+                                      : `<span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-bold">${t('qaza')}</span>`;
+                          return `<td class="p-3">${badge}</td>`;
+                        }).join('')}
+                        <td class="p-3">
+                          <button onclick="downloadIndividualSalahPDF('${s.id}')" class="px-2.5 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-xs font-bold">${t('downloadIndividualSalahPdf')}</button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ''}
+
+          ${ui.activeTab === 'staff' ? `
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <h2 class="font-bold text-base mb-3">${t('ustadsTitle')}</h2>
+                <div class="space-y-3">
+                  ${state.ustads.map(u => `
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
+                      <div>
+                        <p class="font-bold text-sm">${u.name}</p>
+                        <p class="text-xs text-slate-500">${u.role} • ${u.classes}</p>
+                      </div>
+                      <span class="text-xs font-mono font-bold text-emerald-800">${u.phone}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <h2 class="font-bold text-base mb-2">${t('backupTitle')}</h2>
+                <p class="text-xs text-slate-500 mb-4">${t('backupSub')}</p>
+                <button onclick="exportBackup()" class="px-4 py-2.5 bg-emerald-800 text-white rounded-xl text-xs font-bold">${t('downloadBackupBtn')}</button>
+              </div>
+            </div>
+          ` : ''}
+        </main>
+
+        <!-- Fee Payment & Madrasa Receipt Modal -->
+        ${ui.paymentModalStudent ? `
+          <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl">
+              <h3 class="font-bold text-base mb-1">${t('modalFeePayment')}</h3>
+              <p class="text-xs text-slate-500 mb-4"><b>${ui.paymentModalStudent.name}</b> (${ui.paymentModalStudent.cls} • ${ui.paymentModalStudent.admNo})</p>
+              <div class="space-y-3 text-xs">
+                <div>
+                  <label class="font-bold block mb-1">മദ്രസ രസീത് നമ്പർ (Madrasa Receipt No)</label>
+                  <input id="pay-receipt" type="text" value="${ui.paymentModalStudent.receiptNo || ''}" placeholder="ഉദാ: RCP-405" class="w-full px-3 py-2 border rounded-xl font-bold uppercase" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">ഫീസ് അടച്ച തീയതി (Payment Date)</label>
+                  <input id="pay-date" type="date" value="${ui.paymentModalStudent.paidDate || new Date().toISOString().slice(0,10)}" class="w-full px-3 py-2 border rounded-xl font-bold" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">അടച്ച തുക (Amount ₹)</label>
+                  <input id="pay-amt" type="number" value="${ui.paymentModalStudent.feeAmount}" class="w-full px-3 py-2 border rounded-xl font-bold" />
+                </div>
+              </div>
+              <div class="flex justify-end gap-2 mt-4">
+                <button onclick="ui.paymentModalStudent=null; render()" class="px-4 py-2 border rounded-xl text-xs font-bold">${t('cancelBtn')}</button>
+                <button onclick="saveFeePayment('${ui.paymentModalStudent.id}')" class="px-4 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold">${t('saveLockBtn')}</button>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Editable WhatsApp Reminder Modal -->
+        ${ui.waModalData ? `
+          <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl">
+              <h3 class="font-bold text-base mb-1">${t('modalWaEditTitle')}</h3>
+              <p class="text-xs text-slate-500 mb-3">${t('modalWaEditSub')}</p>
+              <div class="space-y-3 text-xs">
+                <div>
+                  <label class="font-bold block mb-1">Recipient WhatsApp Number (${ui.waModalData.parentName})</label>
+                  <input id="wa-edit-phone" type="text" value="${ui.waModalData.phone}" class="w-full px-3 py-2 border rounded-xl font-mono font-bold" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Message Text (നിങ്ങൾക്ക് ആവശ്യമുള്ളതുപോലെ എഡിറ്റ് ചെയ്യാം)</label>
+                  <textarea id="wa-edit-text" rows="6" class="w-full px-3 py-2 border rounded-xl leading-relaxed">${ui.waModalData.text}</textarea>
+                </div>
+              </div>
+              <div class="flex justify-end gap-2 mt-4">
+                <button onclick="ui.waModalData=null; render()" class="px-4 py-2 border rounded-xl text-xs font-bold">${t('cancelBtn')}</button>
+                <button onclick="sendEditedWhatsAppNow()" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-xl text-xs font-bold">${t('sendNowWaBtn')}</button>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Delete Confirmation Modal -->
+        ${ui.deletingStudent ? `
+          <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border-2 border-rose-200">
+              <div class="flex items-center gap-3 text-rose-700 mb-2">
+                <span class="text-2xl">⚠️</span>
+                <h3 class="font-bold text-base">${t('confirmDeleteTitle')}</h3>
+              </div>
+              <p class="text-xs text-slate-600 mb-4">
+                <b>${ui.deletingStudent.name}</b> (${ui.deletingStudent.admNo} - ${ui.deletingStudent.cls}) ${t('confirmDeleteMsg')}
+              </p>
+              <div class="flex justify-end gap-2">
+                <button onclick="ui.deletingStudent=null; render()" class="px-4 py-2 border border-slate-300 rounded-xl text-xs font-bold">${t('cancelBtn')}</button>
+                <button onclick="confirmDeleteStudent('${ui.deletingStudent.id}')" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold">${t('confirmDeleteBtn')}</button>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+
+        ${ui.showEditMadrasa ? `
+          <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl">
+              <h3 class="font-bold text-base mb-3">${t('modalEditMadrasa')}</h3>
+              <div class="space-y-3 text-xs">
+                <div>
+                  <label class="font-bold block mb-1">മദ്രസയുടെ പേര് (Malayalam)</label>
+                  <input id="m-name-ml" type="text" value="${state.madrasa.nameMl}" class="w-full px-3 py-2 border rounded-xl" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Madrasa Name (English)</label>
+                  <input id="m-name-en" type="text" value="${state.madrasa.nameEn}" class="w-full px-3 py-2 border rounded-xl" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Register No</label>
+                  <input id="m-reg" type="text" value="${state.madrasa.regNo}" class="w-full px-3 py-2 border rounded-xl" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Office WhatsApp Number</label>
+                  <input id="m-phone" type="text" value="${state.madrasa.phone}" class="w-full px-3 py-2 border rounded-xl" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Address</label>
+                  <input id="m-addr" type="text" value="${state.madrasa.address}" class="w-full px-3 py-2 border rounded-xl" />
+                </div>
+              </div>
+              <div class="flex justify-end gap-2 mt-4">
+                <button onclick="ui.showEditMadrasa=false; render()" class="px-4 py-2 border rounded-xl text-xs font-bold">${t('cancelBtn')}</button>
+                <button onclick="saveMadrasaInfo()" class="px-4 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold">${t('saveBtn')}</button>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+
+        ${ui.editingStudent ? `
+          <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl">
+              <h3 class="font-bold text-base mb-3">${t('modalEditStudent')}</h3>
+              <div class="space-y-3 text-xs">
+                <div>
+                  <label class="font-bold block mb-1">Admission No</label>
+                  <input id="es-adm" type="text" value="${ui.editingStudent.admNo}" class="w-full px-3 py-2 border rounded-xl" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Student Name</label>
+                  <input id="es-name" type="text" value="${ui.editingStudent.name}" class="w-full px-3 py-2 border rounded-xl" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Class</label>
+                  <select id="es-cls" class="w-full px-3 py-2 border rounded-xl">
+                    ${CLASSES.map(c => `<option value="${c}" ${ui.editingStudent.cls===c?'selected':''}>${c}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Parent Name</label>
+                  <input id="es-parent" type="text" value="${ui.editingStudent.parent}" class="w-full px-3 py-2 border rounded-xl" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">WhatsApp Number</label>
+                  <input id="es-wa" type="text" value="${ui.editingStudent.whatsapp}" class="w-full px-3 py-2 border rounded-xl" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Monthly Fee (₹)</label>
+                  <input id="es-fee" type="number" value="${ui.editingStudent.feeAmount}" class="w-full px-3 py-2 border rounded-xl" />
+                </div>
+              </div>
+              <div class="flex justify-end gap-2 mt-4">
+                <button onclick="ui.editingStudent=null; render()" class="px-4 py-2 border rounded-xl text-xs font-bold">${t('cancelBtn')}</button>
+                <button onclick="saveEditedStudent()" class="px-4 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold">${t('saveLockBtn')}</button>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+
+        ${ui.showAddStudent ? `
+          <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl">
+              <h3 class="font-bold text-base mb-3">${t('modalAddStudent')}</h3>
+              <div class="space-y-3 text-xs">
+                <input id="ns-adm" type="text" placeholder="Admission No (e.g. ADM-107)" class="w-full px-3 py-2 border rounded-xl" />
+                <input id="ns-name" type="text" placeholder="Student Name" class="w-full px-3 py-2 border rounded-xl" />
+                <select id="ns-cls" class="w-full px-3 py-2 border rounded-xl">
+                  ${CLASSES.map(c => `<option value="${c}">${c}</option>`).join('')}
+                </select>
+                <input id="ns-parent" type="text" placeholder="Parent Name" class="w-full px-3 py-2 border rounded-xl" />
+                <input id="ns-wa" type="text" placeholder="WhatsApp Number (10 digits)" class="w-full px-3 py-2 border rounded-xl" />
+                <input id="ns-fee" type="number" value="300" placeholder="Monthly Fee" class="w-full px-3 py-2 border rounded-xl" />
+              </div>
+              <div class="flex justify-end gap-2 mt-4">
+                <button onclick="ui.showAddStudent=false; render()" class="px-4 py-2 border rounded-xl text-xs font-bold">${t('cancelBtn')}</button>
+                <button onclick="addNewStudent()" class="px-4 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold">${t('saveBtn')}</button>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+
+        ${ui.showShareModal ? `
+          <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl">
+              <h3 class="font-bold text-base mb-1">${t('modalShareTitle')}</h3>
+              <p class="text-xs text-slate-500 mb-4">${t('modalShareSub')}</p>
+
+              <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 mb-4">
+                <p class="text-xs font-bold text-slate-700 mb-1">${t('sharePublicTitle')}</p>
+                <input readonly value="${getPortalShareUrl()}" class="w-full px-2.5 py-1.5 bg-white border rounded text-[11px] font-mono mb-2" />
+                <div class="flex gap-2">
+                  <button onclick="copyText('${getPortalShareUrl()}')" class="px-3 py-1.5 bg-slate-800 text-white rounded-lg text-xs font-bold">${t('copyLinkBtn')}</button>
+                  <button onclick="sharePortalWhatsApp()" class="px-3 py-1.5 bg-green-600 text-white rounded-lg text-xs font-bold">${t('shareWaBtn')}</button>
+                </div>
+              </div>
+
+              ${state.students.length > 0 ? `
+                <div class="p-3 bg-emerald-50/60 rounded-xl border border-emerald-200">
+                  <p class="text-xs font-bold text-emerald-900 mb-1">${t('shareStudentTitle')}</p>
+                  <select onchange="ui.shareStudentId=this.value; render()" class="w-full px-2.5 py-1.5 bg-white border rounded text-xs font-semibold mb-2">
+                    ${state.students.map(s => `<option value="${s.id}" ${ui.shareStudentId===s.id?'selected':''}>${s.admNo} - ${s.name} (${s.cls})</option>`).join('')}
+                  </select>
+                  <input readonly value="${getPortalShareUrl(ui.shareStudentId || state.students[0].id)}" class="w-full px-2.5 py-1.5 bg-white border rounded text-[11px] font-mono mb-2" />
+                  <div class="flex gap-2">
+                    <button onclick="copyText('${getPortalShareUrl(ui.shareStudentId || state.students[0].id)}')" class="px-3 py-1.5 bg-slate-800 text-white rounded-lg text-xs font-bold">${t('copyLinkBtn')}</button>
+                    <button onclick="sharePortalWhatsApp('${ui.shareStudentId || state.students[0].id}')" class="px-3 py-1.5 bg-green-600 text-white rounded-lg text-xs font-bold">${t('sendToParentBtn')}</button>
+                  </div>
+                </div>
+              ` : ''}
+
+              <div class="flex justify-end mt-4">
+                <button onclick="ui.showShareModal=false; render()" class="px-4 py-2 bg-slate-200 rounded-xl text-xs font-bold">${t('closeBtn')}</button>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function renderParentPortal() {
+      const found = state.students.find(s =>
+        s.cls === ui.parentSearchCls && s.admNo.trim().toLowerCase() === ui.parentSearchAdm.trim().toLowerCase()
+      );
+
+      let totalMarks = 0;
+      if (found) {
+        state.subjects.forEach(sub => totalMarks += (Number(found.marks[sub]) || 0));
+      }
+
+      const madrasaTitle = state.lang === 'en' ? state.madrasa.nameEn : state.madrasa.nameMl;
+
+      return `
+        ${ui.toast ? `<div class="fixed top-4 right-4 z-50 bg-emerald-800 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-semibold">${ui.toast}</div>` : ''}
+        <header class="bg-emerald-900 text-white py-4 px-4 shadow">
+          <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h1 class="font-bold text-base md:text-lg">${madrasaTitle}</h1>
+              <p class="text-xs text-emerald-200">${t('parentPortalSub')}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              ${renderLangSwitch()}
+              ${!ui.standaloneParent ? `<button onclick="ui.isParentPortal=false; render()" class="px-3 py-1.5 bg-white text-emerald-950 rounded-lg text-xs font-bold">${t('adminBackBtn')}</button>` : ''}
+            </div>
+          </div>
+        </header>
+
+        <main class="max-w-3xl mx-auto px-4 py-6">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm mb-5">
+            <h2 class="font-bold text-sm text-slate-700 mb-3">${t('parentSearchTitle')}</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <select onchange="ui.parentSearchCls=this.value; render()" class="px-3 py-2.5 border border-slate-300 rounded-xl text-xs font-bold">
+                ${CLASSES.map(c => `<option value="${c}" ${ui.parentSearchCls===c?'selected':''}>${c}</option>`).join('')}
+              </select>
+              <input type="text" value="${ui.parentSearchAdm}" oninput="ui.parentSearchAdm=this.value; render()" placeholder="Admission No (e.g. ADM-101)" class="px-3 py-2.5 border border-slate-300 rounded-xl text-xs font-bold uppercase" />
+              <button onclick="render()" class="px-4 py-2.5 bg-emerald-700 text-white rounded-xl text-xs font-bold">${t('viewDetailsBtn')}</button>
+            </div>
+          </div>
+
+          ${!found ? `
+            <div class="bg-amber-50 border border-amber-200 text-amber-900 p-4 rounded-2xl text-xs text-center font-semibold">
+              ${t('notFoundMsg')}
+            </div>
+          ` : `
+            <div class="mb-4 p-3.5 rounded-2xl border ${found.attendance==='Absent' ? 'bg-rose-50 border-rose-300 text-rose-900' : 'bg-emerald-50 border-emerald-300 text-emerald-950'} flex items-center justify-between gap-3">
+              <div>
+                <p class="font-extrabold text-xs md:text-sm">${found.attendance==='Absent' ? t('absentAlertTitle') : t('presentAlertTitle')}</p>
+                <p class="text-xs mt-0.5"><b>${found.name}</b> (${found.cls}) ${found.attendance==='Absent' ? t('absentAlertBody') : t('presentAlertBody')}</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${found.attendance==='Absent' ? 'bg-rose-600 text-white' : 'bg-emerald-700 text-white'}">${found.attendance}</span>
+            </div>
+
+            <div class="flex gap-2 mb-4">
+              <button onclick="ui.parentSubTab='result'; render()" class="flex-1 py-2.5 rounded-xl text-xs font-bold ${ui.parentSubTab==='result' ? 'bg-emerald-800 text-white' : 'bg-white border border-slate-200'}">${t('subTabResult')}</button>
+              <button onclick="ui.parentSubTab='salah'; render()" class="flex-1 py-2.5 rounded-xl text-xs font-bold ${ui.parentSubTab==='salah' ? 'bg-emerald-800 text-white' : 'bg-white border border-slate-200'}">${t('subTabSalah')}</button>
+            </div>
+
+            ${ui.parentSubTab === 'result' ? `
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <div class="flex flex-wrap justify-end gap-2 mb-3">
+                  ${found.feePaid ? `<button onclick="downloadFeeReceiptPDF('${found.id}')" class="px-3 py-2 bg-emerald-700 text-white rounded-xl text-xs font-bold">${t('downloadReceiptPdfBtn')}</button>` : ''}
+                  <button onclick="downloadReportPDF('${found.id}')" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold">${t('downloadPdfBtn')}</button>
+                </div>
+                <div id="pdf-report-card" class="p-5 border-2 border-emerald-800 rounded-xl bg-white">
+                  <div class="text-center border-b-2 border-emerald-800 pb-3 mb-4">
+                    <h2 class="text-lg font-extrabold text-emerald-950">${state.madrasa.nameMl}</h2>
+                    <p class="text-xs font-bold text-slate-600">${state.madrasa.nameEn} (${state.madrasa.regNo})</p>
+                    <p class="text-xs text-slate-500">${state.madrasa.address}</p>
+                    <span class="inline-block mt-2 px-3 py-0.5 bg-emerald-900 text-white text-xs font-bold rounded-full">${t('reportTitle')}</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2 text-xs mb-4 bg-slate-50 p-3 rounded-lg">
+                    <div><b>${t('lblStudentName')}</b> ${found.name}</div>
+                    <div><b>${t('lblAdmNo')}</b> ${found.admNo}</div>
+                    <div><b>${t('lblClass')}</b> ${found.cls}</div>
+                    <div><b>${t('lblParent')}</b> ${found.parent}</div>
+                  </div>
+                  <table class="w-full text-left text-xs border-collapse border border-slate-300 mb-4">
+                    <thead class="bg-emerald-50">
+                      <tr>
+                        <th class="border border-slate-300 p-2">${t('thSubject')}</th>
+                        <th class="border border-slate-300 p-2 text-center">${t('thMark')}</th>
+                        <th class="border border-slate-300 p-2 text-center">${t('thGrade')}</th>
+                        <th class="border border-slate-300 p-2">${t('thRemark')}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${state.subjects.map(sub => {
+                        const m = found.marks[sub] ?? 0;
+                        const gr = getSubjectGrade(m);
+                        return `
+                          <tr>
+                            <td class="border border-slate-300 p-2 font-bold">${subLabel(sub)}</td>
+                            <td class="border border-slate-300 p-2 text-center font-bold">${m}</td>
+                            <td class="border border-slate-300 p-2 text-center font-extrabold text-emerald-900">${gr.grade}</td>
+                            <td class="border border-slate-300 p-2 text-slate-600">${gr.remark}</td>
+                          </tr>
+                        `;
+                      }).join('')}
+                    </tbody>
+                  </table>
+                  <div class="flex justify-between items-center text-xs font-bold pt-2">
+                    <span>${t('lblTotalMarks')} ${totalMarks} / ${state.subjects.length * 100}</span>
+                    <span>${t('lblSadarSign')} _________________</span>
+                  </div>
+                </div>
+              </div>
+            ` : `
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div>
+                    <h3 class="font-bold text-base">${t('salahEntryTitle')}</h3>
+                    <p class="text-xs text-slate-500"><b>${found.name}</b> (${found.cls}) — ${t('salahEntrySub')}</p>
+                  </div>
+                  <button onclick="downloadIndividualSalahPDF('${found.id}')" class="px-3 py-2 bg-rose-600 text-white rounded-xl text-xs font-bold">${t('downloadParentSalahPdf')}</button>
+                </div>
+                <div class="space-y-3">
+                  ${[
+                    ['fajr', `${t('fajr')} (Fajr)`],
+                    ['dhuhr', `${t('dhuhr')} (Dhuhr)`],
+                    ['asr', `${t('asr')} (Asr)`],
+                    ['maghrib', `${t('maghrib')} (Maghrib)`],
+                    ['isha', `${t('isha')} (Isha)`]
+                  ].map(([key, label]) => `
+                    <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+                      <p class="font-bold text-sm mb-2">${label}</p>
+                      <div class="grid grid-cols-3 gap-2 text-xs font-bold">
+                        <button onclick="setSalah('${found.id}', '${key}', 'jamaah')" class="py-2 rounded-lg border ${found.salah[key]==='jamaah' ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-slate-700'}">${t('jamaahFull')}</button>
+                        <button onclick="setSalah('${found.id}', '${key}', 'alone')" class="py-2 rounded-lg border ${found.salah[key]==='alone' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700'}">${t('aloneFull')}</button>
+                        <button onclick="setSalah('${found.id}', '${key}', 'qaza')" class="py-2 rounded-lg border ${found.salah[key]==='qaza' ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-slate-700'}">${t('qazaFull')}</button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `}
+          `}
+        </main>
+      `;
+    }
+
+    function toggleAttendance(id) {
+      const s = state.students.find(x => x.id === id);
+      if (s) {
+        s.attendance = s.attendance === 'Present' ? 'Absent' : 'Present';
+        s.attendanceDate = new Date().toISOString().slice(0,10);
+        saveState();
+        if (state.autoAttendanceNotify) {
+          sendAttendanceNotification(id, true);
+        } else {
+          showToast(`${s.name}: ${s.attendance}`);
+          render();
+        }
+      }
+    }
+
+    function openPaymentModal(id) {
+      const s = state.students.find(x => x.id === id);
+      if (s) {
+        ui.paymentModalStudent = JSON.parse(JSON.stringify(s));
+        render();
+      }
+    }
+
+    function saveFeePayment(id) {
+      const s = state.students.find(x => x.id === id);
+      if (s) {
+        s.feePaid = true;
+        s.receiptNo = document.getElementById('pay-receipt').value.trim() || ('RCP-' + Math.floor(100 + Math.random()*900));
+        s.paidDate = document.getElementById('pay-date').value || new Date().toISOString().slice(0,10);
+        s.feeAmount = Number(document.getElementById('pay-amt').value) || s.feeAmount;
+        saveState();
+        ui.paymentModalStudent = null;
+        showToast(t('toastSaved'));
+        render();
+      }
+    }
+
+    function markFeeUnpaid(id) {
+      const s = state.students.find(x => x.id === id);
+      if (s) {
+        s.feePaid = false;
+        s.receiptNo = '';
+        s.paidDate = '';
+        saveState();
+        showToast(t('toastSaved'));
+        render();
+      }
+    }
+
+    function updateMark(id, sub, val) {
+      const s = state.students.find(x => x.id === id);
+      if (s) {
+        s.marks[sub] = Math.max(0, Math.min(100, Number(val) || 0));
+        saveState();
+        render();
+      }
+    }
+
+    function setSalah(id, prayer, status) {
+      const s = state.students.find(x => x.id === id);
+      if (s) {
+        s.salah[prayer] = status;
+        const today = new Date().toISOString().slice(0,10);
+        if (!s.salahHistory) s.salahHistory = [];
+        const existingIdx = s.salahHistory.findIndex(h => h.date === today);
+        if (existingIdx !== -1) {
+          s.salahHistory[existingIdx][prayer] = status;
+        } else {
+          s.salahHistory.push({ date: today, ...s.salah });
+        }
+        saveState();
+        showToast(t('toastSalah'));
+        render();
+      }
+    }
+
+    function saveMadrasaInfo() {
+      state.madrasa.nameMl = document.getElementById('m-name-ml').value;
+      state.madrasa.nameEn = document.getElementById('m-name-en').value;
+      state.madrasa.regNo = document.getElementById('m-reg').value;
+      state.madrasa.phone = document.getElementById('m-phone').value;
+      state.madrasa.address = document.getElementById('m-addr').value;
+      saveState();
+      ui.showEditMadrasa = false;
+      showToast(t('toastSaved'));
+      render();
+    }
+
+    function saveEditedStudent() {
+      const idx = state.students.findIndex(x => x.id === ui.editingStudent.id);
+      if (idx !== -1) {
+        state.students[idx].admNo = document.getElementById('es-adm').value;
+        state.students[idx].name = document.getElementById('es-name').value;
+        state.students[idx].cls = document.getElementById('es-cls').value;
+        state.students[idx].parent = document.getElementById('es-parent').value;
+        state.students[idx].whatsapp = document.getElementById('es-wa').value;
+        state.students[idx].feeAmount = Number(document.getElementById('es-fee').value) || 300;
+        saveState();
+        ui.editingStudent = null;
+        showToast(t('toastSaved'));
+        render();
+      }
+    }
+
+    function confirmDeleteStudent(id) {
+      state.students = state.students.filter(x => x.id !== id);
+      if (ui.shareStudentId === id) {
+        ui.shareStudentId = state.students[0] ? state.students[0].id : '';
+      }
+      saveState();
+      ui.deletingStudent = null;
+      showToast(t('toastDeleted'));
+      render();
+    }
+
+    function addNewStudent() {
+      const adm = document.getElementById('ns-adm').value.trim();
+      const name = document.getElementById('ns-name').value.trim();
+      if (!adm || !name) return;
+      const newId = 's' + Date.now();
+      const today = new Date().toISOString().slice(0,10);
+      state.students.push({
+        id: newId,
+        admNo: adm,
+        name: name,
+        cls: document.getElementById('ns-cls').value,
+        parent: document.getElementById('ns-parent').value || 'Parent',
+        whatsapp: document.getElementById('ns-wa').value || '8089763305',
+        feeAmount: Number(document.getElementById('ns-fee').value) || 300,
+        feePaid: false,
+        paidDate: '',
+        receiptNo: '',
+        attendance: 'Present',
+        marks: { 'ഖുർആൻ & തജ്‌വീദ്': 0, 'ഫിഖ്ഹ്': 0, 'അഖീദ': 0, 'താരീഖ്': 0, 'അറബിക്': 0, 'അഖ്‌ലാഖ്': 0 },
+        salah: { fajr: 'jamaah', dhuhr: 'jamaah', asr: 'jamaah', maghrib: 'jamaah', isha: 'jamaah' },
+        salahHistory: [{ date: today, fajr: 'jamaah', dhuhr: 'jamaah', asr: 'jamaah', maghrib: 'jamaah', isha: 'jamaah' }]
+      });
+      if (!ui.shareStudentId) ui.shareStudentId = newId;
+      saveState();
+      ui.showAddStudent = false;
+      showToast(t('toastSaved'));
+      render();
+    }
+
+    function addGradeRule() {
+      state.gradeRules.push({ id: 'g' + Date.now(), grade: 'E', min: 0, max: 34, remark: 'New Grade' });
+      saveState();
+      render();
+    }
+
+    function updateGradeRule(idx, field, val) {
+      state.gradeRules[idx][field] = val;
+      saveState();
+    }
+
+    function deleteGradeRule(idx) {
+      state.gradeRules.splice(idx, 1);
+      saveState();
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
