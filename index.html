@@ -10,9 +10,67 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif; }
+    body { font-family: 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif; color: #0f172a; background-color: #f1f5f9; }
+    input, select, textarea {
+      color: #0f172a !important;
+      background-color: #ffffff !important;
+      caret-color: #065f46;
+    }
+    input::placeholder, textarea::placeholder {
+      color: #64748b !important;
+      opacity: 1;
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Professional Smooth Animations */
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scalePop {
+      0% { opacity: 0; transform: scale(0.94); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    @keyframes splashFadeOut {
+      0% { opacity: 1; visibility: visible; }
+      80% { opacity: 1; visibility: visible; }
+      100% { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    .animate-fade-up { animation: fadeSlideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .animate-delay-1 { animation-delay: 0.06s; }
+    .animate-delay-2 { animation-delay: 0.12s; }
+    .animate-delay-3 { animation-delay: 0.18s; }
+    .animate-delay-4 { animation-delay: 0.24s; }
+    .animate-modal { animation: scalePop 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .animate-float { animation: floatSlow 3.2s ease-in-out infinite; }
+    .animate-pulse-ring { animation: pulseRing 2.2s infinite; }
+    .pro-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.06);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .pro-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -6px rgba(6, 95, 70, 0.12);
+      border-color: #a7f3d0;
+    }
+    .pro-btn {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .pro-btn:active {
+      transform: scale(0.97);
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen pb-24 md:pb-8">
@@ -226,46 +284,101 @@
       ]
     };
 
-    // Automatic Data Migration from ANY previous version so existing edits are NEVER lost!
+    // Universal LocalStorage Scanner & Recovery Engine:
+    // Searches ALL keys in browser storage so previously saved students, marks, and fees are NEVER lost!
+    function recoverFromAnyBrowserStorage() {
+      let bestCandidate = null;
+      let maxScore = -1;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k) continue;
+          const val = localStorage.getItem(k);
+          if (!val || val.length < 20) continue;
+          try {
+            const obj = JSON.parse(val);
+            if (obj && Array.isArray(obj.students) && obj.students.length > 0) {
+              // Prefer keys with custom madrasa name or more student records
+              let score = obj.students.length * 10;
+              if (k === MASTER_KEY) score += 50;
+              if (obj.madrasa && obj.madrasa.nameMl && obj.madrasa.nameMl !== DEFAULT_DATA.madrasa.nameMl) score += 30;
+              if (score > maxScore) {
+                maxScore = score;
+                bestCandidate = obj;
+              }
+            }
+          } catch (inner) {}
+        }
+      } catch (e) {}
+      return bestCandidate;
+    }
+
+    function normalizeStateData(parsed) {
+      const merged = {
+        ...DEFAULT_DATA,
+        ...parsed,
+        madrasa: { ...DEFAULT_DATA.madrasa, ...(parsed.madrasa || {}) },
+        templates: { ...DEFAULT_TEMPLATES, ...(parsed.templates || {}) },
+        alumni: Array.isArray(parsed.alumni) ? parsed.alumni : DEFAULT_DATA.alumni,
+        ustads: Array.isArray(parsed.ustads) ? parsed.ustads : DEFAULT_DATA.ustads,
+        subjects: Array.isArray(parsed.subjects) && parsed.subjects.length ? parsed.subjects : DEFAULT_DATA.subjects,
+        gradeRules: Array.isArray(parsed.gradeRules) && parsed.gradeRules.length ? parsed.gradeRules : DEFAULT_DATA.gradeRules
+      };
+      merged.students = (parsed.students || DEFAULT_DATA.students).map((s, idx) => {
+        const cleanMarks = { ...(s.marks || {}) };
+        merged.subjects.forEach(sub => {
+          if (cleanMarks[sub] === undefined) cleanMarks[sub] = 0;
+        });
+        return {
+          id: s.id || ('s_rec_' + idx + '_' + Date.now()),
+          admNo: s.admNo || ('ADM-' + (101 + idx)),
+          name: s.name || 'വിദ്യാർത്ഥി',
+          cls: CLASSES.includes(s.cls) ? s.cls : 'Class 1',
+          parent: s.parent || 'രക്ഷിതാവ്',
+          whatsapp: s.whatsapp || '8089763305',
+          feeAmount: Number(s.feeAmount) || 300,
+          attendance: s.attendance || 'Present',
+          presentDays: Number(s.presentDays) || 22,
+          totalDays: Number(s.totalDays) || 25,
+          marks: cleanMarks,
+          salah: s.salah || { fajr: 'jamaah', dhuhr: 'jamaah', asr: 'jamaah', maghrib: 'jamaah', isha: 'jamaah' },
+          salahHistory: Array.isArray(s.salahHistory) ? s.salahHistory : [],
+          leaves: Array.isArray(s.leaves) ? s.leaves : [],
+          feeLedger: s.feeLedger || {}
+        };
+      });
+      return merged;
+    }
+
     function loadState() {
       try {
-        let raw = localStorage.getItem(MASTER_KEY);
-        if (!raw) {
-          for (const oldKey of LEGACY_KEYS) {
-            const legacyRaw = localStorage.getItem(oldKey);
-            if (legacyRaw) {
-              raw = legacyRaw;
-              break;
-            }
-          }
-        }
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          // Merge safely with defaults for any newly added fields
-          const merged = {
-            ...DEFAULT_DATA,
-            ...parsed,
-            madrasa: { ...DEFAULT_DATA.madrasa, ...(parsed.madrasa || {}) },
-            templates: { ...DEFAULT_TEMPLATES, ...(parsed.templates || {}) },
-            alumni: Array.isArray(parsed.alumni) ? parsed.alumni : DEFAULT_DATA.alumni,
-            ustads: Array.isArray(parsed.ustads) ? parsed.ustads : DEFAULT_DATA.ustads,
-            subjects: Array.isArray(parsed.subjects) && parsed.subjects.length ? parsed.subjects : DEFAULT_DATA.subjects,
-            gradeRules: Array.isArray(parsed.gradeRules) && parsed.gradeRules.length ? parsed.gradeRules : DEFAULT_DATA.gradeRules
-          };
-          merged.students = (parsed.students || DEFAULT_DATA.students).map(s => ({
-            presentDays: 22,
-            totalDays: 25,
-            leaves: [],
-            feeLedger: {},
-            salahHistory: [],
-            ...s
-          }));
-          localStorage.setItem(MASTER_KEY, JSON.stringify(merged));
-          return merged;
+        const recovered = recoverFromAnyBrowserStorage();
+        if (recovered) {
+          const normalized = normalizeStateData(recovered);
+          localStorage.setItem(MASTER_KEY, JSON.stringify(normalized));
+          return normalized;
         }
       } catch (e) {}
       localStorage.setItem(MASTER_KEY, JSON.stringify(DEFAULT_DATA));
       return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function manualScanRecoverData() {
+      const found = recoverFromAnyBrowserStorage();
+      if (found) {
+        state = normalizeStateData(found);
+        saveState();
+        showToast(`✅ ${state.students.length} വിദ്യാർത്ഥികളുടെ ഡാറ്റ വിജയകരമായി വീണ്ടെടുത്തു!`);
+        render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
+      } else {
+        showToast('ℹ️ ബ്രൗസറിൽ പഴയ ഡാറ്റയൊന്നും കണ്ടെത്തിയില്ല.');
+      }
     }
 
     let state = loadState();
@@ -304,12 +417,19 @@
       parentSearchCls: prefillCls || 'Class 1',
       parentSearchName: prefillName || 'മുഹമ്മദ് റയ്യാൻ',
       parentSubTab: 'result',
+      showSplash: true,
       toast: ''
     };
 
     function showToast(msg) {
       ui.toast = msg;
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
       setTimeout(() => { ui.toast = ''; render(); }, 3000);
     }
 
@@ -317,6 +437,12 @@
       state.lang = lang;
       saveState();
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
     }
 
     function isPublicExamClass(cls) {
@@ -421,6 +547,12 @@
         text: msg
       };
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
     }
 
     function sendAttendanceNotification(studentId) {
@@ -441,6 +573,12 @@
         text: msg
       };
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
     }
 
     function sendEditedWhatsAppNow() {
@@ -455,6 +593,12 @@
       }
       ui.waModalData = null;
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
     }
 
     function getPortalShareUrl(studentId = null) {
@@ -482,6 +626,12 @@
       };
       ui.showShareModal = false;
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
     }
 
     function copyText(text) {
@@ -840,6 +990,12 @@
             saveState();
             showToast('✅ പഴയ ഡാറ്റ പൂർണ്ണമായി തിരിച്ചെടുത്തു!');
             render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
           }
         } catch (err) {
           showToast('❌ Invalid backup file');
@@ -874,24 +1030,45 @@
       root.innerHTML = `
         ${ui.toast ? `<div class="fixed top-4 right-4 z-50 bg-emerald-800 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-semibold">${ui.toast}</div>` : ''}
 
-        <!-- Top Navbar -->
-        <header class="bg-emerald-900 text-white sticky top-0 z-30 shadow-md">
-          <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <!-- Professional Animated Launch Splash Screen -->
+        ${ui.showSplash ? `
+          <div onclick="ui.showSplash=false; render()" class="fixed inset-0 z-[100] bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 text-white flex flex-col items-center justify-center p-6 text-center cursor-pointer">
+            <div class="w-20 h-20 rounded-3xl bg-gradient-to-tr from-amber-400 to-yellow-300 text-emerald-950 flex items-center justify-center text-4xl font-extrabold shadow-2xl animate-float animate-pulse-ring mb-5">
+              🕌
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-800/80 border border-emerald-600 text-[11px] font-bold tracking-wider uppercase text-amber-300 mb-2 animate-fade-up">
+              Smart Islamic Education ERP
+            </span>
+            <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight animate-fade-up animate-delay-1">${madrasaTitle}</h1>
+            <p class="text-xs md:text-sm text-emerald-200 mt-1.5 animate-fade-up animate-delay-2">${state.madrasa.regNo} • ${state.madrasa.address}</p>
+            <div class="w-48 h-1.5 bg-emerald-950 rounded-full overflow-hidden mt-6">
+              <div class="h-full bg-amber-400 rounded-full w-full transition-all duration-1000"></div>
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Executive Glassmorphic Sticky Navbar -->
+        <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white sticky top-0 z-30 shadow-lg border-b border-emerald-800/80">
+          <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-extrabold text-xl">🕌</div>
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-400 to-yellow-300 text-emerald-950 flex items-center justify-center font-extrabold text-xl shadow-md animate-float">🕌</div>
               <div>
-                <h1 class="font-bold text-base md:text-lg leading-tight">${madrasaTitle}</h1>
-                <p class="text-[11px] text-emerald-200">${state.madrasa.regNo} • ${state.madrasa.address}</p>
+                <div class="flex items-center gap-2">
+                  <h1 class="font-extrabold text-base md:text-lg tracking-tight leading-tight">${madrasaTitle}</h1>
+                  <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-emerald-800 text-amber-300 text-[10px] font-bold border border-emerald-700">PRO ERP</span>
+                </div>
+                <p class="text-[11px] text-emerald-200/90">${state.madrasa.regNo} • ${state.madrasa.address}</p>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <div class="inline-flex rounded-lg bg-emerald-950 p-0.5 border border-emerald-700 text-xs font-bold">
-                <button onclick="setLanguage('ml')" class="px-2.5 py-1 rounded-md ${state.lang==='ml' ? 'bg-amber-400 text-emerald-950' : 'text-emerald-200'}">മലയാളം</button>
-                <button onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md ${state.lang==='en' ? 'bg-amber-400 text-emerald-950' : 'text-emerald-200'}">English</button>
+              <div class="inline-flex rounded-xl bg-emerald-950/90 p-0.5 border border-emerald-700 text-xs font-bold shadow-inner">
+                <button onclick="setLanguage('ml')" class="px-2.5 py-1 rounded-lg transition ${state.lang==='ml' ? 'bg-amber-400 text-emerald-950 shadow' : 'text-emerald-200 hover:text-white'}">മലയാളം</button>
+                <button onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg transition ${state.lang==='en' ? 'bg-amber-400 text-emerald-950 shadow' : 'text-emerald-200 hover:text-white'}">English</button>
               </div>
-              <button onclick="ui.showEditMadrasa=true; render()" class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-xs font-semibold border border-emerald-700">✏️ പേര് മാറ്റുക</button>
-              <button onclick="ui.showShareModal=true; render()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-semibold">🔗 രക്ഷിതാക്കൾക്ക് ലിങ്ക്</button>
-              <button onclick="ui.isParentPortal=true; render()" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-bold">👨‍👩‍👧 Parent Portal</button>
+              <button onclick="manualScanRecoverData()" title="Recover Saved Data" class="pro-btn px-3 py-1.5 rounded-xl bg-teal-800 hover:bg-teal-700 text-xs font-bold border border-teal-600">🔄 ഡാറ്റ വീണ്ടെടുക്കുക</button>
+              <button onclick="ui.showEditMadrasa=true; render()" class="pro-btn px-3 py-1.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-xs font-semibold border border-emerald-700">✏️ പേര് മാറ്റുക</button>
+              <button onclick="ui.showShareModal=true; render()" class="pro-btn px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold shadow">🔗 രക്ഷിതാക്കൾക്ക് ലിങ്ക്</button>
+              <button onclick="ui.isParentPortal=true; render()" class="pro-btn px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-emerald-950 text-xs font-extrabold shadow-md">👨‍👩‍👧 Parent Portal</button>
             </div>
           </div>
 
@@ -913,29 +1090,41 @@
           </nav>
         </main>
 
-        <main class="max-w-7xl mx-auto px-4 py-6">
+        <main class="max-w-7xl mx-auto px-4 py-6 animate-fade-up">
           <!-- TAB 1: DASHBOARD & SCOREBOARDS -->
           ${ui.activeTab === 'dashboard' ? `
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-              <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                <p class="text-xs text-slate-500 font-semibold">ആകെ വിദ്യാർത്ഥികൾ</p>
-                <p class="text-2xl font-extrabold text-emerald-800 mt-1">${state.students.length}</p>
-                <p class="text-[11px] text-slate-500 mt-1">Kids (1–4) & Senior (5–+2)</p>
+              <div class="pro-card p-5 rounded-2xl animate-fade-up">
+                <div class="flex items-center justify-between">
+                  <p class="text-xs text-slate-500 font-bold">ആകെ വിദ്യാർത്ഥികൾ</p>
+                  <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm font-bold">🎓</span>
+                </div>
+                <p class="text-3xl font-extrabold text-emerald-900 mt-2">${state.students.length}</p>
+                <p class="text-[11px] text-slate-500 mt-1 font-medium">Kids (1–4) & Senior (5–+2)</p>
               </div>
-              <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                <p class="text-xs text-slate-500 font-semibold">പൊതുപരീക്ഷ ക്ലാസുകൾ</p>
-                <p class="text-2xl font-extrabold text-indigo-700 mt-1">${state.students.filter(s=>isPublicExamClass(s.cls)).length}</p>
+              <div class="pro-card p-5 rounded-2xl animate-fade-up animate-delay-1">
+                <div class="flex items-center justify-between">
+                  <p class="text-xs text-slate-500 font-bold">പൊതുപരീക്ഷ ക്ലാസുകൾ</p>
+                  <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-800 flex items-center justify-center text-sm font-bold">🏛️</span>
+                </div>
+                <p class="text-3xl font-extrabold text-indigo-700 mt-2">${state.students.filter(s=>isPublicExamClass(s.cls)).length}</p>
                 <p class="text-[11px] text-indigo-600 font-bold mt-1">Class 6, 8, 10, +2</p>
               </div>
-              <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                <p class="text-xs text-slate-500 font-semibold">ഫീസ് പെൻഡിങ് ഉള്ളവർ</p>
-                <p class="text-2xl font-extrabold text-rose-600 mt-1">${pendingStudentsList.length}</p>
-                <button onclick="ui.activeTab='fees'; render()" class="text-[11px] text-rose-600 underline mt-1 font-semibold">മുൻ മാസത്തെ ബാക്കി കാണുക →</button>
+              <div class="pro-card p-5 rounded-2xl animate-fade-up animate-delay-2">
+                <div class="flex items-center justify-between">
+                  <p class="text-xs text-slate-500 font-bold">ഫീസ് പെൻഡിങ് ഉള്ളവർ</p>
+                  <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-sm font-bold">💰</span>
+                </div>
+                <p class="text-3xl font-extrabold text-rose-600 mt-2">${pendingStudentsList.length}</p>
+                <button onclick="ui.activeTab='fees'; render()" class="text-[11px] text-rose-600 underline mt-1 font-bold">മുൻ മാസത്തെ ബാക്കി കാണുക →</button>
               </div>
-              <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                <p class="text-xs text-slate-500 font-semibold">Alumni (+2 കഴിഞ്ഞവർ)</p>
-                <p class="text-2xl font-extrabold text-amber-600 mt-1">${state.alumni.length}</p>
-                <button onclick="ui.activeTab='promotion'; render()" class="text-[11px] text-amber-700 underline mt-1 font-semibold">Alumni ലിസ്റ്റ് കാണുക →</button>
+              <div class="pro-card p-5 rounded-2xl animate-fade-up animate-delay-3">
+                <div class="flex items-center justify-between">
+                  <p class="text-xs text-slate-500 font-bold">Alumni (+2 കഴിഞ്ഞവർ)</p>
+                  <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-sm font-bold">🏆</span>
+                </div>
+                <p class="text-3xl font-extrabold text-amber-600 mt-2">${state.alumni.length}</p>
+                <button onclick="ui.activeTab='promotion'; render()" class="text-[11px] text-amber-700 underline mt-1 font-bold">Alumni ലിസ്റ്റ് കാണുക →</button>
               </div>
             </div>
 
@@ -1419,7 +1608,7 @@
           const totalSelectedAmt = ui.advanceSelectedMonths.length * (Number(ps.feeAmount) || 300);
           return `
           <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl max-h-[90vh] overflow-y-auto">
+            <div class="animate-modal bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl max-h-[90vh] overflow-y-auto">
               <h3 class="font-bold text-base mb-1">💳 ഫീസ് രേഖപ്പെടുത്തുക (മുൻകൂട്ടി / Advance ഉൾപ്പെടെ)</h3>
               <p class="text-xs text-slate-600 mb-3"><b>${ps.name}</b> (${ps.cls}) — ഒന്നിലധികം മാസത്തെ ഫീസ് (ഉദാ: നവംബർ + ഡിസംബർ) ഒരുമിച്ച് ടിക്ക് ചെയ്ത് രേഖപ്പെടുത്താം.</p>
 
@@ -1472,7 +1661,7 @@
           if (!ls) return '';
           return `
           <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-xl max-h-[90vh] overflow-y-auto">
+            <div class="animate-modal bg-white rounded-2xl max-w-2xl w-full p-5 shadow-2xl max-h-[90vh] overflow-y-auto">
               <div class="flex items-center justify-between gap-2 mb-3">
                 <div>
                   <h3 class="font-bold text-base">📒 മുഴുവൻ ഫീസ് രജിസ്റ്റർ — ${ls.name} (${ls.cls})</h3>
@@ -1519,7 +1708,7 @@
           if (!lvs) return '';
           return `
           <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl">
+            <div class="animate-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl">
               <h3 class="font-bold text-base mb-1">📝 മദ്റസ ലീവ് ഡയറി — ${lvs.name} (${lvs.cls})</h3>
               <p class="text-xs text-slate-500 mb-3">ലീവ് എടുത്ത തീയതിയും കാരണവും രേഖപ്പെടുത്തുക:</p>
               <div class="space-y-2.5 text-xs mb-4">
@@ -1545,7 +1734,7 @@
         <!-- SUBJECTS ADD / EDIT / DELETE MODAL -->
         ${ui.showSubjectModal ? `
           <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl">
+            <div class="animate-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl">
               <h3 class="font-bold text-base mb-2">📚 പരീക്ഷാ വിഷയങ്ങൾ Add / Edit ചെയ്യുക</h3>
               <div class="flex gap-2 mb-3">
                 <input id="new-subject-input" type="text" placeholder="പുതിയ വിഷയത്തിന്റെ പേര്..." class="flex-1 px-3 py-2 border rounded-xl text-xs font-bold" />
@@ -1569,7 +1758,7 @@
         <!-- ADD / EDIT USTAD MODAL -->
         ${ui.showUstadModal && ui.editingUstad ? `
           <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl">
+            <div class="animate-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl">
               <h3 class="font-bold text-base mb-3">👳 ക്ലാസ്സ് ഉസ്താദിന്റെ വിവരങ്ങൾ</h3>
               <div class="space-y-3 text-xs">
                 <input id="ustad-name" type="text" value="${ui.editingUstad.name}" placeholder="ഉസ്താദിന്റെ പേര്" class="w-full px-3 py-2 border rounded-xl font-bold" />
@@ -1588,7 +1777,7 @@
         <!-- EDITABLE WHATSAPP MODAL -->
         ${ui.waModalData ? `
           <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl">
+            <div class="animate-modal bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl">
               <h3 class="font-bold text-base mb-1">${ui.waModalData.title}</h3>
               <p class="text-xs text-slate-500 mb-3">സന്ദേശത്തിൽ ആവശ്യമായ മാറ്റങ്ങൾ വരുത്തിയ ശേഷം Send WhatsApp അമർത്തുക:</p>
               <div class="space-y-3 text-xs">
@@ -1612,7 +1801,7 @@
         <!-- DELETE STUDENT CONFIRMATION MODAL -->
         ${ui.deletingStudent ? `
           <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border-2 border-rose-200">
+            <div class="animate-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border-2 border-rose-200">
               <h3 class="font-bold text-base text-rose-700 mb-2">⚠️ വിദ്യാർത്ഥിയെ ഒഴിവാക്കുക</h3>
               <p class="text-xs text-slate-600 mb-4"><b>${ui.deletingStudent.name}</b> (${ui.deletingStudent.cls}) എന്ന വിദ്യാർത്ഥിയെ ഡിലീറ്റ് ചെയ്യണമെന്ന് ഉറപ്പാണോ?</p>
               <div class="flex justify-end gap-2">
@@ -1626,7 +1815,7 @@
         <!-- EDIT MADRASA MODAL -->
         ${ui.showEditMadrasa ? `
           <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl">
+            <div class="animate-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl">
               <h3 class="font-bold text-base mb-3">സ്ഥാപനത്തിന്റെ പേര് മാറ്റുക</h3>
               <div class="space-y-3 text-xs">
                 <input id="m-name-ml" type="text" value="${state.madrasa.nameMl}" class="w-full px-3 py-2 border rounded-xl" />
@@ -1646,7 +1835,7 @@
         <!-- EDIT / ADD STUDENT MODAL -->
         ${ui.editingStudent ? `
           <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl">
+            <div class="animate-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl">
               <h3 class="font-bold text-base mb-3">വിദ്യാർത്ഥിയുടെ വിവരങ്ങൾ തിരുത്തുക</h3>
               <div class="space-y-3 text-xs">
                 <input id="es-name" type="text" value="${ui.editingStudent.name}" placeholder="കുട്ടിയുടെ പേര്" class="w-full px-3 py-2 border rounded-xl font-bold" />
@@ -1667,7 +1856,7 @@
 
         ${ui.showAddStudent ? `
           <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl">
+            <div class="animate-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl">
               <h3 class="font-bold text-base mb-3">+ പുതിയ വിദ്യാർത്ഥിയെ ചേർക്കുക</h3>
               <div class="space-y-3 text-xs">
                 <input id="ns-name" type="text" placeholder="കുട്ടിയുടെ പേര്" class="w-full px-3 py-2 border rounded-xl font-bold" />
@@ -1689,7 +1878,7 @@
         <!-- SHARE PORTAL LINKS MODAL -->
         ${ui.showShareModal ? `
           <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl">
+            <div class="animate-modal bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl">
               <h3 class="font-bold text-base mb-1">🔗 രക്ഷിതാക്കൾക്ക് ഷെയർ ചെയ്യാനുള്ള ലിങ്കുകൾ</h3>
               <p class="text-xs text-slate-500 mb-4">രക്ഷിതാക്കൾക്ക് <b>കുട്ടിയുടെ പേരും ക്ലാസും</b> നൽകി പോർട്ടൽ തുറക്കാൻ സാധിക്കും.</p>
               <div class="p-3 bg-slate-50 rounded-xl border mb-3">
@@ -1740,7 +1929,7 @@
           </div>
         </header>
 
-        <main class="max-w-3xl mx-auto px-4 py-6">
+        <main class="max-w-3xl mx-auto px-4 py-6 animate-fade-up">
           <!-- Login by Student Name + Class -->
           <div class="bg-white p-4 rounded-2xl border ${kidsMode ? 'border-amber-300 shadow-amber-100' : 'border-slate-200'} shadow-sm mb-5">
             <h2 class="font-bold text-sm text-slate-800 mb-3">${kidsMode ? '🎈 കുട്ടിയുടെ ക്ലാസും പേരും തിരഞ്ഞെടുക്കുക' : 'കുട്ടിയുടെ ക്ലാസും പേരും രേഖപ്പെടുത്തുക'}</h2>
@@ -1891,6 +2080,12 @@
       const unpaid = FEE_MONTHS.slice(0, DUE_UP_TO_INDEX + 1).filter(m => !ledger[m.key] || !ledger[m.key].paid).map(m => m.key);
       ui.advanceSelectedMonths = unpaid.length ? unpaid : [ui.selectedFeeMonth];
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
     }
 
     function toggleAdvanceMonth(mKey) {
@@ -1900,6 +2095,12 @@
         ui.advanceSelectedMonths.push(mKey);
       }
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
     }
 
     function saveAdvancePayment(studentId) {
@@ -1921,6 +2122,12 @@
       ui.advancePayStudentId = null;
       showToast('✅ ഫീസ് & Advance മാസങ്ങൾ സ്ഥിരമായി സേവ് ചെയ്തു!');
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
     }
 
     function toggleAttendance(id) {
@@ -1933,6 +2140,12 @@
           sendAttendanceNotification(id);
         } else {
           render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
         }
       }
     }
@@ -1943,6 +2156,12 @@
         s.presentDays = Math.max(0, Number(val) || 0);
         saveState();
         render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
       }
     }
 
@@ -1956,6 +2175,12 @@
       saveState();
       showToast('✅ ലീവ് ഡയറിയിൽ രേഖപ്പെടുത്തി!');
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
     }
 
     function submitParentLeaveReason(studentId) {
@@ -1967,6 +2192,12 @@
       saveState();
       showToast('✅ ലീവ് കാരണം വിജയകരമായി രേഖപ്പെടുത്തി!');
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
     }
 
     function addNewSubject() {
@@ -1977,6 +2208,12 @@
       saveState();
       showToast('✅ പുതിയ വിഷയം ചേർത്തു!');
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
     }
 
     function renameSubject(idx, newName) {
@@ -1991,6 +2228,12 @@
       saveState();
       showToast('✅ വിഷയത്തിന്റെ പേര് മാറ്റി!');
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
     }
 
     function deleteSubject(idx) {
@@ -1999,6 +2242,12 @@
       state.students.forEach(s => { delete s.marks[oldName]; });
       saveState();
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
     }
 
     function updateMark(id, sub, val) {
@@ -2007,6 +2256,12 @@
         s.marks[sub] = Math.max(0, Math.min(100, Number(val) || 0));
         saveState();
         render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
       }
     }
 
@@ -2022,6 +2277,12 @@
         saveState();
         showToast('✅ നിസ്കാര വിവരം സേവ് ചെയ്തു!');
         render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
       }
     }
 
@@ -2042,6 +2303,12 @@
         saveState();
         showToast(`🎓 ${s.name} Alumni വിഭാഗത്തിലേക്ക് മാറ്റി!`);
         render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
         return;
       }
       const cIdx = CLASSES.indexOf(s.cls);
@@ -2050,6 +2317,12 @@
         saveState();
         showToast(`⬆️ ${s.name} -> ${s.cls} ക്ലാസ്സിലേക്ക് പ്രൊമോട്ട് ചെയ്തു!`);
         render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
       }
     }
 
@@ -2084,12 +2357,24 @@
       saveState();
       showToast(`🚀 ${promotedCount} പേർക്ക് ക്ലാസ്സ് കയറ്റവും ${alumniCount} പേരെ Alumni-യിലേക്കും മാറ്റി!`);
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
     }
 
     function deleteAlumni(id) {
       state.alumni = state.alumni.filter(x => x.id !== id);
       saveState();
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
     }
 
     function saveUstad() {
@@ -2110,12 +2395,24 @@
       ui.showUstadModal = false;
       showToast('✅ ഉസ്താദിന്റെ വിവരങ്ങൾ സേവ് ചെയ്തു!');
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
     }
 
     function deleteUstad(id) {
       state.ustads = state.ustads.filter(x => x.id !== id);
       saveState();
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
     }
 
     function saveNotificationTemplates() {
@@ -2126,6 +2423,12 @@
       saveState();
       showToast('💾 എല്ലാ Notification Templates-ഉം സ്ഥിരമായി സേവ് ചെയ്തു!');
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
     }
 
     function saveMadrasaInfo() {
@@ -2138,6 +2441,12 @@
       ui.showEditMadrasa = false;
       showToast('✅ സ്ഥാപനത്തിന്റെ വിവരങ്ങൾ സേവ് ചെയ്തു!');
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
     }
 
     function saveEditedStudent() {
@@ -2152,6 +2461,12 @@
         ui.editingStudent = null;
         showToast('✅ തിരുത്തലുകൾ സേവ് ചെയ്തു!');
         render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
       }
     }
 
@@ -2181,6 +2496,12 @@
       ui.showAddStudent = false;
       showToast('✅ പുതിയ വിദ്യാർത്ഥിയെ ചേർത്തു!');
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
     }
 
     function confirmDeleteStudent(id) {
@@ -2189,9 +2510,21 @@
       ui.deletingStudent = null;
       showToast('🗑️ വിദ്യാർത്ഥിയെ നീക്കം ചെയ്തു!');
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
     }
 
     render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1700);
   </script>
 </body>
 </html>
