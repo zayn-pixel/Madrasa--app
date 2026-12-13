@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Madrasathul Anwar — Minimalist Executive ERP & Parent Portal</title>
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#3A0353" />
   <meta name="color-scheme" content="light only" />
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -13,25 +13,24 @@
   <style>
     :root {
       color-scheme: light only;
-      --bg-base: #eef2f6;
+      --bg-base: #f7f3fa;
       --surface: #ffffff;
-      --navy-950: #0b132b;
-      --navy-900: #1c2541;
-      --emerald-700: #047857;
-      --emerald-600: #059669;
-      --gold-400: #f59e0b;
+      --purple-deep: #3A0353;
+      --purple-mid: #804A8A;
+      --gold-soft: #F8D299;
+      --gold-rich: #F59E51;
     }
     html, body {
       color-scheme: light only !important;
       font-family: 'Inter', 'Noto Sans Malayalam', sans-serif;
-      background: radial-gradient(circle at 0% 0%, #e0f2fe 0%, #eef2f6 42%, #ecfdf5 100%) fixed !important;
-      color: #0f172a !important;
+      background: radial-gradient(circle at 0% 0%, #f3e8ff 0%, #faf6f0 48%, #fef3c7 100%) fixed !important;
+      color: #1e092b !important;
       -webkit-font-smoothing: antialiased;
     }
     input, select, textarea {
       color: #0f172a !important;
       background-color: #ffffff !important;
-      caret-color: #047857;
+      caret-color: #804A8A;
     }
     input::placeholder, textarea::placeholder {
       color: #94a3b8 !important;
@@ -79,8 +78,8 @@
     }
     .minimal-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 14px 30px -8px rgba(4, 120, 87, 0.14);
-      border-color: #6ee7b7;
+      box-shadow: 0 14px 30px -8px rgba(58, 3, 83, 0.16);
+      border-color: #d8b4fe;
     }
     .minimal-card, .minimal-card td, .minimal-card p.font-bold, .minimal-card p.font-extrabold, .minimal-card span.font-extrabold {
       color: #0f172a !important;
@@ -731,7 +730,7 @@
           <h2 style="margin:0; font-size:19px; font-weight:800; color:#0f172a;">${state.madrasa.nameMl}</h2>
           <p style="margin:2px 0; font-size:11px; font-weight:600; color:#475569;">${state.madrasa.nameEn} • ${state.madrasa.regNo}</p>
           <p style="margin:0; font-size:11px; color:#64748b;">${state.madrasa.address} • ${state.madrasa.phone}</p>
-          <div style="margin-top:8px; display:inline-block; background:#0f172a; color:#fff; padding:4px 14px; border-radius:999px; font-size:11px; font-weight:700;">${subtitle}</div>
+          <div style="margin-top:8px; display:inline-block; background:#3A0353; color:#F8D299; padding:4px 14px; border-radius:999px; font-size:11px; font-weight:700;">${subtitle}</div>
         </div>
       `;
     }
@@ -995,12 +994,12 @@
       const madrasaTitle = state.lang === 'en' ? state.madrasa.nameEn : state.madrasa.nameMl;
 
       root.innerHTML = `
-        ${ui.toast ? `<div class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl text-xs font-semibold tracking-wide anim-modal">${ui.toast}</div>` : ''}
+        ${ui.toast ? `<div class="fixed bottom-5 right-5 z-50 bg-[#3A0353] text-white px-4 py-2.5 rounded-full shadow-xl text-xs font-semibold tracking-wide anim-modal">${ui.toast}</div>` : ''}
 
         <!-- Animated Professional Welcome Splash -->
         ${ui.showSplash ? `
-          <div onclick="ui.showSplash=false; render()" class="fixed inset-0 z-[100] bg-gradient-to-br from-[#0b132b] via-[#1c2541] to-[#064e3b] text-white flex flex-col items-center justify-center p-6 text-center cursor-pointer">
-            <div class="w-20 h-20 rounded-3xl bg-gradient-to-tr from-amber-400 to-emerald-400 text-slate-950 flex items-center justify-center text-4xl font-extrabold shadow-2xl anim-float mb-5">
+          <div onclick="ui.showSplash=false; render()" class="fixed inset-0 z-[100] bg-gradient-to-br from-[#3A0353] via-[#5b1b70] to-[#804A8A] text-white flex flex-col items-center justify-center p-6 text-center cursor-pointer">
+            <div class="w-20 h-20 rounded-3xl bg-gradient-to-tr from-[#F8D299] to-[#F59E51] text-slate-950 flex items-center justify-center text-4xl font-extrabold shadow-2xl anim-float mb-5">
               🕌
             </div>
             <span class="px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold tracking-widest uppercase text-amber-300 mb-2 anim-up">
@@ -1009,16 +1008,16 @@
             <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight anim-up anim-d1">${madrasaTitle}</h1>
             <p class="text-xs md:text-sm text-slate-300 mt-1.5 anim-up anim-d2">${state.madrasa.regNo} • ${state.madrasa.address}</p>
             <div class="w-44 h-1.5 bg-white/15 rounded-full overflow-hidden mt-6">
-              <div class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 rounded-full w-full"></div>
+              <div class="h-full bg-gradient-to-r from-[#F8D299] to-[#F59E51] rounded-full w-full"></div>
             </div>
           </div>
         ` : ''}
 
         <!-- Midnight Navy & Emerald Executive Header -->
-        <header class="bg-gradient-to-r from-[#0b132b] via-[#1c2541] to-[#064e3b] text-white sticky top-0 z-30 shadow-lg border-b border-white/10">
+        <header class="bg-gradient-to-r from-[#3A0353] via-[#5e1f73] to-[#804A8A] text-white sticky top-0 z-30 shadow-lg border-b border-white/10">
           <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-400 to-emerald-400 text-slate-950 flex items-center justify-center font-extrabold text-xl shadow-md anim-float">🕌</div>
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#F8D299] to-[#F59E51] text-slate-950 flex items-center justify-center font-extrabold text-xl shadow-md anim-float">🕌</div>
               <div>
                 <div class="flex items-center gap-2">
                   <h1 class="font-extrabold text-base md:text-lg text-white tracking-tight leading-none">${madrasaTitle}</h1>
@@ -1030,12 +1029,12 @@
 
             <div class="flex flex-wrap items-center gap-2">
               <div class="inline-flex rounded-xl bg-white/10 p-0.5 border border-white/15 text-xs font-semibold">
-                <button onclick="setLanguage('ml')" class="px-2.5 py-1 rounded-lg transition ${state.lang==='ml' ? 'bg-amber-400 text-slate-950 shadow-sm font-extrabold' : 'text-slate-200 hover:text-white'}">മലയാളം</button>
-                <button onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg transition ${state.lang==='en' ? 'bg-amber-400 text-slate-950 shadow-sm font-extrabold' : 'text-slate-200 hover:text-white'}">English</button>
+                <button onclick="setLanguage('ml')" class="px-2.5 py-1 rounded-lg transition ${state.lang==='ml' ? 'bg-gradient-to-r from-[#F8D299] to-[#F59E51] text-[#3A0353] shadow-sm font-extrabold' : 'text-slate-200 hover:text-white'}">മലയാളം</button>
+                <button onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg transition ${state.lang==='en' ? 'bg-gradient-to-r from-[#F8D299] to-[#F59E51] text-[#3A0353] shadow-sm font-extrabold' : 'text-slate-200 hover:text-white'}">English</button>
               </div>
               <button onclick="ui.showEditMadrasa=true; render()" class="btn-press px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15">✏️ പേര് മാറ്റുക</button>
               <button onclick="ui.showShareModal=true; render()" class="btn-press px-3 py-1.5 rounded-xl bg-sky-500/25 hover:bg-sky-500/35 text-sky-200 text-xs font-semibold border border-sky-400/30">🔗 ലിങ്ക് ഷെയർ</button>
-              <button onclick="ui.isParentPortal=true; render()" class="btn-press px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-slate-950 text-xs font-extrabold shadow-md">Parent Portal →</button>
+              <button onclick="ui.isParentPortal=true; render()" class="btn-press px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#F8D299] to-[#F59E51] hover:from-[#fde4bc] hover:to-[#f7ad6a] text-[#3A0353] text-xs font-extrabold shadow-md">Parent Portal →</button>
             </div>
           </div>
 
@@ -1051,7 +1050,7 @@
                 ['promotion', '🎖️ ക്ലാസ്സ് കയറ്റം & Alumni'],
                 ['templates', '🔔 നോട്ടിഫിക്കേഷൻ & ഉസ്താദുമാർ']
               ].map(([id, label]) => `
-                <button onclick="ui.activeTab='${id}'; render()" class="btn-press px-3.5 py-1.5 rounded-full transition ${ui.activeTab === id ? 'bg-emerald-500 text-slate-950 font-extrabold shadow-md' : 'text-slate-200 hover:bg-white/10 hover:text-white'}">${label}</button>
+                <button onclick="ui.activeTab='${id}'; render()" class="btn-press px-3.5 py-1.5 rounded-full transition ${ui.activeTab === id ? 'bg-gradient-to-r from-[#F8D299] to-[#F59E51] text-[#3A0353] font-extrabold shadow-md' : 'text-slate-200 hover:bg-white/10 hover:text-white'}">${label}</button>
               `).join('')}
             </div>
           </nav>
@@ -1096,7 +1095,7 @@
                 <div class="space-y-2.5">
                   ${attBoard.slice(0, 5).map((s, idx) => {
                     const rankBadge = idx === 0 ? '1st' : idx === 1 ? '2nd' : idx === 2 ? '3rd' : `#${idx+1}`;
-                    const rankStyle = idx === 0 ? 'bg-amber-400 text-slate-950' : idx === 1 ? 'bg-slate-200 text-slate-900' : idx === 2 ? 'bg-orange-200 text-orange-950' : 'bg-slate-100 text-slate-600';
+                    const rankStyle = idx === 0 ? 'bg-gradient-to-r from-[#F8D299] to-[#F59E51] text-[#3A0353]' : idx === 1 ? 'bg-slate-200 text-slate-900' : idx === 2 ? 'bg-orange-200 text-orange-950' : 'bg-slate-100 text-slate-600';
                     return `
                       <div class="p-3 rounded-xl border border-slate-100 bg-slate-50/60 flex items-center justify-between">
                         <div class="flex items-center gap-3">
@@ -1196,7 +1195,7 @@
                 </div>
                 <div class="flex flex-wrap gap-2">
                   ${state.students.length === 0 ? `<button onclick="resetSampleStudentsIfEmpty()" class="px-3 py-2 bg-slate-200 text-slate-800 rounded-xl text-xs font-bold">Restore Sample Students</button>` : ''}
-                  <button onclick="ui.showAddStudent=true; render()" class="btn-press px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold shadow-sm">+ പുതിയ കുട്ടിയെ ചേർക്കുക</button>
+                  <button onclick="ui.showAddStudent=true; render()" class="btn-press px-4 py-2 bg-[#3A0353] hover:bg-[#560b78] text-white rounded-xl text-xs font-bold shadow-sm">+ പുതിയ കുട്ടിയെ ചേർക്കുക</button>
                 </div>
               </div>
 
@@ -1250,7 +1249,7 @@
                           <td class="p-3">
                             <div class="flex items-center gap-1.5 mb-1">
                               <button onclick="toggleAttendance('${s.id}')" class="btn-press px-2.5 py-1 rounded-lg font-bold ${s.attendance==='Present' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">${s.attendance}</button>
-                              <button onclick="sendAttendanceNotification('${s.id}')" class="btn-press px-2 py-1 bg-slate-900 text-white rounded-lg font-semibold">Notify</button>
+                              <button onclick="sendAttendanceNotification('${s.id}')" class="btn-press px-2 py-1 bg-[#3A0353] text-white rounded-lg font-semibold">Notify</button>
                             </div>
                             <div class="flex items-center gap-1 text-[11px] text-slate-500">
                               <span>Days:</span>
@@ -1340,7 +1339,7 @@
                           </td>
                           <td class="p-3">
                             <div class="flex flex-wrap gap-1.5">
-                              <button onclick="openAdvancePaymentModal('${s.id}')" class="btn-press px-3 py-1.5 bg-slate-900 text-white rounded-lg font-bold">ഫീസ് / Advance</button>
+                              <button onclick="openAdvancePaymentModal('${s.id}')" class="btn-press px-3 py-1.5 bg-[#3A0353] text-white rounded-lg font-bold">ഫീസ് / Advance</button>
                               <button onclick="ui.ledgerModalStudentId='${s.id}'; render()" class="btn-press px-2.5 py-1.5 bg-slate-100 text-slate-800 rounded-lg font-semibold">ഹിസ്റ്ററി</button>
                               ${pend.pendingMonths.length > 0 ? `<button onclick="openFeeReminderModal('${s.id}')" class="btn-press px-2.5 py-1.5 bg-emerald-700 text-white rounded-lg font-bold">Reminder</button>` : ''}
                             </div>
@@ -1367,7 +1366,7 @@
                   <select onchange="ui.marklistClass=this.value; render()" class="px-2.5 py-2 border border-slate-200 rounded-xl text-xs font-bold">
                     ${CLASSES.map(c => `<option value="${c}" ${ui.marklistClass===c?'selected':''}>${c}</option>`).join('')}
                   </select>
-                  <button onclick="downloadClassMarklistPDF()" class="btn-press px-3 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">Class Marklist PDF</button>
+                  <button onclick="downloadClassMarklistPDF()" class="btn-press px-3 py-2 bg-[#3A0353] text-white rounded-xl text-xs font-bold">Class Marklist PDF</button>
                 </div>
               </div>
 
@@ -1381,7 +1380,7 @@
                         ${isPublicExamClass(s.cls) ? '<span class="text-[11px] font-bold text-indigo-700">പൊതുപരീക്ഷ</span>' : ''}
                       </div>
                       <div class="flex flex-wrap gap-1.5">
-                        <button onclick="openEditMarksModal('${s.id}')" class="btn-press pro-dark-btn px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-extrabold shadow-sm">✏️ മാർക്കുകൾ എഡിറ്റ് ചെയ്യുക</button>
+                        <button onclick="openEditMarksModal('${s.id}')" class="btn-press pro-dark-btn px-3.5 py-1.5 bg-[#3A0353] hover:bg-[#560b78] text-white rounded-xl text-xs font-extrabold shadow-sm">✏️ മാർക്കുകൾ എഡിറ്റ് ചെയ്യുക</button>
                         <button onclick="sharePortalWhatsApp('${s.id}')" class="btn-press pro-dark-btn px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold">📲 Send Result</button>
                       </div>
                     </div>
@@ -1477,7 +1476,7 @@
                     <h2 class="font-bold text-base text-slate-900">ക്ലാസ്സ് കയറ്റം (Class Promotion)</h2>
                     <p class="text-xs text-slate-500">വിജയിച്ചവരെ അടുത്ത ക്ലാസ്സിലേക്കും +2 കഴിഞ്ഞവരെ Alumni-യിലേക്കും മാറ്റാം.</p>
                   </div>
-                  <button onclick="promoteAllPassedStudents()" class="btn-press px-3 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">Promote All Passed</button>
+                  <button onclick="promoteAllPassedStudents()" class="btn-press px-3 py-2 bg-[#3A0353] text-white rounded-xl text-xs font-bold">Promote All Passed</button>
                 </div>
 
                 <div class="space-y-2.5 max-h-[500px] overflow-y-auto">
@@ -1493,7 +1492,7 @@
                             ${passed ? `വിജയിച്ചു → ${nextCls}` : 'ചില വിഷയങ്ങളിൽ Failed ഉണ്ട്'}
                           </p>
                         </div>
-                        <button onclick="promoteSingleStudent('${s.id}')" class="btn-press px-3 py-1.5 rounded-lg text-xs font-bold ${s.cls==='+2' ? 'bg-amber-400 text-slate-950' : 'bg-emerald-700 text-white'}">
+                        <button onclick="promoteSingleStudent('${s.id}')" class="btn-press px-3 py-1.5 rounded-lg text-xs font-bold ${s.cls==='+2' ? 'bg-gradient-to-r from-[#F8D299] to-[#F59E51] text-[#3A0353]' : 'bg-emerald-700 text-white'}">
                           ${s.cls === '+2' ? 'Move to Alumni' : `Promote → ${nextCls}`}
                         </button>
                       </div>
@@ -1543,7 +1542,7 @@
                     <label class="font-bold block mb-1 text-slate-700">4. Leave Notice ({student}, {class}, {date}, {reason})</label>
                     <textarea id="tpl-leave" rows="3" class="w-full p-2.5 border border-slate-200 rounded-xl">${state.templates.leaveNotice}</textarea>
                   </div>
-                  <button onclick="saveNotificationTemplates()" class="btn-press px-4 py-2.5 bg-slate-900 text-white rounded-xl font-bold">Save Templates</button>
+                  <button onclick="saveNotificationTemplates()" class="btn-press px-4 py-2.5 bg-[#3A0353] text-white rounded-xl font-bold">Save Templates</button>
                 </div>
               </div>
 
@@ -1551,7 +1550,7 @@
                 <div class="minimal-card p-5">
                   <div class="flex items-center justify-between mb-3">
                     <h2 class="font-bold text-base text-slate-900">ക്ലാസ്സ് ഉസ്താദുമാർ</h2>
-                    <button onclick="ui.editingUstad={id:'', name:'', role:'ക്ലാസ്സ് ഉസ്താദ്', classes:'Class 1', phone:''}; ui.showUstadModal=true; render()" class="btn-press px-3 py-1.5 bg-slate-900 text-white rounded-xl text-xs font-bold">+ ഉസ്താദിനെ ചേർക്കുക</button>
+                    <button onclick="ui.editingUstad={id:'', name:'', role:'ക്ലാസ്സ് ഉസ്താദ്', classes:'Class 1', phone:''}; ui.showUstadModal=true; render()" class="btn-press px-3 py-1.5 bg-[#3A0353] text-white rounded-xl text-xs font-bold">+ ഉസ്താദിനെ ചേർക്കുക</button>
                   </div>
                   <div class="space-y-2.5">
                     ${state.ustads.map(u => `
@@ -1574,7 +1573,7 @@
                   <p class="text-xs text-slate-500 mb-3">നിങ്ങളുടെ ഡാറ്റ സുരക്ഷിതമായി സൂക്ഷിക്കാൻ JSON ബാക്കപ്പ് എടുത്തു വെക്കാം.</p>
                   <div class="flex flex-wrap gap-2">
                     <button onclick="exportBackup()" class="btn-press px-4 py-2 bg-emerald-700 text-white rounded-xl text-xs font-bold">Download Backup</button>
-                    <label class="btn-press px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold cursor-pointer">
+                    <label class="btn-press px-4 py-2 bg-[#3A0353] text-white rounded-xl text-xs font-bold cursor-pointer">
                       Restore Backup
                       <input type="file" accept=".json" onchange="importBackup(event)" class="hidden" />
                     </label>
@@ -1602,12 +1601,12 @@
           return `
           <div class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
             <div class="anim-modal bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200">
-              <div class="bg-gradient-to-r from-[#0b132b] via-[#1c2541] to-[#064e3b] text-white p-5">
+              <div class="bg-gradient-to-r from-[#3A0353] via-[#5e1f73] to-[#804A8A] text-white p-5">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-3">
                     ${renderStudentAvatar(ms, 'w-12 h-12 text-base')}
                     <div>
-                      <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider">Subject Marks & Total Max Marks</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#F8D299] to-[#F59E51] text-[#3A0353] text-[10px] font-extrabold uppercase tracking-wider">Subject Marks & Total Max Marks</span>
                       <h3 class="font-extrabold text-lg mt-1 text-white">${ms.name}</h3>
                       <p class="text-xs text-slate-300">${ms.cls} • രക്ഷിതാവ്: ${ms.parent}</p>
                     </div>
@@ -1721,7 +1720,7 @@
               </div>
               <div class="flex justify-end gap-2 mt-4">
                 <button onclick="ui.advancePayStudentId=null; render()" class="px-4 py-2 border border-slate-200 rounded-xl text-xs font-bold">Cancel</button>
-                <button onclick="saveAdvancePayment('${ps.id}')" class="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">Save Payment</button>
+                <button onclick="saveAdvancePayment('${ps.id}')" class="px-4 py-2 bg-[#3A0353] text-white rounded-xl text-xs font-bold">Save Payment</button>
               </div>
             </div>
           </div>
@@ -1739,7 +1738,7 @@
                   <h3 class="font-bold text-base text-slate-900">ഫീസ് രജിസ്റ്റർ — ${ls.name} (${ls.cls})</h3>
                   <p class="text-xs text-slate-500">2026 ഏപ്രിൽ മുതൽ അടച്ചതും പെൻഡിങ് ഉള്ളതുമായ മാസങ്ങൾ</p>
                 </div>
-                <button onclick="downloadStudentFeeLedgerPDF('${ls.id}')" class="px-3 py-1.5 bg-slate-900 text-white rounded-xl text-xs font-bold">Fee Card PDF</button>
+                <button onclick="downloadStudentFeeLedgerPDF('${ls.id}')" class="px-3 py-1.5 bg-[#3A0353] text-white rounded-xl text-xs font-bold">Fee Card PDF</button>
               </div>
               <table class="w-full text-left text-xs border border-slate-200">
                 <thead class="bg-slate-50">
@@ -1779,7 +1778,7 @@
               <div class="space-y-2.5 text-xs mb-4">
                 <input id="admin-leave-date" type="date" value="${new Date().toISOString().slice(0,10)}" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold" />
                 <textarea id="admin-leave-reason" rows="3" placeholder="കാരണം എഴുതുക..." class="w-full px-3 py-2 border border-slate-300 rounded-xl"></textarea>
-                <button onclick="addLeaveEntry('${lvs.id}', 'Admin')" class="w-full py-2 bg-slate-900 text-white rounded-xl font-bold">Save Leave</button>
+                <button onclick="addLeaveEntry('${lvs.id}', 'Admin')" class="w-full py-2 bg-[#3A0353] text-white rounded-xl font-bold">Save Leave</button>
               </div>
               <div class="border-t pt-3 max-h-40 overflow-y-auto space-y-1.5 text-xs">
                 ${(lvs.leaves || []).map(l => `<div class="p-2 bg-slate-50 rounded-lg border border-slate-200"><b>${l.date}</b> (${l.by}): ${l.reason}</div>`).join('') || '<p class="text-slate-400">ലീവുകൾ രേഖപ്പെടുത്തിയിട്ടില്ല.</p>'}
@@ -1800,7 +1799,7 @@
               <div class="flex gap-2 mb-4">
                 <input id="new-subject-input" type="text" placeholder="പുതിയ വിഷയത്തിന്റെ പേര്..." class="flex-1 px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold" />
                 <input id="new-subject-max" type="number" value="50" min="1" placeholder="Max (50/100)" class="w-24 px-2.5 py-2 border border-slate-300 rounded-xl text-xs font-extrabold text-center" />
-                <button onclick="addNewSubject()" class="px-3.5 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">+ Add</button>
+                <button onclick="addNewSubject()" class="px-3.5 py-2 bg-[#3A0353] text-white rounded-xl text-xs font-bold">+ Add</button>
               </div>
               <div class="space-y-2 max-h-64 overflow-y-auto">
                 ${state.subjects.map((sub, idx) => `
@@ -1815,7 +1814,7 @@
                 `).join('')}
               </div>
               <div class="flex justify-end mt-4">
-                <button onclick="ui.showSubjectModal=false; render()" class="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">Done</button>
+                <button onclick="ui.showSubjectModal=false; render()" class="px-4 py-2 bg-[#3A0353] text-white rounded-xl text-xs font-bold">Done</button>
               </div>
             </div>
           </div>
@@ -1833,7 +1832,7 @@
               </div>
               <div class="flex justify-end gap-2 mt-4">
                 <button onclick="ui.showUstadModal=false; render()" class="px-4 py-2 border border-slate-200 rounded-xl text-xs font-bold">Cancel</button>
-                <button onclick="saveUstad()" class="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">Save</button>
+                <button onclick="saveUstad()" class="px-4 py-2 bg-[#3A0353] text-white rounded-xl text-xs font-bold">Save</button>
               </div>
             </div>
           </div>
@@ -1882,7 +1881,7 @@
               </div>
               <div class="flex justify-end gap-2 mt-4">
                 <button onclick="ui.showEditMadrasa=false; render()" class="px-4 py-2 border border-slate-200 rounded-xl text-xs font-bold">Cancel</button>
-                <button onclick="saveMadrasaInfo()" class="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">Save</button>
+                <button onclick="saveMadrasaInfo()" class="px-4 py-2 bg-[#3A0353] text-white rounded-xl text-xs font-bold">Save</button>
               </div>
             </div>
           </div>
@@ -1897,7 +1896,7 @@
                 <div class="flex-1 text-xs">
                   <p class="font-bold text-slate-800 mb-1">കുട്ടിയുടെ ഫോട്ടോ (Student Photo)</p>
                   <div class="flex flex-wrap gap-1.5">
-                    <label class="btn-press px-3 py-1.5 bg-slate-900 text-white rounded-lg font-bold cursor-pointer">
+                    <label class="btn-press px-3 py-1.5 bg-[#3A0353] text-white rounded-lg font-bold cursor-pointer">
                       📷 ഫോട്ടോ തിരഞ്ഞെടുക്കുക
                       <input type="file" accept="image/*" onchange="handleStudentPhotoSelect(event, 'edit')" class="hidden" />
                     </label>
@@ -1916,7 +1915,7 @@
               </div>
               <div class="flex justify-end gap-2 mt-4">
                 <button onclick="ui.editingStudent=null; render()" class="px-4 py-2 border border-slate-200 rounded-xl text-xs font-bold">Cancel</button>
-                <button onclick="saveEditedStudent()" class="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">Save</button>
+                <button onclick="saveEditedStudent()" class="px-4 py-2 bg-[#3A0353] text-white rounded-xl text-xs font-bold">Save</button>
               </div>
             </div>
           </div>
@@ -1933,7 +1932,7 @@
                 }
                 <div class="flex-1 text-xs">
                   <p class="font-bold text-slate-800 mb-1">കുട്ടിയുടെ ഫോട്ടോ ആഡ് ചെയ്യുക (Optional)</p>
-                  <label class="btn-press inline-block px-3 py-1.5 bg-slate-900 text-white rounded-lg font-bold cursor-pointer">
+                  <label class="btn-press inline-block px-3 py-1.5 bg-[#3A0353] text-white rounded-lg font-bold cursor-pointer">
                     📷 ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക
                     <input type="file" accept="image/*" onchange="handleStudentPhotoSelect(event, 'new')" class="hidden" />
                   </label>
@@ -1950,7 +1949,7 @@
               </div>
               <div class="flex justify-end gap-2 mt-4">
                 <button onclick="ui.showAddStudent=false; render()" class="px-4 py-2 border border-slate-200 rounded-xl text-xs font-bold">Cancel</button>
-                <button onclick="addNewStudent()" class="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">Add Student</button>
+                <button onclick="addNewStudent()" class="px-4 py-2 bg-[#3A0353] text-white rounded-xl text-xs font-bold">Add Student</button>
               </div>
             </div>
           </div>
@@ -1964,7 +1963,7 @@
               <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 mb-3">
                 <input readonly value="${getPortalShareUrl()}" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px] font-mono mb-2" />
                 <div class="flex gap-2">
-                  <button onclick="copyText('${getPortalShareUrl()}')" class="px-3 py-1.5 bg-slate-900 text-white rounded-lg text-xs font-bold">Copy Link</button>
+                  <button onclick="copyText('${getPortalShareUrl()}')" class="px-3 py-1.5 bg-[#3A0353] text-white rounded-lg text-xs font-bold">Copy Link</button>
                   <button onclick="sharePortalWhatsApp()" class="px-3 py-1.5 bg-emerald-700 text-white rounded-lg text-xs font-bold">Share WhatsApp</button>
                 </div>
               </div>
@@ -1996,8 +1995,8 @@
       }
 
       return `
-        ${ui.toast ? `<div class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl text-xs font-semibold">${ui.toast}</div>` : ''}
-        <header class="${kidsMode ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white' : 'bg-slate-900 text-white'} py-4 px-4 shadow-sm">
+        ${ui.toast ? `<div class="fixed bottom-5 right-5 z-50 bg-[#3A0353] text-white px-4 py-2.5 rounded-full shadow-xl text-xs font-semibold">${ui.toast}</div>` : ''}
+        <header class="${kidsMode ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white' : 'bg-[#3A0353] text-white'} py-4 px-4 shadow-sm">
           <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <div>
               <h1 class="font-extrabold text-base md:text-lg tracking-tight">${state.madrasa.nameMl}</h1>
@@ -2030,16 +2029,16 @@
             ${pubExam ? `
               <div class="mb-4 p-3.5 rounded-2xl bg-indigo-950 text-white flex items-center justify-between">
                 <div>
-                  <span class="px-2.5 py-0.5 bg-amber-400 text-slate-950 rounded-full text-[10px] font-extrabold">PUBLIC EXAM BOARD</span>
+                  <span class="px-2.5 py-0.5 bg-gradient-to-r from-[#F8D299] to-[#F59E51] text-[#3A0353] rounded-full text-[10px] font-extrabold">PUBLIC EXAM BOARD</span>
                   <p class="font-bold text-sm mt-1">${found.name} — ${found.cls}</p>
                 </div>
               </div>
             ` : ''}
 
             <div class="grid grid-cols-3 gap-2 mb-4">
-              <button onclick="ui.parentSubTab='result'; render()" class="py-2.5 rounded-xl text-xs font-bold transition ${ui.parentSubTab==='result' ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-700'}">റിസൾട്ട് & ഫീസ്</button>
-              <button onclick="ui.parentSubTab='salah'; render()" class="py-2.5 rounded-xl text-xs font-bold transition ${ui.parentSubTab==='salah' ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-700'}">നിസ്കാര ചാർട്ട്</button>
-              <button onclick="ui.parentSubTab='leave'; render()" class="py-2.5 rounded-xl text-xs font-bold transition ${ui.parentSubTab==='leave' ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-700'}">ലീവ് കാരണം</button>
+              <button onclick="ui.parentSubTab='result'; render()" class="py-2.5 rounded-xl text-xs font-bold transition ${ui.parentSubTab==='result' ? 'bg-[#3A0353] text-white' : 'bg-white border border-slate-200 text-slate-700'}">റിസൾട്ട് & ഫീസ്</button>
+              <button onclick="ui.parentSubTab='salah'; render()" class="py-2.5 rounded-xl text-xs font-bold transition ${ui.parentSubTab==='salah' ? 'bg-[#3A0353] text-white' : 'bg-white border border-slate-200 text-slate-700'}">നിസ്കാര ചാർട്ട്</button>
+              <button onclick="ui.parentSubTab='leave'; render()" class="py-2.5 rounded-xl text-xs font-bold transition ${ui.parentSubTab==='leave' ? 'bg-[#3A0353] text-white' : 'bg-white border border-slate-200 text-slate-700'}">ലീവ് കാരണം</button>
             </div>
 
             ${ui.parentSubTab === 'result' ? (() => {
@@ -2051,15 +2050,15 @@
               return `
               <!-- Celebratory Congratulations & Promotion Banner for Parents -->
               ${passedExam ? `
-                <div class="mb-4 p-4 rounded-2xl bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-800 text-white shadow-lg border border-emerald-400/40 anim-up">
+                <div class="mb-4 p-4 rounded-2xl bg-gradient-to-r from-[#3A0353] via-[#6b267d] to-[#804A8A] text-white shadow-lg border border-[#F8D299]/50 anim-up">
                   <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center text-2xl font-extrabold shrink-0 shadow">🎉</div>
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-r from-[#F8D299] to-[#F59E51] text-[#3A0353] flex items-center justify-center text-2xl font-extrabold shrink-0 shadow">🎉</div>
                     <div>
-                      <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider">Congratulations • അഭിനന്ദനങ്ങൾ</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#F8D299] to-[#F59E51] text-[#3A0353] text-[10px] font-extrabold uppercase tracking-wider">Congratulations • അഭിനന്ദനങ്ങൾ</span>
                       <h3 class="font-extrabold text-sm md:text-base mt-1 text-white">
                         അഭിനന്ദനങ്ങൾ! നിങ്ങൾ പരീക്ഷയിൽ വിജയിച്ചിട്ടുണ്ട്; ${nextClassLabel} പ്രൊമോഷൻ ലഭിച്ചിരിക്കുന്നു!
                       </h3>
-                      <p class="text-xs text-emerald-100 mt-0.5">
+                      <p class="text-xs text-[#F8D299] mt-0.5">
                         Congratulations! You have passed the examination and are promoted to <b>${found.cls === '+2' ? 'Alumni (+2 Completed)' : CLASSES[cIdx + 1]}</b>.
                       </p>
                     </div>
@@ -2074,13 +2073,13 @@
               <div class="minimal-card p-5">
                 <div class="flex flex-wrap justify-end gap-2 mb-3">
                   <button onclick="downloadStudentFeeLedgerPDF('${found.id}')" class="px-3 py-2 bg-emerald-700 text-white rounded-xl text-xs font-bold">Fee History PDF</button>
-                  <button onclick="downloadReportPDF('${found.id}')" class="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">Progress Card PDF</button>
+                  <button onclick="downloadReportPDF('${found.id}')" class="px-4 py-2 bg-[#3A0353] text-white rounded-xl text-xs font-bold">Progress Card PDF</button>
                 </div>
                 <div id="pdf-report-card" class="p-5 border border-slate-200 rounded-xl bg-white">
                   <div class="text-center border-b border-slate-200 pb-3 mb-4">
                     <h2 class="text-lg font-extrabold text-slate-900">${state.madrasa.nameMl}</h2>
                     <p class="text-xs text-slate-500">${state.madrasa.address}</p>
-                    <span class="inline-block mt-2 px-3 py-0.5 bg-slate-900 text-white text-xs font-bold rounded-full">
+                    <span class="inline-block mt-2 px-3 py-0.5 bg-[#3A0353] text-white text-xs font-bold rounded-full">
                       ${kidsMode ? 'KIDS PROGRESS REPORT' : 'PROGRESS REPORT CARD'}
                     </span>
                   </div>
@@ -2148,7 +2147,7 @@
                 <p class="text-xs text-slate-500 mb-3">രക്ഷിതാക്കൾക്ക് ലീവ് എടുത്തതിന്റെ കാരണം മാത്രം താഴെ എഴുതി സമർപ്പിക്കാം:</p>
                 <div class="space-y-3 text-xs">
                   <textarea id="parent-leave-reason" rows="3" placeholder="കാരണം ഇവിടെ എഴുതുക..." class="w-full p-3 border border-slate-300 rounded-xl"></textarea>
-                  <button onclick="submitParentLeaveReason('${found.id}')" class="btn-press px-5 py-2.5 bg-slate-900 text-white rounded-xl font-bold">Submit Reason</button>
+                  <button onclick="submitParentLeaveReason('${found.id}')" class="btn-press px-5 py-2.5 bg-[#3A0353] text-white rounded-xl font-bold">Submit Reason</button>
                 </div>
                 <div class="mt-4 border-t pt-3 space-y-2 text-xs">
                   ${(found.leaves || []).map(l => `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>${l.date}:</b> ${l.reason}</div>`).join('') || '<p class="text-slate-400">ലീവുകൾ രേഖപ്പെടുത്തിയിട്ടില്ല.</p>'}
