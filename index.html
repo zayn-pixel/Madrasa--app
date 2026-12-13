@@ -171,6 +171,14 @@
         { id: 'g7', grade: 'Failed', min: 0, max: 34, remark: 'Needs Improvement' }
       ],
       subjects: ['ഖുർആൻ & തജ്‌വീദ്', 'ഫിഖ്ഹ്', 'അഖീദ', 'താരീഖ്', 'അറബിക്', 'അഖ്‌ലാഖ്'],
+      subjectMaxMarks: {
+        'ഖുർആൻ & തജ്‌വീദ്': 100,
+        'ഫിഖ്ഹ്': 100,
+        'അഖീദ': 100,
+        'താരീഖ്': 100,
+        'അറബിക്': 100,
+        'അഖ്‌ലാഖ്': 100
+      },
       students: [
         {
           id: 's1', admNo: 'ADM-101', name: 'മുഹമ്മദ് റയ്യാൻ', cls: 'Class 1', parent: 'അബ്ദുൽ കരീം',
@@ -371,12 +379,17 @@
         const found = recoverFromBrowser();
         if (found) {
           const subjectsList = Array.isArray(found.subjects) && found.subjects.length ? found.subjects : DEFAULT_DATA.subjects;
+          const maxMap = { ...(DEFAULT_DATA.subjectMaxMarks || {}), ...(found.subjectMaxMarks || {}) };
+          subjectsList.forEach(sub => {
+            if (!maxMap[sub] || Number(maxMap[sub]) <= 0) maxMap[sub] = 100;
+          });
           const normalized = {
             ...DEFAULT_DATA,
             ...found,
             madrasa: { ...DEFAULT_DATA.madrasa, ...(found.madrasa || {}) },
             templates: { ...DEFAULT_TEMPLATES, ...(found.templates || {}) },
             subjects: subjectsList,
+            subjectMaxMarks: maxMap,
             gradeRules: Array.isArray(found.gradeRules) && found.gradeRules.length ? found.gradeRules : DEFAULT_DATA.gradeRules,
             alumni: Array.isArray(found.alumni) ? found.alumni : DEFAULT_DATA.alumni,
             ustads: Array.isArray(found.ustads) && found.ustads.length ? found.ustads : DEFAULT_DATA.ustads,
@@ -434,12 +447,6 @@
     function showToast(msg) {
       ui.toast = msg;
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
       setTimeout(() => { ui.toast = ''; render(); }, 2800);
     }
 
@@ -447,12 +454,6 @@
       state.lang = lang;
       saveState();
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
     }
 
     function isPublicExamClass(cls) { return PUBLIC_EXAM_CLASSES.includes(cls); }
@@ -490,10 +491,33 @@
       return { pendingMonths, totalDue };
     }
 
-    function getSubjectGrade(mark) {
+    function getSubjectMax(sub) {
+      if (!state.subjectMaxMarks) state.subjectMaxMarks = {};
+      const val = Number(state.subjectMaxMarks[sub]);
+      return val > 0 ? val : 100;
+    }
+
+    function setSubjectMaxMark(sub, val) {
+      if (!state.subjectMaxMarks) state.subjectMaxMarks = {};
+      const num = Math.max(1, Number(val) || 100);
+      state.subjectMaxMarks[sub] = num;
+      state.students.forEach(s => {
+        if ((Number(s.marks[sub]) || 0) > num) s.marks[sub] = num;
+      });
+      if (ui.draftMarks && (Number(ui.draftMarks[sub]) || 0) > num) {
+        ui.draftMarks[sub] = num;
+      }
+      saveState();
+      showToast(`ടോട്ടൽ മാർക്ക് ${num} ആയി അപ്ഡേറ്റ് ചെയ്തു`);
+      render();
+    }
+
+    function getSubjectGrade(mark, maxMark = 100) {
       const m = Number(mark) || 0;
+      const max = Number(maxMark) > 0 ? Number(maxMark) : 100;
+      const pct = Math.round((m / max) * 100);
       for (const r of state.gradeRules) {
-        if (m >= r.min && m <= r.max) return r;
+        if (pct >= r.min && pct <= r.max) return r;
       }
       return { grade: '-', remark: '' };
     }
@@ -501,7 +525,8 @@
     function isStudentPassed(s) {
       if (!state.subjects.length) return true;
       for (const sub of state.subjects) {
-        if (getSubjectGrade(s.marks[sub] ?? 0).grade === 'Failed') return false;
+        const maxM = getSubjectMax(sub);
+        if (getSubjectGrade(s.marks[sub] ?? 0, maxM).grade === 'Failed') return false;
       }
       return true;
     }
@@ -537,12 +562,6 @@
       });
       ui.waModalData = { phone: s.whatsapp, title: `ഫീസ് റിമൈൻഡർ — ${s.name}`, text: msg };
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
     }
 
     function sendAttendanceNotification(studentId) {
@@ -559,12 +578,6 @@
       });
       ui.waModalData = { phone: s.whatsapp, title: `ഹാജർ അറിയിപ്പ് — ${s.name} (${s.attendance})`, text: msg };
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
     }
 
     function sendEditedWhatsAppNow() {
@@ -576,12 +589,6 @@
       else window.open(url, '_blank');
       ui.waModalData = null;
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
     }
 
     function getPortalShareUrl(studentId = null) {
@@ -609,12 +616,6 @@
       };
       ui.showShareModal = false;
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
     }
 
     function copyText(text) {
@@ -847,20 +848,22 @@
     function downloadClassMarklistPDF() {
       const cls = ui.marklistClass;
       const list = state.students.filter(s => s.cls === cls);
-      const subHeaders = state.subjects.map(sub => `<th style="border:1px solid #e2e8f0; padding:6px;">${sub}</th>`).join('');
+      const grandMax = state.subjects.reduce((acc, sub) => acc + getSubjectMax(sub), 0);
+      const subHeaders = state.subjects.map(sub => `<th style="border:1px solid #e2e8f0; padding:6px;">${sub}<br/><span style="font-size:10px; color:#475569;">(Max: ${getSubjectMax(sub)})</span></th>`).join('');
       const rows = list.map((s, idx) => {
         let total = 0;
         const cells = state.subjects.map(sub => {
+          const maxM = getSubjectMax(sub);
           const m = Number(s.marks[sub]) || 0;
           total += m;
-          return `<td style="border:1px solid #e2e8f0; padding:6px; text-align:center;"><b>${m}</b> (${getSubjectGrade(m).grade})</td>`;
+          return `<td style="border:1px solid #e2e8f0; padding:6px; text-align:center;"><b>${m}/${maxM}</b> (${getSubjectGrade(m, maxM).grade})</td>`;
         }).join('');
         return `
           <tr>
             <td style="border:1px solid #e2e8f0; padding:6px; text-align:center;">${idx+1}</td>
             <td style="border:1px solid #e2e8f0; padding:6px; font-weight:700;">${s.name}</td>
             ${cells}
-            <td style="border:1px solid #e2e8f0; padding:6px; text-align:center; font-weight:800;">${total}</td>
+            <td style="border:1px solid #e2e8f0; padding:6px; text-align:center; font-weight:800;">${total} / ${grandMax}</td>
           </tr>
         `;
       }).join('');
@@ -868,7 +871,7 @@
         <div style="padding:20px; background:#fff;">
           ${pdfHeaderHtml(`CLASS MARKLIST — ${cls}`)}
           <table style="width:100%; border-collapse:collapse; font-size:11px;">
-            <thead><tr style="background:#f1f5f9;"><th style="border:1px solid #e2e8f0; padding:6px;">#</th><th style="border:1px solid #e2e8f0; padding:6px;">Student Name</th>${subHeaders}<th style="border:1px solid #e2e8f0; padding:6px;">Total</th></tr></thead>
+            <thead><tr style="background:#f1f5f9;"><th style="border:1px solid #e2e8f0; padding:6px;">#</th><th style="border:1px solid #e2e8f0; padding:6px;">Student Name</th>${subHeaders}<th style="border:1px solid #e2e8f0; padding:6px;">Total (${grandMax})</th></tr></thead>
             <tbody>${rows.length ? rows : `<tr><td colspan="10" style="padding:12px; text-align:center;">No students in ${cls}</td></tr>`}</tbody>
           </table>
         </div>
@@ -910,12 +913,6 @@
             saveState();
             showToast('പഴയ ഡാറ്റ പൂർണ്ണമായി തിരിച്ചെടുത്തു');
             render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
           }
         } catch (err) {
           showToast('Invalid backup file');
@@ -929,12 +926,6 @@
         state.students = JSON.parse(JSON.stringify(DEFAULT_DATA.students));
         saveState();
         render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
       }
     }
 
@@ -1355,13 +1346,17 @@
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
                       ${state.subjects.map(sub => {
+                        const maxM = getSubjectMax(sub);
                         const val = s.marks[sub] ?? 0;
-                        const gr = getSubjectGrade(val);
+                        const gr = getSubjectGrade(val, maxM);
                         return `
                           <div class="bg-white p-2.5 rounded-xl border border-slate-200">
-                            <label class="block text-[11px] font-semibold text-slate-600 truncate">${sub}</label>
+                            <div class="flex items-center justify-between gap-1">
+                              <label class="block text-[11px] font-bold text-slate-800 truncate">${sub}</label>
+                              <span class="text-[10px] font-extrabold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">/${maxM}</span>
+                            </div>
                             <div class="flex items-center justify-between gap-1 mt-1.5">
-                              <input type="number" min="0" max="100" value="${val}" onchange="updateMark('${s.id}', '${sub}', this.value)" class="w-14 px-2 py-1 border border-slate-300 rounded-lg text-xs font-bold" />
+                              <input type="number" min="0" max="${maxM}" value="${val}" onchange="updateMark('${s.id}', '${sub}', this.value)" class="w-14 px-2 py-1 border border-slate-300 rounded-lg text-xs font-bold" />
                               <span class="px-2 py-0.5 rounded-md text-xs font-extrabold ${gr.grade==='Failed' ? 'bg-rose-100 text-rose-700' : 'bg-emerald-50 text-emerald-800'}">${gr.grade}</span>
                             </div>
                           </div>
@@ -1549,59 +1544,78 @@
           ` : ''}
         </main>
 
-        <!-- DEDICATED PROFESSIONAL SUBJECT-WISE MARKS EDITOR MODAL -->
+        <!-- DEDICATED PROFESSIONAL SUBJECT-WISE MARKS & MAX-MARKS EDITOR MODAL -->
         ${ui.editMarksModalStudentId ? (() => {
           const ms = state.students.find(x => x.id === ui.editMarksModalStudentId);
           if (!ms) return '';
           let totalObtained = 0;
-          const maxTotal = state.subjects.length * 100;
+          let maxTotal = 0;
           state.subjects.forEach(sub => {
+            const mMax = getSubjectMax(sub);
+            maxTotal += mMax;
             totalObtained += (Number(ui.draftMarks[sub]) || 0);
           });
           const pct = maxTotal > 0 ? Math.round((totalObtained / maxTotal) * 100) : 0;
-          const overallGrade = getSubjectGrade(pct);
+          const overallGrade = getSubjectGrade(totalObtained, maxTotal);
 
           return `
           <div class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
             <div class="anim-modal bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200">
-              <!-- Modal Gradient Header -->
               <div class="bg-gradient-to-r from-[#0b132b] via-[#1c2541] to-[#064e3b] text-white p-5">
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-2">
                   <div>
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider">Subject-Wise Marks Editor</span>
-                    <h3 class="font-extrabold text-lg mt-1">${ms.name}</h3>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider">Subject Marks & Total Max Marks</span>
+                    <h3 class="font-extrabold text-lg mt-1 text-white">${ms.name}</h3>
                     <p class="text-xs text-slate-300">${ms.cls} • രക്ഷിതാവ്: ${ms.parent}</p>
                   </div>
                   <div class="text-right bg-white/10 px-3.5 py-2 rounded-2xl border border-white/15">
-                    <p class="text-[10px] uppercase text-slate-300 font-bold">Total & Grade</p>
-                    <p class="text-lg font-extrabold text-amber-300">${totalObtained}/${maxTotal} (${overallGrade.grade})</p>
+                    <p class="text-[10px] uppercase text-slate-300 font-bold">Total Score</p>
+                    <p class="text-lg font-extrabold text-amber-300">${totalObtained} / ${maxTotal} (${overallGrade.grade})</p>
                   </div>
                 </div>
               </div>
 
-              <!-- Subject Marks Form Body -->
               <div class="p-5 max-h-[62vh] overflow-y-auto space-y-3">
-                <p class="text-xs text-slate-500 font-medium">ഓരോ വിഷയത്തിന്റെയും മാർക്ക് (0 മുതൽ 100 വരെ) നൽകുക. ഗ്രേഡ് തനിയെ അപ്ഡേറ്റ് ആകും:</p>
+                <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-semibold text-amber-950">
+                  ഓരോ വിഷയത്തിനും ലഭിച്ച മാർക്കും (Obtained) ആ വിഷയത്തിന്റെ ടോട്ടൽ മാർക്കും (ഉദാ: <b>50</b> അല്ലെങ്കിൽ <b>100</b>) ഇവിടെ നേരിട്ട് എഡിറ്റ് ചെയ്യാം.
+                </div>
                 ${state.subjects.map(sub => {
+                  const maxM = getSubjectMax(sub);
                   const val = ui.draftMarks[sub] ?? 0;
-                  const gr = getSubjectGrade(val);
+                  const gr = getSubjectGrade(val, maxM);
                   const isFail = gr.grade === 'Failed';
                   return `
-                    <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-3">
-                      <div class="flex-1">
-                        <p class="font-bold text-sm text-slate-900">${sub}</p>
-                        <p class="text-[11px] text-slate-500">${gr.remark || 'Out of 100'}</p>
+                    <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50/80 flex flex-wrap items-center justify-between gap-2">
+                      <div class="min-w-[130px] flex-1">
+                        <p class="font-extrabold text-sm text-slate-900">${sub}</p>
+                        <p class="text-[11px] font-bold text-emerald-800">${maxM}-ൽ <b>${val}</b> കിട്ടി (${val}/${maxM})</p>
                       </div>
-                      <div class="flex items-center gap-2.5">
-                        <input
-                          type="number"
-                          min="0"
-                          max="100"
-                          value="${val}"
-                          oninput="updateDraftMark('${sub}', this.value)"
-                          class="w-20 px-3 py-2 border-2 border-slate-300 focus:border-emerald-600 rounded-xl text-sm font-extrabold text-center shadow-xs"
-                        />
-                        <span class="w-14 text-center py-1.5 rounded-xl text-xs font-extrabold ${isFail ? 'bg-rose-100 text-rose-700 border border-rose-200' : 'bg-emerald-100 text-emerald-900 border border-emerald-200'}">
+                      <div class="flex items-center gap-2">
+                        <div class="text-center">
+                          <span class="block text-[9px] font-bold text-slate-500 uppercase">കിട്ടിയത്</span>
+                          <input
+                            type="number"
+                            min="0"
+                            max="${maxM}"
+                            value="${val}"
+                            oninput="updateDraftMark('${sub}', this.value)"
+                            class="w-16 px-2 py-1.5 border-2 border-slate-300 focus:border-emerald-600 rounded-xl text-sm font-extrabold text-center"
+                          />
+                        </div>
+                        <span class="font-extrabold text-slate-400 mt-3">/</span>
+                        <div class="text-center">
+                          <span class="block text-[9px] font-bold text-slate-500 uppercase">ടോട്ടൽ (Max)</span>
+                          <input
+                            type="number"
+                            min="1"
+                            max="1000"
+                            value="${maxM}"
+                            onchange="setSubjectMaxMark('${sub}', this.value)"
+                            title="Edit Maximum Marks (e.g. 50 or 100)"
+                            class="w-16 px-2 py-1.5 border-2 border-amber-300 focus:border-amber-500 rounded-xl text-sm font-extrabold text-center"
+                          />
+                        </div>
+                        <span class="mt-3 w-12 text-center py-1.5 rounded-xl text-xs font-extrabold ${isFail ? 'bg-rose-100 text-rose-700 border border-rose-200' : 'bg-emerald-100 text-emerald-900 border border-emerald-200'}">
                           ${gr.grade}
                         </span>
                       </div>
@@ -1610,12 +1624,11 @@
                 }).join('')}
               </div>
 
-              <!-- Modal Footer -->
               <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-bold text-slate-600">ശരാശരി (Percentage): <b class="text-slate-900">${pct}%</b></span>
+                <span class="text-xs font-bold text-slate-700">ആകെ: <b class="text-slate-900">${totalObtained} / ${maxTotal}</b> (${pct}%)</span>
                 <div class="flex gap-2">
                   <button onclick="ui.editMarksModalStudentId=null; render()" class="btn-press px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-xl text-xs font-bold">Cancel</button>
-                  <button onclick="saveDraftMarks('${ms.id}')" class="btn-press px-5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-extrabold shadow-md">💾 മാർക്കുകൾ Save ചെയ്യുക</button>
+                  <button onclick="saveDraftMarks('${ms.id}')" class="btn-press px-5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-extrabold shadow-md">മാർക്കുകൾ Save ചെയ്യുക</button>
                 </div>
               </div>
             </div>
@@ -1736,23 +1749,29 @@
         })() : ''}
 
         ${ui.showSubjectModal ? `
-          <div class="fixed inset-0 bg-slate-950/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-            <div class="anim-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200">
-              <h3 class="font-bold text-base text-slate-900 mb-2">വിഷയങ്ങൾ Add / Edit ചെയ്യുക</h3>
-              <div class="flex gap-2 mb-3">
-                <input id="new-subject-input" type="text" placeholder="പുതിയ വിഷയം..." class="flex-1 px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold" />
-                <button onclick="addNewSubject()" class="px-3 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">+ Add</button>
+          <div class="fixed inset-0 bg-slate-950/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+            <div class="anim-modal bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-slate-200">
+              <h3 class="font-bold text-base text-slate-900 mb-1">വിഷയങ്ങളും ടോട്ടൽ മാർക്കും (50 / 100) Add & Edit ചെയ്യുക</h3>
+              <p class="text-xs text-slate-500 mb-3">പുതിയ വിഷയം ചേർക്കുമ്പോഴോ എഡിറ്റ് ചെയ്യുമ്പോഴോ അതിന്റെ ടോട്ടൽ മാർക്ക് (ഉദാ: 50 അല്ലെങ്കിൽ 100) നൽകാം:</p>
+              <div class="flex gap-2 mb-4">
+                <input id="new-subject-input" type="text" placeholder="പുതിയ വിഷയത്തിന്റെ പേര്..." class="flex-1 px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold" />
+                <input id="new-subject-max" type="number" value="50" min="1" placeholder="Max (50/100)" class="w-24 px-2.5 py-2 border border-slate-300 rounded-xl text-xs font-extrabold text-center" />
+                <button onclick="addNewSubject()" class="px-3.5 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">+ Add</button>
               </div>
-              <div class="space-y-2 max-h-60 overflow-y-auto">
+              <div class="space-y-2 max-h-64 overflow-y-auto">
                 ${state.subjects.map((sub, idx) => `
-                  <div class="flex items-center gap-2">
+                  <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200">
                     <input type="text" value="${sub}" onchange="renameSubject(${idx}, this.value)" class="flex-1 px-3 py-1.5 border border-slate-300 rounded-lg text-xs font-bold" />
+                    <div class="flex items-center gap-1">
+                      <span class="text-[10px] font-bold text-slate-500">Max:</span>
+                      <input type="number" min="1" value="${getSubjectMax(sub)}" onchange="setSubjectMaxMark('${sub}', this.value)" class="w-16 px-2 py-1.5 border border-amber-300 rounded-lg text-xs font-extrabold text-center" />
+                    </div>
                     <button onclick="deleteSubject(${idx})" class="px-2.5 py-1.5 bg-rose-50 text-rose-700 rounded-lg text-xs font-bold">✕</button>
                   </div>
                 `).join('')}
               </div>
               <div class="flex justify-end mt-4">
-                <button onclick="ui.showSubjectModal=false; render()" class="px-4 py-2 bg-slate-100 rounded-xl text-xs font-bold">Done</button>
+                <button onclick="ui.showSubjectModal=false; render()" class="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">Done</button>
               </div>
             </div>
           </div>
@@ -1898,7 +1917,13 @@
       const pubExam = found ? isPublicExamClass(found.cls) : false;
 
       let totalMarks = 0;
-      if (found) state.subjects.forEach(sub => totalMarks += (Number(found.marks[sub]) || 0));
+      let grandMaxMarks = 0;
+      if (found) {
+        state.subjects.forEach(sub => {
+          totalMarks += (Number(found.marks[sub]) || 0);
+          grandMaxMarks += getSubjectMax(sub);
+        });
+      }
 
       return `
         ${ui.toast ? `<div class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl text-xs font-semibold">${ui.toast}</div>` : ''}
@@ -1965,17 +1990,18 @@
                     <div><b>വിദ്യാർത്ഥി:</b> ${found.name}</div>
                     <div><b>ക്ലാസ്:</b> ${found.cls}</div>
                     <div><b>രക്ഷിതാവ്:</b> ${found.parent}</div>
-                    <div><b>ആകെ മാർക്ക്:</b> ${totalMarks} / ${state.subjects.length * 100}</div>
+                    <div><b>ആകെ മാർക്ക്:</b> ${totalMarks} / ${grandMaxMarks}</div>
                   </div>
                   <table class="w-full text-left text-xs border-collapse border border-slate-200">
                     <thead class="bg-slate-50">
-                      <tr><th class="border border-slate-200 p-2">വിഷയം</th><th class="border border-slate-200 p-2 text-center">മാർക്ക്</th><th class="border border-slate-200 p-2 text-center">ഗ്രേഡ്</th></tr>
+                      <tr><th class="border border-slate-200 p-2">വിഷയം</th><th class="border border-slate-200 p-2 text-center">ടോട്ടൽ (Max)</th><th class="border border-slate-200 p-2 text-center">കിട്ടിയ മാർക്ക്</th><th class="border border-slate-200 p-2 text-center">ഗ്രേഡ്</th></tr>
                     </thead>
                     <tbody>
                       ${state.subjects.map(sub => {
+                        const maxM = getSubjectMax(sub);
                         const m = found.marks[sub] ?? 0;
-                        const gr = getSubjectGrade(m);
-                        return `<tr><td class="border border-slate-200 p-2 font-bold">${sub}</td><td class="border border-slate-200 p-2 text-center font-bold">${m}</td><td class="border border-slate-200 p-2 text-center font-extrabold text-emerald-800">${gr.grade}</td></tr>`;
+                        const gr = getSubjectGrade(m, maxM);
+                        return `<tr><td class="border border-slate-200 p-2 font-bold">${sub}</td><td class="border border-slate-200 p-2 text-center font-semibold text-slate-600">${maxM}</td><td class="border border-slate-200 p-2 text-center font-extrabold">${m} / ${maxM}</td><td class="border border-slate-200 p-2 text-center font-extrabold text-emerald-800">${gr.grade}</td></tr>`;
                       }).join('')}
                     </tbody>
                   </table>
@@ -2036,24 +2062,12 @@
       const unpaid = FEE_MONTHS.slice(0, DUE_UP_TO_INDEX + 1).filter(m => !ledger[m.key] || !ledger[m.key].paid).map(m => m.key);
       ui.advanceSelectedMonths = unpaid.length ? unpaid : [ui.selectedFeeMonth];
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
     }
 
     function toggleAdvanceMonth(mKey) {
       if (ui.advanceSelectedMonths.includes(mKey)) ui.advanceSelectedMonths = ui.advanceSelectedMonths.filter(x => x !== mKey);
       else ui.advanceSelectedMonths.push(mKey);
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
     }
 
     function saveAdvancePayment(studentId) {
@@ -2069,12 +2083,6 @@
       ui.advancePayStudentId = null;
       showToast('ഫീസ് വിവരങ്ങൾ സേവ് ചെയ്തു');
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
     }
 
     function toggleAttendance(id) {
@@ -2103,12 +2111,6 @@
       saveState();
       showToast('ലീവ് രേഖപ്പെടുത്തി');
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
     }
 
     function submitParentLeaveReason(studentId) {
@@ -2120,28 +2122,20 @@
       saveState();
       showToast('കാരണം രേഖപ്പെടുത്തി');
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
     }
 
     function addNewSubject() {
       const val = document.getElementById('new-subject-input').value.trim();
+      const maxInput = document.getElementById('new-subject-max');
+      const maxVal = maxInput ? Math.max(1, Number(maxInput.value) || 100) : 100;
       if (!val || state.subjects.includes(val)) return;
       state.subjects.push(val);
+      if (!state.subjectMaxMarks) state.subjectMaxMarks = {};
+      state.subjectMaxMarks[val] = maxVal;
       state.students.forEach(s => { s.marks[val] = 0; });
       saveState();
-      showToast('പുതിയ വിഷയം ചേർത്തു');
+      showToast(`പുതിയ വിഷയം ചേർത്തു (Max: ${maxVal})`);
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
     }
 
     function renameSubject(idx, newName) {
@@ -2149,6 +2143,10 @@
       if (!clean) return;
       const oldName = state.subjects[idx];
       state.subjects[idx] = clean;
+      if (state.subjectMaxMarks) {
+        state.subjectMaxMarks[clean] = state.subjectMaxMarks[oldName] || 100;
+        if (oldName !== clean) delete state.subjectMaxMarks[oldName];
+      }
       state.students.forEach(s => {
         s.marks[clean] = s.marks[oldName] ?? 0;
         if (oldName !== clean) delete s.marks[oldName];
@@ -2156,26 +2154,15 @@
       saveState();
       showToast('വിഷയം അപ്ഡേറ്റ് ചെയ്തു');
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
     }
 
     function deleteSubject(idx) {
       const oldName = state.subjects[idx];
       state.subjects.splice(idx, 1);
+      if (state.subjectMaxMarks) delete state.subjectMaxMarks[oldName];
       state.students.forEach(s => { delete s.marks[oldName]; });
       saveState();
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
     }
 
     function openEditMarksModal(studentId) {
@@ -2190,7 +2177,8 @@
     }
 
     function updateDraftMark(sub, val) {
-      ui.draftMarks[sub] = Math.max(0, Math.min(100, Number(val) || 0));
+      const maxM = getSubjectMax(sub);
+      ui.draftMarks[sub] = Math.max(0, Math.min(maxM, Number(val) || 0));
       render();
     }
 
@@ -2200,13 +2188,14 @@
       s.marks = { ...ui.draftMarks };
       saveState();
       ui.editMarksModalStudentId = null;
-      showToast('✅ മാർക്കുകൾ വിജയകരമായി സേവ് ചെയ്തു!');
+      showToast('മാർക്കുകൾ വിജയകരമായി സേവ് ചെയ്തു');
       render();
     }
 
     function updateMark(id, sub, val) {
       const s = state.students.find(x => x.id === id);
-      if (s) { s.marks[sub] = Math.max(0, Math.min(100, Number(val) || 0)); saveState(); render(); }
+      const maxM = getSubjectMax(sub);
+      if (s) { s.marks[sub] = Math.max(0, Math.min(maxM, Number(val) || 0)); saveState(); render(); }
     }
 
     function setSalah(id, prayer, status) {
@@ -2221,12 +2210,6 @@
         saveState();
         showToast('നിസ്കാര വിവരം സേവ് ചെയ്തു');
         render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
       }
     }
 
@@ -2240,12 +2223,6 @@
         saveState();
         showToast(`${s.name} Alumni വിഭാഗത്തിലേക്ക് മാറ്റി`);
         render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
         return;
       }
       const cIdx = CLASSES.indexOf(s.cls);
@@ -2254,12 +2231,6 @@
         saveState();
         showToast(`${s.name} → ${s.cls}`);
         render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
       }
     }
 
@@ -2281,12 +2252,6 @@
       saveState();
       showToast(`${promotedCount} പേർക്ക് ക്ലാസ്സ് കയറ്റവും ${alumniCount} പേരെ Alumni-യിലേക്കും മാറ്റി`);
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
     }
 
     function deleteAlumni(id) { state.alumni = state.alumni.filter(x => x.id !== id); saveState(); render(); }
@@ -2309,12 +2274,6 @@
       ui.showUstadModal = false;
       showToast('ഉസ്താദിന്റെ വിവരങ്ങൾ സേവ് ചെയ്തു');
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
     }
 
     function deleteUstad(id) { state.ustads = state.ustads.filter(x => x.id !== id); saveState(); render(); }
@@ -2327,12 +2286,6 @@
       saveState();
       showToast('Templates സേവ് ചെയ്തു');
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
     }
 
     function saveMadrasaInfo() {
@@ -2345,12 +2298,6 @@
       ui.showEditMadrasa = false;
       showToast('സ്ഥാപനത്തിന്റെ പേര് സേവ് ചെയ്തു');
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
     }
 
     function saveEditedStudent() {
@@ -2365,12 +2312,6 @@
         ui.editingStudent = null;
         showToast('വിവരങ്ങൾ സേവ് ചെയ്തു');
         render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
       }
     }
 
@@ -2400,12 +2341,6 @@
       ui.showAddStudent = false;
       showToast('പുതിയ വിദ്യാർത്ഥിയെ ചേർത്തു');
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
     }
 
     function confirmDeleteStudent(id) {
@@ -2414,12 +2349,6 @@
       ui.deletingStudent = null;
       showToast('വിദ്യാർത്ഥിയെ നീക്കം ചെയ്തു');
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1500);
     }
 
     render();
