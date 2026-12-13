@@ -3,8 +3,8 @@
   "short_name": "Madrasa ERP",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#faf6f0",
-  "theme_color": "#3A0353",
+  "background_color": "#F2E6D6",
+  "theme_color": "#0F3D3A",
   "icons": [
     {
       "src": "https://cdn-icons-png.flaticon.com/512/4358/4358665.png",
