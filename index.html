@@ -3,83 +3,111 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Madrasathul Anwar Islamiyya — Complete ERP & Parent Portal</title>
-  <meta name="theme-color" content="#065f46" />
+  <title>Madrasathul Anwar — Minimalist Executive ERP & Parent Portal</title>
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="color-scheme" content="light only" />
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', 'Noto Sans Malayalam', sans-serif; color: #0f172a; background-color: #f1f5f9; }
+    :root {
+      color-scheme: light only;
+      --bg-canvas: #f8fafc;
+      --surface: #ffffff;
+      --ink-primary: #000000;
+      --ink-muted: #475569;
+      --accent: #047857;
+      --accent-soft: #ecfdf5;
+    }
+    html, body {
+      color-scheme: light only !important;
+      font-family: 'Inter', 'Noto Sans Malayalam', sans-serif;
+      background-color: #f8fafc !important;
+      color: #000000 !important;
+      -webkit-font-smoothing: antialiased;
+    }
+    table, td, th, p, span, div, h1, h2, h3, label {
+      forced-color-adjust: none;
+    }
+    /* Lock high-contrast dark ink on all light surfaces so student names are crystal clear */
+    .minimal-card, .minimal-card td, .minimal-card p.font-bold, .minimal-card p.font-extrabold, .minimal-card span.font-extrabold {
+      color: #090d16 !important;
+    }
+    .minimal-card .text-slate-500 {
+      color: #475569 !important;
+    }
+    .minimal-card .text-emerald-700, .minimal-card .text-emerald-800 {
+      color: #065f46 !important;
+    }
+    .minimal-card .text-rose-600, .minimal-card .text-rose-700 {
+      color: #be123c !important;
+    }
+    .minimal-card .text-indigo-700 {
+      color: #3730a3 !important;
+    }
+    .minimal-card .bg-slate-900, .minimal-card .bg-emerald-700, .minimal-card .bg-rose-600, .minimal-card .bg-indigo-600, .minimal-card .bg-slate-800 {
+      color: #ffffff !important;
+    }
     input, select, textarea {
       color: #0f172a !important;
       background-color: #ffffff !important;
-      caret-color: #065f46;
+      caret-color: #047857;
     }
     input::placeholder, textarea::placeholder {
-      color: #64748b !important;
+      color: #94a3b8 !important;
       opacity: 1;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Professional Smooth Animations */
+    /* Minimalist Apple/Linear-inspired Smooth Animations */
     @keyframes fadeSlideUp {
-      0% { opacity: 0; transform: translateY(16px); }
+      0% { opacity: 0; transform: translateY(12px); }
       100% { opacity: 1; transform: translateY(0); }
     }
-    @keyframes scalePop {
-      0% { opacity: 0; transform: scale(0.94); }
+    @keyframes modalScale {
+      0% { opacity: 0; transform: scale(0.96); }
       100% { opacity: 1; transform: scale(1); }
     }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
+    @keyframes subtlePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
     }
-    @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
-      70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-    @keyframes splashFadeOut {
-      0% { opacity: 1; visibility: visible; }
-      80% { opacity: 1; visibility: visible; }
-      100% { opacity: 0; visibility: hidden; pointer-events: none; }
-    }
-    .animate-fade-up { animation: fadeSlideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    .animate-delay-1 { animation-delay: 0.06s; }
-    .animate-delay-2 { animation-delay: 0.12s; }
-    .animate-delay-3 { animation-delay: 0.18s; }
-    .animate-delay-4 { animation-delay: 0.24s; }
-    .animate-modal { animation: scalePop 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    .animate-float { animation: floatSlow 3.2s ease-in-out infinite; }
-    .animate-pulse-ring { animation: pulseRing 2.2s infinite; }
-    .pro-card {
+    .anim-up { animation: fadeSlideUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .anim-d1 { animation-delay: 0.05s; }
+    .anim-d2 { animation-delay: 0.10s; }
+    .anim-d3 { animation-delay: 0.15s; }
+    .anim-modal { animation: modalScale 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+    .minimal-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.06);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 6px 16px -6px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
-    .pro-card:hover {
+    .minimal-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 26px -6px rgba(6, 95, 70, 0.12);
-      border-color: #a7f3d0;
+      box-shadow: 0 10px 25px -8px rgba(4, 120, 87, 0.12);
+      border-color: #cbd5e1;
     }
-    .pro-btn {
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    .btn-press {
+      transition: transform 0.14s ease, background-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .pro-btn:active {
+    .btn-press:active {
       transform: scale(0.97);
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen pb-24 md:pb-8">
+<body class="min-h-screen pb-24 md:pb-10">
   <div id="app"></div>
 
   <script>
-    // MASTER PERSISTENT STORAGE KEY + LEGACY MIGRATION (Never loses user data across updates!)
-    const MASTER_KEY = 'madrasa_erp_master_persistent_v8';
-    const LEGACY_KEYS = [
+    const MASTER_KEY = 'madrasa_erp_minimal_pro_v10';
+    const ALL_KNOWN_KEYS = [
+      'madrasa_erp_minimal_pro_v10',
+      'madrasa_erp_master_persistent_v8',
       'madrasa_erp_v12_normal_whatsapp_intent',
       'madrasa_erp_v11_monthly_fee_ledger_apr2026',
       'madrasa_erp_v10_attendance_notifications',
@@ -108,8 +136,7 @@
       { key: '2027-03', ml: '2027 മാർച്ച്', en: 'March 2027' }
     ];
 
-    // Current billing cutoff month (December 2026 -> months up to 2026-11 or 2026-12)
-    const DUE_UP_TO_INDEX = 8; // Index 8 is '2026-12' (Apr 2026 to Dec 2026)
+    const DUE_UP_TO_INDEX = 8; // Up to Dec 2026
 
     const DEFAULT_TEMPLATES = {
       feeReminder: "അസ്സലാമു അലൈക്കും,\n\n*{madrasa}* - ൽ പഠിക്കുന്ന *{student}* ({class}) എന്ന വിദ്യാർത്ഥിയുടെ ഫീസ് അടയ്ക്കാനുള്ള ഓർമ്മപ്പെടുത്തലാണ്.\n\n📅 പെൻഡിങ് ഉള്ള മാസങ്ങൾ: *{pending_months}*\n💰 ആകെ അടയ്ക്കാനുള്ള ഫീസ്: *₹{total_fee}*\n\nദയവായി ഫീസ് അടച്ച് സഹകരിക്കുക.\n- മദ്റസ ഓഫീസ് ({phone})",
@@ -148,9 +175,8 @@
           marks: { 'ഖുർആൻ & തജ്‌വീദ്': 95, 'ഫിഖ്ഹ്': 88, 'അഖീദ': 92, 'താരീഖ്': 84, 'അറബിക്': 90, 'അഖ്‌ലാഖ്': 96 },
           salah: { fajr: 'jamaah', dhuhr: 'jamaah', asr: 'alone', maghrib: 'jamaah', isha: 'jamaah' },
           salahHistory: [
-            { date: '2026-12-10', fajr: 'jamaah', dhuhr: 'jamaah', asr: 'jamaah', maghrib: 'jamaah', isha: 'jamaah' },
-            { date: '2026-12-11', fajr: 'jamaah', dhuhr: 'alone', asr: 'jamaah', maghrib: 'jamaah', isha: 'jamaah' },
-            { date: '2026-12-12', fajr: 'jamaah', dhuhr: 'jamaah', asr: 'alone', maghrib: 'jamaah', isha: 'jamaah' }
+            { date: '2026-12-11', fajr: 'jamaah', dhuhr: 'jamaah', asr: 'jamaah', maghrib: 'jamaah', isha: 'jamaah' },
+            { date: '2026-12-12', fajr: 'jamaah', dhuhr: 'alone', asr: 'jamaah', maghrib: 'jamaah', isha: 'jamaah' }
           ],
           leaves: [],
           feeLedger: {
@@ -171,7 +197,6 @@
           marks: { 'ഖുർആൻ & തജ്‌വീദ്': 91, 'ഫിഖ്ഹ്': 85, 'അഖീദ': 79, 'താരീഖ്': 88, 'അറബിക്': 82, 'അഖ്‌ലാഖ്': 94 },
           salah: { fajr: 'alone', dhuhr: 'alone', asr: 'alone', maghrib: 'alone', isha: 'alone' },
           salahHistory: [
-            { date: '2026-12-11', fajr: 'alone', dhuhr: 'alone', asr: 'alone', maghrib: 'alone', isha: 'alone' },
             { date: '2026-12-12', fajr: 'alone', dhuhr: 'alone', asr: 'alone', maghrib: 'alone', isha: 'alone' }
           ],
           leaves: [],
@@ -196,7 +221,7 @@
             { date: '2026-12-12', fajr: 'qaza', dhuhr: 'jamaah', asr: 'jamaah', maghrib: 'jamaah', isha: 'alone' }
           ],
           leaves: [
-            { id: 'lv1', date: '2026-12-12', reason: 'പനി കാരണം ആശുപത്രിയിൽ പോയി (Fever / Hospital)', by: 'Parent' }
+            { id: 'lv1', date: '2026-12-12', reason: 'പനി കാരണം ആശുപത്രിയിൽ പോയി (Fever)', by: 'Parent' }
           ],
           feeLedger: {
             '2026-04': { paid: true, date: '2026-04-08', receiptNo: 'RCP-105', amount: 350 },
@@ -278,107 +303,88 @@
         { id: 'al1', admNo: 'ADM-088', name: 'മുഹമ്മദ് ഫാസിൽ', batchYear: '2025–2026', phone: '9847123400', parent: 'ഹസ്സൻ കുട്ടി' }
       ],
       ustads: [
-        { id: 'u1', name: 'ഉസ്താദ് അബ്ദുറഹ്മാൻ ഫൈസി', role: 'സദർ മുഅല്ലിം (Sadar Muallim)', classes: 'Class 10, +1, +2', phone: '8089763305' },
+        { id: 'u1', name: 'ഉസ്താദ് അബ്ദുറഹ്മാൻ ഫൈസി', role: 'സദർ മുഅല്ലിം', classes: 'Class 10, +1, +2', phone: '8089763305' },
         { id: 'u2', name: 'ഉസ്താദ് മുഹമ്മദ് ബാഖവി', role: 'സീനിയർ മുഅല്ലിം', classes: 'Class 5, 6, 7, 8, 9', phone: '9847111222' },
         { id: 'u3', name: 'ഉസ്താദ് അബ്ദുല്ല ദാരിമി', role: 'ജൂനിയർ മുഅല്ലിം', classes: 'Class 1, 2, 3, 4', phone: '9846333444' }
       ]
     };
 
-    // Universal LocalStorage Scanner & Recovery Engine:
-    // Searches ALL keys in browser storage so previously saved students, marks, and fees are NEVER lost!
-    function recoverFromAnyBrowserStorage() {
-      let bestCandidate = null;
-      let maxScore = -1;
+    function sanitizeStudent(s, idx, subjectsList) {
+      // Guarantee every student always has a visible, non-empty name
+      const rawName = (s && (s.name || s.studentName || s.fullName || s.title)) || '';
+      const validName = String(rawName).trim() || `വിദ്യാർത്ഥി ${idx + 1}`;
+      const cleanMarks = { ...(s.marks || {}) };
+      subjectsList.forEach(sub => {
+        if (cleanMarks[sub] === undefined) cleanMarks[sub] = 0;
+      });
+      return {
+        id: s.id || ('st_' + idx + '_' + Date.now()),
+        admNo: s.admNo || ('ADM-' + (101 + idx)),
+        name: validName,
+        cls: CLASSES.includes(s.cls) ? s.cls : 'Class 1',
+        parent: s.parent || 'രക്ഷിതാവ്',
+        whatsapp: s.whatsapp || '8089763305',
+        feeAmount: Number(s.feeAmount) || 300,
+        attendance: s.attendance || 'Present',
+        presentDays: Number(s.presentDays) || 22,
+        totalDays: Number(s.totalDays) || 25,
+        marks: cleanMarks,
+        salah: s.salah || { fajr: 'jamaah', dhuhr: 'jamaah', asr: 'jamaah', maghrib: 'jamaah', isha: 'jamaah' },
+        salahHistory: Array.isArray(s.salahHistory) ? s.salahHistory : [],
+        leaves: Array.isArray(s.leaves) ? s.leaves : [],
+        feeLedger: s.feeLedger || {}
+      };
+    }
+
+    function recoverFromBrowser() {
+      let best = null;
+      let bestScore = -1;
       try {
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
           if (!k) continue;
           const val = localStorage.getItem(k);
-          if (!val || val.length < 20) continue;
+          if (!val || val.length < 30) continue;
           try {
-            const obj = JSON.parse(val);
-            if (obj && Array.isArray(obj.students) && obj.students.length > 0) {
-              // Prefer keys with custom madrasa name or more student records
-              let score = obj.students.length * 10;
-              if (k === MASTER_KEY) score += 50;
-              if (obj.madrasa && obj.madrasa.nameMl && obj.madrasa.nameMl !== DEFAULT_DATA.madrasa.nameMl) score += 30;
-              if (score > maxScore) {
-                maxScore = score;
-                bestCandidate = obj;
+            const parsed = JSON.parse(val);
+            if (parsed && Array.isArray(parsed.students) && parsed.students.length > 0) {
+              const validStudents = parsed.students.filter(st => st && (st.name || st.studentName || st.fullName));
+              if (validStudents.length > 0) {
+                let score = validStudents.length * 10 + (k === MASTER_KEY ? 40 : 0);
+                if (score > bestScore) {
+                  bestScore = score;
+                  best = parsed;
+                }
               }
             }
-          } catch (inner) {}
+          } catch (e) {}
         }
       } catch (e) {}
-      return bestCandidate;
-    }
-
-    function normalizeStateData(parsed) {
-      const merged = {
-        ...DEFAULT_DATA,
-        ...parsed,
-        madrasa: { ...DEFAULT_DATA.madrasa, ...(parsed.madrasa || {}) },
-        templates: { ...DEFAULT_TEMPLATES, ...(parsed.templates || {}) },
-        alumni: Array.isArray(parsed.alumni) ? parsed.alumni : DEFAULT_DATA.alumni,
-        ustads: Array.isArray(parsed.ustads) ? parsed.ustads : DEFAULT_DATA.ustads,
-        subjects: Array.isArray(parsed.subjects) && parsed.subjects.length ? parsed.subjects : DEFAULT_DATA.subjects,
-        gradeRules: Array.isArray(parsed.gradeRules) && parsed.gradeRules.length ? parsed.gradeRules : DEFAULT_DATA.gradeRules
-      };
-      merged.students = (parsed.students || DEFAULT_DATA.students).map((s, idx) => {
-        const cleanMarks = { ...(s.marks || {}) };
-        merged.subjects.forEach(sub => {
-          if (cleanMarks[sub] === undefined) cleanMarks[sub] = 0;
-        });
-        return {
-          id: s.id || ('s_rec_' + idx + '_' + Date.now()),
-          admNo: s.admNo || ('ADM-' + (101 + idx)),
-          name: s.name || 'വിദ്യാർത്ഥി',
-          cls: CLASSES.includes(s.cls) ? s.cls : 'Class 1',
-          parent: s.parent || 'രക്ഷിതാവ്',
-          whatsapp: s.whatsapp || '8089763305',
-          feeAmount: Number(s.feeAmount) || 300,
-          attendance: s.attendance || 'Present',
-          presentDays: Number(s.presentDays) || 22,
-          totalDays: Number(s.totalDays) || 25,
-          marks: cleanMarks,
-          salah: s.salah || { fajr: 'jamaah', dhuhr: 'jamaah', asr: 'jamaah', maghrib: 'jamaah', isha: 'jamaah' },
-          salahHistory: Array.isArray(s.salahHistory) ? s.salahHistory : [],
-          leaves: Array.isArray(s.leaves) ? s.leaves : [],
-          feeLedger: s.feeLedger || {}
-        };
-      });
-      return merged;
+      return best;
     }
 
     function loadState() {
       try {
-        const recovered = recoverFromAnyBrowserStorage();
-        if (recovered) {
-          const normalized = normalizeStateData(recovered);
+        const found = recoverFromBrowser();
+        if (found) {
+          const subjectsList = Array.isArray(found.subjects) && found.subjects.length ? found.subjects : DEFAULT_DATA.subjects;
+          const normalized = {
+            ...DEFAULT_DATA,
+            ...found,
+            madrasa: { ...DEFAULT_DATA.madrasa, ...(found.madrasa || {}) },
+            templates: { ...DEFAULT_TEMPLATES, ...(found.templates || {}) },
+            subjects: subjectsList,
+            gradeRules: Array.isArray(found.gradeRules) && found.gradeRules.length ? found.gradeRules : DEFAULT_DATA.gradeRules,
+            alumni: Array.isArray(found.alumni) ? found.alumni : DEFAULT_DATA.alumni,
+            ustads: Array.isArray(found.ustads) && found.ustads.length ? found.ustads : DEFAULT_DATA.ustads,
+            students: found.students.map((st, idx) => sanitizeStudent(st, idx, subjectsList))
+          };
           localStorage.setItem(MASTER_KEY, JSON.stringify(normalized));
           return normalized;
         }
       } catch (e) {}
       localStorage.setItem(MASTER_KEY, JSON.stringify(DEFAULT_DATA));
       return JSON.parse(JSON.stringify(DEFAULT_DATA));
-    }
-
-    function manualScanRecoverData() {
-      const found = recoverFromAnyBrowserStorage();
-      if (found) {
-        state = normalizeStateData(found);
-        saveState();
-        showToast(`✅ ${state.students.length} വിദ്യാർത്ഥികളുടെ ഡാറ്റ വിജയകരമായി വീണ്ടെടുത്തു!`);
-        render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
-      } else {
-        showToast('ℹ️ ബ്രൗസറിൽ പഴയ ഡാറ്റയൊന്നും കണ്ടെത്തിയില്ല.');
-      }
     }
 
     let state = loadState();
@@ -413,45 +419,26 @@
       showUstadModal: false,
       editingUstad: null,
       showSubjectModal: false,
-      shareStudentId: state.students[0] ? state.students[0].id : '',
       parentSearchCls: prefillCls || 'Class 1',
-      parentSearchName: prefillName || 'മുഹമ്മദ് റയ്യാൻ',
+      parentSearchName: prefillName || (state.students[0] ? state.students[0].name : ''),
       parentSubTab: 'result',
-      showSplash: true,
       toast: ''
     };
 
     function showToast(msg) {
       ui.toast = msg;
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
-      setTimeout(() => { ui.toast = ''; render(); }, 3000);
+      setTimeout(() => { ui.toast = ''; render(); }, 2800);
     }
 
     function setLanguage(lang) {
       state.lang = lang;
       saveState();
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
     }
 
-    function isPublicExamClass(cls) {
-      return PUBLIC_EXAM_CLASSES.includes(cls);
-    }
-
-    function isKidsClass(cls) {
-      return KIDS_CLASSES.includes(cls);
-    }
+    function isPublicExamClass(cls) { return PUBLIC_EXAM_CLASSES.includes(cls); }
+    function isKidsClass(cls) { return KIDS_CLASSES.includes(cls); }
 
     function monthLabel(mKey) {
       const m = FEE_MONTHS.find(x => x.key === mKey);
@@ -469,7 +456,6 @@
       return ledger[mKey] || { paid: false, date: '', receiptNo: '', amount: s.feeAmount };
     }
 
-    // Calculate all unpaid months up to selectedFeeMonth (or Dec 2026) for a student
     function getStudentPendingSummary(s) {
       const ledger = ensureFeeLedger(s);
       const pendingMonths = [];
@@ -497,20 +483,17 @@
     function isStudentPassed(s) {
       if (!state.subjects.length) return true;
       for (const sub of state.subjects) {
-        const gr = getSubjectGrade(s.marks[sub] ?? 0);
-        if (gr.grade === 'Failed') return false;
+        if (getSubjectGrade(s.marks[sub] ?? 0).grade === 'Failed') return false;
       }
       return true;
     }
 
-    // Personal Normal WhatsApp Intent (com.whatsapp) on Android + Web Fallback
     function buildWhatsAppUrl(phone, text) {
       const clean = String(phone).replace(/\D/g, '');
       const fullPhone = clean.length === 10 ? '91' + clean : clean;
       const encoded = encodeURIComponent(text);
       const webFallback = `https://api.whatsapp.com/send?phone=${fullPhone}&text=${encoded}`;
-      const isAndroid = /Android/i.test(navigator.userAgent);
-      if (isAndroid) {
+      if (/Android/i.test(navigator.userAgent)) {
         return `intent://send?phone=${fullPhone}&text=${encoded}#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=${encodeURIComponent(webFallback)};end`;
       }
       return webFallback;
@@ -518,41 +501,24 @@
 
     function applyTemplate(tplKey, vars) {
       let str = (state.templates && state.templates[tplKey]) || DEFAULT_TEMPLATES[tplKey] || '';
-      Object.keys(vars).forEach(k => {
-        str = str.split(`{${k}}`).join(vars[k]);
-      });
+      Object.keys(vars).forEach(k => { str = str.split(`{${k}}`).join(vars[k]); });
       return str;
     }
 
-    // Fees Notification: NO Parent Name; ONLY Student Name, Pending Months, and Total Pending Fee!
     function openFeeReminderModal(studentId) {
       const s = state.students.find(x => x.id === studentId);
       if (!s) return;
       const { pendingMonths, totalDue } = getStudentPendingSummary(s);
-      const monthsText = pendingMonths.length ? pendingMonths.join(', ') : monthLabel(ui.selectedFeeMonth);
-      const feeText = totalDue > 0 ? totalDue : s.feeAmount;
-
       const msg = applyTemplate('feeReminder', {
         madrasa: state.lang === 'en' ? state.madrasa.nameEn : state.madrasa.nameMl,
         student: s.name,
         class: s.cls,
-        pending_months: monthsText,
-        total_fee: feeText,
+        pending_months: pendingMonths.length ? pendingMonths.join(', ') : monthLabel(ui.selectedFeeMonth),
+        total_fee: totalDue > 0 ? totalDue : s.feeAmount,
         phone: state.madrasa.phone
       });
-
-      ui.waModalData = {
-        phone: s.whatsapp,
-        title: `📲 ഫീസ് റിമൈൻഡർ — ${s.name}`,
-        text: msg
-      };
+      ui.waModalData = { phone: s.whatsapp, title: `ഫീസ് റിമൈൻഡർ — ${s.name}`, text: msg };
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
     }
 
     function sendAttendanceNotification(studentId) {
@@ -567,18 +533,8 @@
         date: todayStr,
         phone: state.madrasa.phone
       });
-      ui.waModalData = {
-        phone: s.whatsapp,
-        title: `🔔 ഹാജർ അറിയിപ്പ് — ${s.name} (${s.attendance})`,
-        text: msg
-      };
+      ui.waModalData = { phone: s.whatsapp, title: `ഹാജർ അറിയിപ്പ് — ${s.name} (${s.attendance})`, text: msg };
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
     }
 
     function sendEditedWhatsAppNow() {
@@ -586,19 +542,10 @@
       const phone = document.getElementById('wa-edit-phone').value.trim();
       const text = document.getElementById('wa-edit-text').value;
       const url = buildWhatsAppUrl(phone, text);
-      if (url.startsWith('intent://')) {
-        window.location.href = url;
-      } else {
-        window.open(url, '_blank');
-      }
+      if (url.startsWith('intent://')) window.location.href = url;
+      else window.open(url, '_blank');
       ui.waModalData = null;
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
     }
 
     function getPortalShareUrl(studentId = null) {
@@ -621,38 +568,29 @@
       });
       ui.waModalData = {
         phone: s ? s.whatsapp : state.madrasa.phone,
-        title: s ? `🔗 പോർട്ടൽ ലിങ്ക് — ${s.name}` : '🔗 പൊതുവായ പേരന്റ് പോർട്ടൽ ലിങ്ക്',
+        title: s ? `പോർട്ടൽ ലിങ്ക് — ${s.name}` : 'പേരന്റ് പോർട്ടൽ ലിങ്ക്',
         text: msg
       };
       ui.showShareModal = false;
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
     }
 
     function copyText(text) {
       navigator.clipboard.writeText(text);
-      showToast('ലിങ്ക് കോപ്പി ചെയ്തു!');
+      showToast('ലിങ്ക് കോപ്പി ചെയ്തു');
     }
 
-    // Scoreboards Calculations
     function getAttendanceScoreboard() {
       return [...state.students]
         .map(s => {
           const p = Number(s.presentDays) || 0;
           const tot = Number(s.totalDays) || 25;
-          const pct = tot > 0 ? Math.round((p / tot) * 100) : 0;
-          return { ...s, presentDays: p, totalDays: tot, attPct: pct };
+          return { ...s, presentDays: p, totalDays: tot, attPct: tot > 0 ? Math.round((p / tot) * 100) : 0 };
         })
         .sort((a, b) => b.presentDays - a.presentDays || b.attPct - a.attPct);
     }
 
     function getMonthlySalahScoreboard(monthPrefix) {
-      // Score: Jamaah = 3 pts, Alone = 2 pts, Qaza = 1 pt
       return [...state.students]
         .map(s => {
           const logs = (s.salahHistory || []).filter(h => !monthPrefix || h.date.startsWith(monthPrefix));
@@ -665,25 +603,22 @@
               else { pts += 1; qaza++; }
             });
           });
-          return { ...s, salahPts: pts, jamaahCount: jamaah, aloneCount: alone, qazaCount: qaza, daysLogged: activeLogs.length };
+          return { ...s, salahPts: pts, jamaahCount: jamaah, aloneCount: alone, qazaCount: qaza };
         })
         .sort((a, b) => b.salahPts - a.salahPts || b.jamaahCount - a.jamaahCount);
     }
 
-    // Fixed On-Screen PDF Generator (Never produces blank pages on mobile)
+    // On-screen PDF Generator (Never renders blank on mobile)
     function generatePdfFromHtml(htmlString, filename, landscape = false) {
-      showToast('⏳ PDF തയ്യാറാക്കുന്നു...');
+      showToast('PDF തയ്യാറാക്കുന്നു...');
       const overlay = document.createElement('div');
-      overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.88);overflow-y:auto;padding:16px;display:flex;flex-direction:column;align-items:center;';
-
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.85);overflow-y:auto;padding:16px;display:flex;flex-direction:column;align-items:center;';
       const banner = document.createElement('div');
-      banner.style.cssText = 'color:#fff;font-weight:700;font-size:13px;margin-bottom:10px;padding:8px 16px;background:#065f46;border-radius:10px;';
-      banner.innerText = '⏳ PDF ഡൗൺലോഡ് ചെയ്യുന്നു... ദയവായി 2 സെക്കൻഡ് കാത്തിരിക്കുക';
-
+      banner.style.cssText = 'color:#fff;font-weight:700;font-size:13px;margin-bottom:10px;padding:8px 16px;background:#047857;border-radius:999px;';
+      banner.innerText = 'PDF ഡൗൺലോഡ് ചെയ്യുന്നു... 2 സെക്കൻഡ് കാത്തിരിക്കുക';
       const wrapper = document.createElement('div');
-      wrapper.style.cssText = `width:${landscape ? '1020px' : '740px'};max-width:100%;background:#fff;color:#0f172a;box-shadow:0 20px 25px -5px rgba(0,0,0,0.3);`;
+      wrapper.style.cssText = `width:${landscape ? '1020px' : '740px'};max-width:100%;background:#fff;color:#0f172a;border-radius:12px;overflow:hidden;`;
       wrapper.innerHTML = htmlString;
-
       overlay.appendChild(banner);
       overlay.appendChild(wrapper);
       document.body.appendChild(overlay);
@@ -697,7 +632,7 @@
           jsPDF: { unit: 'mm', format: 'a4', orientation: landscape ? 'landscape' : 'portrait' }
         }).from(wrapper).save().then(() => {
           if (document.body.contains(overlay)) document.body.removeChild(overlay);
-          showToast('✅ PDF ഡൗൺലോഡ് പൂർത്തിയായി!');
+          showToast('PDF ഡൗൺലോഡ് പൂർത്തിയായി');
         }).catch(() => {
           if (document.body.contains(overlay)) document.body.removeChild(overlay);
         });
@@ -706,11 +641,11 @@
 
     function pdfHeaderHtml(subtitle) {
       return `
-        <div style="text-align:center; border-bottom:2px solid #065f46; padding-bottom:10px; margin-bottom:14px;">
-          <h2 style="margin:0; font-size:20px; font-weight:800; color:#022c22;">${state.madrasa.nameMl}</h2>
-          <p style="margin:2px 0; font-size:12px; font-weight:700; color:#334155;">${state.madrasa.nameEn} (${state.madrasa.regNo})</p>
-          <p style="margin:0; font-size:11px; color:#64748b;">${state.madrasa.address} • Phone: ${state.madrasa.phone}</p>
-          <div style="margin-top:8px; display:inline-block; background:#065f46; color:#fff; padding:3px 14px; border-radius:20px; font-size:12px; font-weight:700;">${subtitle}</div>
+        <div style="text-align:center; border-bottom:1px solid #cbd5e1; padding-bottom:12px; margin-bottom:14px;">
+          <h2 style="margin:0; font-size:19px; font-weight:800; color:#0f172a;">${state.madrasa.nameMl}</h2>
+          <p style="margin:2px 0; font-size:11px; font-weight:600; color:#475569;">${state.madrasa.nameEn} • ${state.madrasa.regNo}</p>
+          <p style="margin:0; font-size:11px; color:#64748b;">${state.madrasa.address} • ${state.madrasa.phone}</p>
+          <div style="margin-top:8px; display:inline-block; background:#0f172a; color:#fff; padding:4px 14px; border-radius:999px; font-size:11px; font-weight:700;">${subtitle}</div>
         </div>
       `;
     }
@@ -721,45 +656,34 @@
       return 'Qaza (ഖളാ)';
     }
 
-    // 1-Day (Daily) Salah PDF for a Student
     function downloadDailySalahPDF(studentId) {
       const s = state.students.find(x => x.id === studentId);
       if (!s) return;
       const today = new Date().toISOString().slice(0,10);
       const html = `
-        <div style="padding:22px; background:#fff; border:2px solid #065f46; border-radius:12px;">
-          ${pdfHeaderHtml(`DAILY SALAH REPORT (ഒരു ദിവസത്തെ നിസ്കാര റിപ്പോർട്ട്) — ${today}`)}
+        <div style="padding:22px; background:#fff;">
+          ${pdfHeaderHtml(`DAILY SALAH REPORT — ${today}`)}
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:12px; background:#f8fafc; padding:10px; border-radius:8px; margin-bottom:14px;">
-            <div><b>വിദ്യാർത്ഥി (Student):</b> ${s.name}</div>
-            <div><b>ക്ലാസ് (Class):</b> ${s.cls} ${isPublicExamClass(s.cls) ? '[Public Exam]' : ''}</div>
+            <div><b>വിദ്യാർത്ഥി:</b> ${s.name}</div>
+            <div><b>ക്ലാസ്:</b> ${s.cls}</div>
             <div><b>രക്ഷിതാവ്:</b> ${s.parent}</div>
-            <div><b>തീയതി (Date):</b> ${today}</div>
+            <div><b>തീയതി:</b> ${today}</div>
           </div>
-          <table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:16px;">
-            <thead>
-              <tr style="background:#ecfdf5;">
-                <th style="border:1px solid #cbd5e1; padding:8px; text-align:left;">നിസ്കാരം (Prayer)</th>
-                <th style="border:1px solid #cbd5e1; padding:8px; text-align:left;">നിലവാരം (Status)</th>
-              </tr>
-            </thead>
+          <table style="width:100%; border-collapse:collapse; font-size:12px;">
+            <thead><tr style="background:#f1f5f9;"><th style="border:1px solid #e2e8f0; padding:8px; text-align:left;">നിസ്കാരം</th><th style="border:1px solid #e2e8f0; padding:8px; text-align:left;">നിലവാരം</th></tr></thead>
             <tbody>
-              <tr><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700;">സുബ്ഹി (Fajr)</td><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700;">${salahText(s.salah.fajr)}</td></tr>
-              <tr><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700;">ളുഹർ (Dhuhr)</td><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700;">${salahText(s.salah.dhuhr)}</td></tr>
-              <tr><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700;">അസർ (Asr)</td><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700;">${salahText(s.salah.asr)}</td></tr>
-              <tr><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700;">മഗ്‌രിബ് (Maghrib)</td><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700;">${salahText(s.salah.maghrib)}</td></tr>
-              <tr><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700;">ഇശാ (Isha)</td><td style="border:1px solid #cbd5e1; padding:8px; font-weight:700;">${salahText(s.salah.isha)}</td></tr>
+              <tr><td style="border:1px solid #e2e8f0; padding:8px; font-weight:700;">സുബ്ഹി (Fajr)</td><td style="border:1px solid #e2e8f0; padding:8px;">${salahText(s.salah.fajr)}</td></tr>
+              <tr><td style="border:1px solid #e2e8f0; padding:8px; font-weight:700;">ളുഹർ (Dhuhr)</td><td style="border:1px solid #e2e8f0; padding:8px;">${salahText(s.salah.dhuhr)}</td></tr>
+              <tr><td style="border:1px solid #e2e8f0; padding:8px; font-weight:700;">അസർ (Asr)</td><td style="border:1px solid #e2e8f0; padding:8px;">${salahText(s.salah.asr)}</td></tr>
+              <tr><td style="border:1px solid #e2e8f0; padding:8px; font-weight:700;">മഗ്‌രിബ് (Maghrib)</td><td style="border:1px solid #e2e8f0; padding:8px;">${salahText(s.salah.maghrib)}</td></tr>
+              <tr><td style="border:1px solid #e2e8f0; padding:8px; font-weight:700;">ഇശാ (Isha)</td><td style="border:1px solid #e2e8f0; padding:8px;">${salahText(s.salah.isha)}</td></tr>
             </tbody>
           </table>
-          <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; margin-top:20px;">
-            <span>Parent Sign: _________________</span>
-            <span>Ustad Sign: _________________</span>
-          </div>
         </div>
       `;
       generatePdfFromHtml(html, `Daily_Salah_${s.name}_${today}.pdf`, false);
     }
 
-    // 1-Month Salah Chart PDF for a Student
     function downloadMonthlySalahPDF(studentId) {
       const s = state.students.find(x => x.id === studentId);
       if (!s) return;
@@ -776,46 +700,33 @@
         });
         return `
           <tr>
-            <td style="border:1px solid #cbd5e1; padding:6px; text-align:center;">${i+1}</td>
-            <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">${h.date}</td>
-            <td style="border:1px solid #cbd5e1; padding:6px;">${salahText(h.fajr)}</td>
-            <td style="border:1px solid #cbd5e1; padding:6px;">${salahText(h.dhuhr)}</td>
-            <td style="border:1px solid #cbd5e1; padding:6px;">${salahText(h.asr)}</td>
-            <td style="border:1px solid #cbd5e1; padding:6px;">${salahText(h.maghrib)}</td>
-            <td style="border:1px solid #cbd5e1; padding:6px;">${salahText(h.isha)}</td>
+            <td style="border:1px solid #e2e8f0; padding:6px; text-align:center;">${i+1}</td>
+            <td style="border:1px solid #e2e8f0; padding:6px; font-weight:700;">${h.date}</td>
+            <td style="border:1px solid #e2e8f0; padding:6px;">${salahText(h.fajr)}</td>
+            <td style="border:1px solid #e2e8f0; padding:6px;">${salahText(h.dhuhr)}</td>
+            <td style="border:1px solid #e2e8f0; padding:6px;">${salahText(h.asr)}</td>
+            <td style="border:1px solid #e2e8f0; padding:6px;">${salahText(h.maghrib)}</td>
+            <td style="border:1px solid #e2e8f0; padding:6px;">${salahText(h.isha)}</td>
           </tr>
         `;
       }).join('');
 
       const score = jamaah*3 + alone*2 + qaza*1;
       const html = `
-        <div style="padding:20px; background:#fff; border:2px solid #065f46; border-radius:10px;">
-          ${pdfHeaderHtml(`MONTHLY SALAH CHART (ഒരു മാസത്തെ നിസ്കാര ചാർട്ട്) — ${monthLabel(mKey)}`)}
+        <div style="padding:20px; background:#fff;">
+          ${pdfHeaderHtml(`MONTHLY SALAH CHART — ${monthLabel(mKey)}`)}
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:12px; background:#f8fafc; padding:10px; border-radius:8px; margin-bottom:12px;">
             <div><b>വിദ്യാർത്ഥി:</b> ${s.name}</div>
             <div><b>ക്ലാസ്:</b> ${s.cls}</div>
             <div><b>മാസം:</b> ${monthLabel(mKey)}</div>
-            <div><b>Monthly Score:</b> ${score} Points</div>
+            <div><b>Monthly Score:</b> ${score} Pts</div>
           </div>
           <table style="width:100%; border-collapse:collapse; font-size:11px; margin-bottom:12px;">
-            <thead>
-              <tr style="background:#ecfdf5;">
-                <th style="border:1px solid #cbd5e1; padding:6px;">#</th>
-                <th style="border:1px solid #cbd5e1; padding:6px;">Date</th>
-                <th style="border:1px solid #cbd5e1; padding:6px;">Fajr</th>
-                <th style="border:1px solid #cbd5e1; padding:6px;">Dhuhr</th>
-                <th style="border:1px solid #cbd5e1; padding:6px;">Asr</th>
-                <th style="border:1px solid #cbd5e1; padding:6px;">Maghrib</th>
-                <th style="border:1px solid #cbd5e1; padding:6px;">Isha</th>
-              </tr>
-            </thead>
+            <thead><tr style="background:#f1f5f9;"><th style="border:1px solid #e2e8f0; padding:6px;">#</th><th style="border:1px solid #e2e8f0; padding:6px;">Date</th><th style="border:1px solid #e2e8f0; padding:6px;">Fajr</th><th style="border:1px solid #e2e8f0; padding:6px;">Dhuhr</th><th style="border:1px solid #e2e8f0; padding:6px;">Asr</th><th style="border:1px solid #e2e8f0; padding:6px;">Maghrib</th><th style="border:1px solid #e2e8f0; padding:6px;">Isha</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
-          <div style="display:flex; justify-content:space-between; background:#f0fdf4; padding:10px; border-radius:8px; font-size:12px; font-weight:800;">
-            <span style="color:#065f46;">🕌 Jamaah: ${jamaah}</span>
-            <span style="color:#0369a1;">🤲 Alone: ${alone}</span>
-            <span style="color:#b45309;">⏳ Qaza: ${qaza}</span>
-            <span>🏆 Score: ${score} pts</span>
+          <div style="display:flex; justify-content:space-between; background:#f8fafc; padding:10px; border-radius:8px; font-size:12px; font-weight:700;">
+            <span>Jamaah: ${jamaah}</span><span>Alone: ${alone}</span><span>Qaza: ${qaza}</span><span>Score: ${score} Pts</span>
           </div>
         </div>
       `;
@@ -828,39 +739,27 @@
       const mName = monthLabel(mKey);
       const list = state.students.filter(s => getMonthRecord(s, mKey).paid === isPaid);
       const totalAmt = list.reduce((sum, s) => sum + (Number(getMonthRecord(s, mKey).amount || s.feeAmount) || 0), 0);
-      const title = isPaid ? `FEE PAID LIST — ${mName}` : `FEE PENDING BALANCE LIST — ${mName}`;
-
       const rows = list.map((s, i) => {
         const rec = getMonthRecord(s, mKey);
         const pend = getStudentPendingSummary(s);
         return `
         <tr>
-          <td style="border:1px solid #cbd5e1; padding:6px;">${i+1}</td>
-          <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">${s.name}</td>
-          <td style="border:1px solid #cbd5e1; padding:6px;">${s.cls}</td>
-          <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">₹${rec.amount || s.feeAmount}</td>
-          <td style="border:1px solid #cbd5e1; padding:6px;">${isPaid ? `${rec.receiptNo || '-'} (${rec.date || '-'})` : `Pending: ${pend.pendingMonths.join(', ')} (Total: ₹${pend.totalDue})`}</td>
+          <td style="border:1px solid #e2e8f0; padding:6px;">${i+1}</td>
+          <td style="border:1px solid #e2e8f0; padding:6px; font-weight:700;">${s.name}</td>
+          <td style="border:1px solid #e2e8f0; padding:6px;">${s.cls}</td>
+          <td style="border:1px solid #e2e8f0; padding:6px; font-weight:700;">₹${rec.amount || s.feeAmount}</td>
+          <td style="border:1px solid #e2e8f0; padding:6px;">${isPaid ? `${rec.receiptNo || '-'} (${rec.date || '-'})` : `Pending: ${pend.pendingMonths.join(', ')} (Total: ₹${pend.totalDue})`}</td>
         </tr>
       `}).join('');
-
       const html = `
         <div style="padding:20px; background:#fff;">
-          ${pdfHeaderHtml(title)}
+          ${pdfHeaderHtml(isPaid ? `FEE PAID LIST — ${mName}` : `FEE PENDING BALANCE — ${mName}`)}
           <table style="width:100%; border-collapse:collapse; font-size:11px;">
-            <thead>
-              <tr style="background:${isPaid ? '#ecfdf5' : '#fff1f2'};">
-                <th style="border:1px solid #cbd5e1; padding:6px;">#</th>
-                <th style="border:1px solid #cbd5e1; padding:6px;">Student Name</th>
-                <th style="border:1px solid #cbd5e1; padding:6px;">Class</th>
-                <th style="border:1px solid #cbd5e1; padding:6px;">Monthly Fee</th>
-                <th style="border:1px solid #cbd5e1; padding:6px;">${isPaid ? 'Receipt No & Date' : 'All Pending Months & Total Due'}</th>
-              </tr>
-            </thead>
+            <thead><tr style="background:#f1f5f9;"><th style="border:1px solid #e2e8f0; padding:6px;">#</th><th style="border:1px solid #e2e8f0; padding:6px;">Student Name</th><th style="border:1px solid #e2e8f0; padding:6px;">Class</th><th style="border:1px solid #e2e8f0; padding:6px;">Fee</th><th style="border:1px solid #e2e8f0; padding:6px;">${isPaid ? 'Receipt & Date' : 'Pending Months'}</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
-          <div style="margin-top:14px; display:flex; justify-content:space-between; font-size:12px; font-weight:800;">
-            <span>Total Students: ${list.length}</span>
-            <span>Total (${mName}): ₹${totalAmt}</span>
+          <div style="margin-top:12px; display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+            <span>Students: ${list.length}</span><span>Total: ₹${totalAmt}</span>
           </div>
         </div>
       `;
@@ -873,47 +772,30 @@
       let totalPaid = 0, paidCount = 0;
       const rows = FEE_MONTHS.map((m, idx) => {
         const rec = getMonthRecord(s, m.key);
-        if (rec.paid) {
-          totalPaid += (Number(rec.amount || s.feeAmount) || 0);
-          paidCount++;
-        }
+        if (rec.paid) { totalPaid += (Number(rec.amount || s.feeAmount) || 0); paidCount++; }
         return `
           <tr>
-            <td style="border:1px solid #cbd5e1; padding:6px; text-align:center;">${idx+1}</td>
-            <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">${m.ml}</td>
-            <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700; color:${rec.paid ? '#065f46' : '#be123c'};">${rec.paid ? 'PAID (അടച്ചു)' : 'PENDING (ബാക്കി)'}</td>
-            <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">${rec.paid ? (rec.receiptNo || '-') : '-'}</td>
-            <td style="border:1px solid #cbd5e1; padding:6px;">${rec.paid ? (rec.date || '-') : '-'}</td>
-            <td style="border:1px solid #cbd5e1; padding:6px; text-align:right; font-weight:700;">₹${rec.amount || s.feeAmount}</td>
+            <td style="border:1px solid #e2e8f0; padding:6px; text-align:center;">${idx+1}</td>
+            <td style="border:1px solid #e2e8f0; padding:6px; font-weight:700;">${m.ml}</td>
+            <td style="border:1px solid #e2e8f0; padding:6px; font-weight:700; color:${rec.paid ? '#047857' : '#be123c'};">${rec.paid ? 'PAID' : 'PENDING'}</td>
+            <td style="border:1px solid #e2e8f0; padding:6px;">${rec.paid ? (rec.receiptNo || '-') : '-'}</td>
+            <td style="border:1px solid #e2e8f0; padding:6px;">${rec.paid ? (rec.date || '-') : '-'}</td>
+            <td style="border:1px solid #e2e8f0; padding:6px; text-align:right; font-weight:700;">₹${rec.amount || s.feeAmount}</td>
           </tr>
         `;
       }).join('');
-
       const html = `
-        <div style="padding:20px; background:#fff; border:2px solid #065f46; border-radius:10px;">
-          ${pdfHeaderHtml('STUDENT FEE LEDGER / ഫീസ് രജിസ്റ്റർ (2026 ഏപ്രിൽ മുതൽ)')}
+        <div style="padding:20px; background:#fff;">
+          ${pdfHeaderHtml('STUDENT FEE LEDGER (2026 ഏപ്രിൽ മുതൽ)')}
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:12px; background:#f8fafc; padding:10px; border-radius:8px; margin-bottom:12px;">
-            <div><b>Student Name:</b> ${s.name}</div>
-            <div><b>Class:</b> ${s.cls}</div>
-            <div><b>Parent:</b> ${s.parent}</div>
-            <div><b>WhatsApp:</b> ${s.whatsapp}</div>
+            <div><b>വിദ്യാർത്ഥി:</b> ${s.name}</div><div><b>ക്ലാസ്:</b> ${s.cls}</div>
           </div>
           <table style="width:100%; border-collapse:collapse; font-size:11px; margin-bottom:12px;">
-            <thead>
-              <tr style="background:#ecfdf5;">
-                <th style="border:1px solid #cbd5e1; padding:6px;">#</th>
-                <th style="border:1px solid #cbd5e1; padding:6px;">മാസം (Month)</th>
-                <th style="border:1px solid #cbd5e1; padding:6px;">സ്റ്റാറ്റസ്</th>
-                <th style="border:1px solid #cbd5e1; padding:6px;">രസീത് നമ്പർ</th>
-                <th style="border:1px solid #cbd5e1; padding:6px;">അടച്ച തീയതി</th>
-                <th style="border:1px solid #cbd5e1; padding:6px; text-align:right;">തുക</th>
-              </tr>
-            </thead>
+            <thead><tr style="background:#f1f5f9;"><th style="border:1px solid #e2e8f0; padding:6px;">#</th><th style="border:1px solid #e2e8f0; padding:6px;">മാസം</th><th style="border:1px solid #e2e8f0; padding:6px;">സ്റ്റാറ്റസ്</th><th style="border:1px solid #e2e8f0; padding:6px;">രസീത് നമ്പർ</th><th style="border:1px solid #e2e8f0; padding:6px;">തീയതി</th><th style="border:1px solid #e2e8f0; padding:6px; text-align:right;">തുക</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
-          <div style="display:flex; justify-content:space-between; background:#f0fdf4; padding:10px; border-radius:8px; font-size:12px; font-weight:800;">
-            <span>Paid Months: ${paidCount} / ${FEE_MONTHS.length}</span>
-            <span style="color:#065f46;">Total Paid: ₹${totalPaid}</span>
+          <div style="display:flex; justify-content:space-between; background:#f8fafc; padding:10px; border-radius:8px; font-size:12px; font-weight:700;">
+            <span>Paid Months: ${paidCount} / ${FEE_MONTHS.length}</span><span>Total Paid: ₹${totalPaid}</span>
           </div>
         </div>
       `;
@@ -923,37 +805,28 @@
     function downloadClassMarklistPDF() {
       const cls = ui.marklistClass;
       const list = state.students.filter(s => s.cls === cls);
-      const subHeaders = state.subjects.map(sub => `<th style="border:1px solid #cbd5e1; padding:6px;">${sub}</th>`).join('');
+      const subHeaders = state.subjects.map(sub => `<th style="border:1px solid #e2e8f0; padding:6px;">${sub}</th>`).join('');
       const rows = list.map((s, idx) => {
         let total = 0;
         const cells = state.subjects.map(sub => {
           const m = Number(s.marks[sub]) || 0;
           total += m;
-          const gr = getSubjectGrade(m).grade;
-          return `<td style="border:1px solid #cbd5e1; padding:6px; text-align:center;"><b>${m}</b> (${gr})</td>`;
+          return `<td style="border:1px solid #e2e8f0; padding:6px; text-align:center;"><b>${m}</b> (${getSubjectGrade(m).grade})</td>`;
         }).join('');
         return `
           <tr>
-            <td style="border:1px solid #cbd5e1; padding:6px; text-align:center;">${idx+1}</td>
-            <td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">${s.name}</td>
+            <td style="border:1px solid #e2e8f0; padding:6px; text-align:center;">${idx+1}</td>
+            <td style="border:1px solid #e2e8f0; padding:6px; font-weight:700;">${s.name}</td>
             ${cells}
-            <td style="border:1px solid #cbd5e1; padding:6px; text-align:center; font-weight:800; background:#f0fdf4;">${total} / ${state.subjects.length*100}</td>
+            <td style="border:1px solid #e2e8f0; padding:6px; text-align:center; font-weight:800;">${total}</td>
           </tr>
         `;
       }).join('');
-
       const html = `
         <div style="padding:20px; background:#fff;">
-          ${pdfHeaderHtml(`CLASS MARKLIST — ${cls} ${isPublicExamClass(cls) ? '(PUBLIC EXAM BOARD CLASS)' : ''}`)}
+          ${pdfHeaderHtml(`CLASS MARKLIST — ${cls}`)}
           <table style="width:100%; border-collapse:collapse; font-size:11px;">
-            <thead>
-              <tr style="background:#ecfdf5;">
-                <th style="border:1px solid #cbd5e1; padding:6px;">#</th>
-                <th style="border:1px solid #cbd5e1; padding:6px;">Student Name</th>
-                ${subHeaders}
-                <th style="border:1px solid #cbd5e1; padding:6px;">Total</th>
-              </tr>
-            </thead>
+            <thead><tr style="background:#f1f5f9;"><th style="border:1px solid #e2e8f0; padding:6px;">#</th><th style="border:1px solid #e2e8f0; padding:6px;">Student Name</th>${subHeaders}<th style="border:1px solid #e2e8f0; padding:6px;">Total</th></tr></thead>
             <tbody>${rows.length ? rows : `<tr><td colspan="10" style="padding:12px; text-align:center;">No students in ${cls}</td></tr>`}</tbody>
           </table>
         </div>
@@ -975,7 +848,7 @@
       a.href = url;
       a.download = `madrasa_backup_${new Date().toISOString().slice(0,10)}.json`;
       a.click();
-      showToast('✅ ബാക്കപ്പ് ഫയൽ ഡൗൺലോഡ് ചെയ്തു!');
+      showToast('ബാക്കപ്പ് ഫയൽ ഡൗൺലോഡ് ചെയ്തു');
     }
 
     function importBackup(event) {
@@ -986,22 +859,29 @@
         try {
           const imported = JSON.parse(e.target.result);
           if (imported && Array.isArray(imported.students)) {
-            state = { ...state, ...imported };
+            const subList = imported.subjects || state.subjects;
+            state = {
+              ...state,
+              ...imported,
+              students: imported.students.map((st, idx) => sanitizeStudent(st, idx, subList))
+            };
             saveState();
-            showToast('✅ പഴയ ഡാറ്റ പൂർണ്ണമായി തിരിച്ചെടുത്തു!');
+            showToast('പഴയ ഡാറ്റ പൂർണ്ണമായി തിരിച്ചെടുത്തു');
             render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
           }
         } catch (err) {
-          showToast('❌ Invalid backup file');
+          showToast('Invalid backup file');
         }
       };
       reader.readAsText(file);
+    }
+
+    function resetSampleStudentsIfEmpty() {
+      if (!state.students || state.students.length === 0) {
+        state.students = JSON.parse(JSON.stringify(DEFAULT_DATA.students));
+        saveState();
+        render();
+      }
     }
 
     function render() {
@@ -1016,167 +896,142 @@
           || (ui.classFilter === 'PUBLIC' && isPublicExamClass(s.cls))
           || s.cls === ui.classFilter;
         const q = ui.searchQuery.toLowerCase();
-        const matchQ = !q || s.name.toLowerCase().includes(q) || s.cls.toLowerCase().includes(q) || s.parent.toLowerCase().includes(q);
+        const matchQ = !q || (s.name && s.name.toLowerCase().includes(q)) || s.cls.toLowerCase().includes(q) || (s.parent && s.parent.toLowerCase().includes(q));
         return matchCls && matchQ;
       });
 
       const activeFeeMonth = ui.selectedFeeMonth || '2026-12';
       const pendingStudentsList = state.students.filter(s => getStudentPendingSummary(s).pendingMonths.length > 0);
-      const presentCount = state.students.filter(s => s.attendance === 'Present').length;
       const attBoard = getAttendanceScoreboard();
       const salahBoard = getMonthlySalahScoreboard(ui.salahMonth);
       const madrasaTitle = state.lang === 'en' ? state.madrasa.nameEn : state.madrasa.nameMl;
 
       root.innerHTML = `
-        ${ui.toast ? `<div class="fixed top-4 right-4 z-50 bg-emerald-800 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-semibold">${ui.toast}</div>` : ''}
+        ${ui.toast ? `<div class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl text-xs font-semibold tracking-wide anim-modal">${ui.toast}</div>` : ''}
 
-        <!-- Professional Animated Launch Splash Screen -->
-        ${ui.showSplash ? `
-          <div onclick="ui.showSplash=false; render()" class="fixed inset-0 z-[100] bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 text-white flex flex-col items-center justify-center p-6 text-center cursor-pointer">
-            <div class="w-20 h-20 rounded-3xl bg-gradient-to-tr from-amber-400 to-yellow-300 text-emerald-950 flex items-center justify-center text-4xl font-extrabold shadow-2xl animate-float animate-pulse-ring mb-5">
-              🕌
-            </div>
-            <span class="px-3 py-1 rounded-full bg-emerald-800/80 border border-emerald-600 text-[11px] font-bold tracking-wider uppercase text-amber-300 mb-2 animate-fade-up">
-              Smart Islamic Education ERP
-            </span>
-            <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight animate-fade-up animate-delay-1">${madrasaTitle}</h1>
-            <p class="text-xs md:text-sm text-emerald-200 mt-1.5 animate-fade-up animate-delay-2">${state.madrasa.regNo} • ${state.madrasa.address}</p>
-            <div class="w-48 h-1.5 bg-emerald-950 rounded-full overflow-hidden mt-6">
-              <div class="h-full bg-amber-400 rounded-full w-full transition-all duration-1000"></div>
-            </div>
-          </div>
-        ` : ''}
-
-        <!-- Executive Glassmorphic Sticky Navbar -->
-        <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white sticky top-0 z-30 shadow-lg border-b border-emerald-800/80">
-          <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-2">
+        <!-- Minimalist Executive Header -->
+        <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30">
+          <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-400 to-yellow-300 text-emerald-950 flex items-center justify-center font-extrabold text-xl shadow-md animate-float">🕌</div>
+              <div class="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-bold text-lg shadow-sm">🕌</div>
               <div>
                 <div class="flex items-center gap-2">
-                  <h1 class="font-extrabold text-base md:text-lg tracking-tight leading-tight">${madrasaTitle}</h1>
-                  <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-emerald-800 text-amber-300 text-[10px] font-bold border border-emerald-700">PRO ERP</span>
+                  <h1 class="font-extrabold text-base md:text-lg text-slate-900 tracking-tight leading-none">${madrasaTitle}</h1>
+                  <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">ERP</span>
                 </div>
-                <p class="text-[11px] text-emerald-200/90">${state.madrasa.regNo} • ${state.madrasa.address}</p>
+                <p class="text-[11px] text-slate-500 mt-1">${state.madrasa.regNo} • ${state.madrasa.address}</p>
               </div>
             </div>
+
             <div class="flex flex-wrap items-center gap-2">
-              <div class="inline-flex rounded-xl bg-emerald-950/90 p-0.5 border border-emerald-700 text-xs font-bold shadow-inner">
-                <button onclick="setLanguage('ml')" class="px-2.5 py-1 rounded-lg transition ${state.lang==='ml' ? 'bg-amber-400 text-emerald-950 shadow' : 'text-emerald-200 hover:text-white'}">മലയാളം</button>
-                <button onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg transition ${state.lang==='en' ? 'bg-amber-400 text-emerald-950 shadow' : 'text-emerald-200 hover:text-white'}">English</button>
+              <div class="inline-flex rounded-xl bg-slate-100 p-0.5 border border-slate-200 text-xs font-semibold">
+                <button onclick="setLanguage('ml')" class="px-2.5 py-1 rounded-lg transition ${state.lang==='ml' ? 'bg-white text-slate-900 shadow-sm font-bold' : 'text-slate-500 hover:text-slate-800'}">മലയാളം</button>
+                <button onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg transition ${state.lang==='en' ? 'bg-white text-slate-900 shadow-sm font-bold' : 'text-slate-500 hover:text-slate-800'}">English</button>
               </div>
-              <button onclick="manualScanRecoverData()" title="Recover Saved Data" class="pro-btn px-3 py-1.5 rounded-xl bg-teal-800 hover:bg-teal-700 text-xs font-bold border border-teal-600">🔄 ഡാറ്റ വീണ്ടെടുക്കുക</button>
-              <button onclick="ui.showEditMadrasa=true; render()" class="pro-btn px-3 py-1.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-xs font-semibold border border-emerald-700">✏️ പേര് മാറ്റുക</button>
-              <button onclick="ui.showShareModal=true; render()" class="pro-btn px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold shadow">🔗 രക്ഷിതാക്കൾക്ക് ലിങ്ക്</button>
-              <button onclick="ui.isParentPortal=true; render()" class="pro-btn px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-emerald-950 text-xs font-extrabold shadow-md">👨‍👩‍👧 Parent Portal</button>
+              <button onclick="ui.showEditMadrasa=true; render()" class="btn-press px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200">പേര് മാറ്റുക</button>
+              <button onclick="ui.showShareModal=true; render()" class="btn-press px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200">ലിങ്ക് ഷെയർ</button>
+              <button onclick="ui.isParentPortal=true; render()" class="btn-press px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm">Parent Portal →</button>
             </div>
           </div>
 
-          <!-- Navigation Tabs -->
-          <nav class="bg-emerald-950/70 border-t border-emerald-800 overflow-x-auto no-scrollbar">
-            <div class="max-w-7xl mx-auto px-4 flex gap-1 py-1.5 text-xs md:text-sm font-semibold whitespace-nowrap">
+          <!-- Clean Pill Navigation -->
+          <nav class="border-t border-slate-100 bg-slate-50/70 overflow-x-auto no-scrollbar">
+            <div class="max-w-7xl mx-auto px-4 flex gap-1.5 py-2 text-xs font-semibold whitespace-nowrap">
               ${[
-                ['dashboard', '📊 ഡാഷ്‌ബോർഡ് & Scoreboards'],
-                ['students', '🎓 കുട്ടികൾ & ലീവ് (1–+2)'],
-                ['fees', '💰 ഫീസ് (Advance & Pending)'],
-                ['exams', '📝 പരീക്ഷ & വിഷയങ്ങൾ'],
-                ['salah', '🕌 നിസ്കാര ചാർട്ട് & Scoreboard'],
-                ['promotion', '🎖️ ക്ലാസ്സ് കയറ്റം & Alumni'],
-                ['templates', '🔔 നോട്ടിഫിക്കേഷൻ & ഉസ്താദുമാർ']
+                ['dashboard', 'ഡാഷ്‌ബോർഡ് & Scoreboards'],
+                ['students', 'കുട്ടികൾ & ലീവ് (1–+2)'],
+                ['fees', 'ഫീസ് (Advance & Pending)'],
+                ['exams', 'പരീക്ഷ & വിഷയങ്ങൾ'],
+                ['salah', 'നിസ്കാര ചാർട്ട് & Scoreboard'],
+                ['promotion', 'ക്ലാസ്സ് കയറ്റം & Alumni'],
+                ['templates', 'നോട്ടിഫിക്കേഷൻ & ഉസ്താദുമാർ']
               ].map(([id, label]) => `
-                <button onclick="ui.activeTab='${id}'; render()" class="px-3 py-2 rounded-lg transition ${ui.activeTab === id ? 'bg-amber-400 text-emerald-950 font-bold' : 'text-emerald-100 hover:bg-emerald-800'}">${label}</button>
+                <button onclick="ui.activeTab='${id}'; render()" class="btn-press px-3.5 py-1.5 rounded-full transition ${ui.activeTab === id ? 'bg-emerald-700 text-white font-bold shadow-sm' : 'text-slate-600 hover:bg-slate-200/70 hover:text-slate-900'}">${label}</button>
               `).join('')}
             </div>
           </nav>
-        </main>
+        </header>
 
-        <main class="max-w-7xl mx-auto px-4 py-6 animate-fade-up">
-          <!-- TAB 1: DASHBOARD & SCOREBOARDS -->
+        <main class="max-w-7xl mx-auto px-4 py-6">
+          <!-- TAB 1: DASHBOARD -->
           ${ui.activeTab === 'dashboard' ? `
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-              <div class="pro-card p-5 rounded-2xl animate-fade-up">
-                <div class="flex items-center justify-between">
-                  <p class="text-xs text-slate-500 font-bold">ആകെ വിദ്യാർത്ഥികൾ</p>
-                  <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm font-bold">🎓</span>
-                </div>
-                <p class="text-3xl font-extrabold text-emerald-900 mt-2">${state.students.length}</p>
-                <p class="text-[11px] text-slate-500 mt-1 font-medium">Kids (1–4) & Senior (5–+2)</p>
+              <div class="minimal-card p-5 anim-up">
+                <p class="text-xs font-semibold text-slate-500">ആകെ വിദ്യാർത്ഥികൾ</p>
+                <p class="text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">${state.students.length}</p>
+                <p class="text-[11px] text-emerald-700 font-semibold mt-1">Class 1 മുതൽ +2 വരെ</p>
               </div>
-              <div class="pro-card p-5 rounded-2xl animate-fade-up animate-delay-1">
-                <div class="flex items-center justify-between">
-                  <p class="text-xs text-slate-500 font-bold">പൊതുപരീക്ഷ ക്ലാസുകൾ</p>
-                  <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-800 flex items-center justify-center text-sm font-bold">🏛️</span>
-                </div>
-                <p class="text-3xl font-extrabold text-indigo-700 mt-2">${state.students.filter(s=>isPublicExamClass(s.cls)).length}</p>
-                <p class="text-[11px] text-indigo-600 font-bold mt-1">Class 6, 8, 10, +2</p>
+              <div class="minimal-card p-5 anim-up anim-d1">
+                <p class="text-xs font-semibold text-slate-500">പൊതുപരീക്ഷ ക്ലാസുകൾ</p>
+                <p class="text-3xl font-extrabold text-indigo-700 mt-2 tracking-tight">${state.students.filter(s=>isPublicExamClass(s.cls)).length}</p>
+                <p class="text-[11px] text-slate-500 font-medium mt-1">Class 6, 8, 10, +2</p>
               </div>
-              <div class="pro-card p-5 rounded-2xl animate-fade-up animate-delay-2">
-                <div class="flex items-center justify-between">
-                  <p class="text-xs text-slate-500 font-bold">ഫീസ് പെൻഡിങ് ഉള്ളവർ</p>
-                  <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-sm font-bold">💰</span>
-                </div>
-                <p class="text-3xl font-extrabold text-rose-600 mt-2">${pendingStudentsList.length}</p>
-                <button onclick="ui.activeTab='fees'; render()" class="text-[11px] text-rose-600 underline mt-1 font-bold">മുൻ മാസത്തെ ബാക്കി കാണുക →</button>
+              <div class="minimal-card p-5 anim-up anim-d2">
+                <p class="text-xs font-semibold text-slate-500">ഫീസ് പെൻഡിങ്</p>
+                <p class="text-3xl font-extrabold text-rose-600 mt-2 tracking-tight">${pendingStudentsList.length}</p>
+                <button onclick="ui.activeTab='fees'; render()" class="text-[11px] text-rose-600 font-semibold mt-1 hover:underline">വിശദാംശങ്ങൾ കാണുക →</button>
               </div>
-              <div class="pro-card p-5 rounded-2xl animate-fade-up animate-delay-3">
-                <div class="flex items-center justify-between">
-                  <p class="text-xs text-slate-500 font-bold">Alumni (+2 കഴിഞ്ഞവർ)</p>
-                  <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-sm font-bold">🏆</span>
-                </div>
-                <p class="text-3xl font-extrabold text-amber-600 mt-2">${state.alumni.length}</p>
-                <button onclick="ui.activeTab='promotion'; render()" class="text-[11px] text-amber-700 underline mt-1 font-bold">Alumni ലിസ്റ്റ് കാണുക →</button>
+              <div class="minimal-card p-5 anim-up anim-d3">
+                <p class="text-xs font-semibold text-slate-500">Alumni (+2 കഴിഞ്ഞവർ)</p>
+                <p class="text-3xl font-extrabold text-amber-600 mt-2 tracking-tight">${state.alumni.length}</p>
+                <button onclick="ui.activeTab='promotion'; render()" class="text-[11px] text-slate-600 font-semibold mt-1 hover:underline">Alumni പട്ടിക →</button>
               </div>
             </div>
 
-            <!-- Dual Scoreboards: Attendance Scoreboard & Monthly Salah Scoreboard -->
+            <!-- Scoreboards Grid -->
             <div class="grid md:grid-cols-2 gap-6 mb-6">
-              <!-- Attendance Scoreboard (1st, 2nd, 3rd) -->
-              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                <h2 class="font-bold text-base text-slate-800 mb-1">🏆 Attendance Scoreboard (ഏറ്റവും കൂടുതൽ ഹാജർ)</h2>
-                <p class="text-xs text-slate-500 mb-3">1st, 2nd, 3rd സ്ഥാനത്തുള്ള വിദ്യാർത്ഥികൾ</p>
+              <div class="minimal-card p-5 anim-up anim-d1">
+                <div class="flex items-center justify-between mb-4">
+                  <div>
+                    <h2 class="font-bold text-base text-slate-900">Attendance Scoreboard</h2>
+                    <p class="text-xs text-slate-500">ഏറ്റവും കൂടുതൽ ഹാജർ ഉള്ള 1st, 2nd, 3rd സ്ഥാനക്കാർ</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">Top Rankers</span>
+                </div>
                 <div class="space-y-2.5">
                   ${attBoard.slice(0, 5).map((s, idx) => {
-                    const medal = idx === 0 ? '🥇 1st' : idx === 1 ? '🥈 2nd' : idx === 2 ? '🥉 3rd' : `#${idx+1}`;
-                    const bg = idx === 0 ? 'bg-amber-50 border-amber-300' : idx === 1 ? 'bg-slate-100 border-slate-300' : idx === 2 ? 'bg-orange-50 border-orange-200' : 'bg-white border-slate-200';
+                    const rankBadge = idx === 0 ? '1st' : idx === 1 ? '2nd' : idx === 2 ? '3rd' : `#${idx+1}`;
+                    const rankStyle = idx === 0 ? 'bg-amber-400 text-slate-950' : idx === 1 ? 'bg-slate-200 text-slate-900' : idx === 2 ? 'bg-orange-200 text-orange-950' : 'bg-slate-100 text-slate-600';
                     return `
-                      <div class="p-3 rounded-xl border ${bg} flex items-center justify-between">
-                        <div class="flex items-center gap-2.5">
-                          <span class="px-2.5 py-1 rounded-lg bg-emerald-900 text-white text-xs font-extrabold">${medal}</span>
+                      <div class="p-3 rounded-xl border border-slate-100 bg-slate-50/60 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                          <span class="w-9 h-9 rounded-xl ${rankStyle} flex items-center justify-center text-xs font-extrabold">${rankBadge}</span>
                           <div>
-                            <p class="font-bold text-sm">${s.name} <span class="text-xs text-slate-500">(${s.cls})</span></p>
-                            <p class="text-[11px] text-slate-500">${s.presentDays} / ${s.totalDays} ദിവസങ്ങൾ ഹാജരായി</p>
+                            <p class="font-bold text-sm text-slate-900">${s.name}</p>
+                            <p class="text-[11px] text-slate-500">${s.cls} • ${s.presentDays}/${s.totalDays} ദിവസം</p>
                           </div>
                         </div>
-                        <span class="text-sm font-extrabold text-emerald-800">${s.attPct}%</span>
+                        <span class="text-sm font-extrabold text-emerald-700">${s.attPct}%</span>
                       </div>
                     `;
                   }).join('')}
                 </div>
               </div>
 
-              <!-- Monthly Salah Scoreboard (1st, 2nd, 3rd) -->
-              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                <div class="flex items-center justify-between gap-2 mb-1">
-                  <h2 class="font-bold text-base text-slate-800">🕌 ഒരു മാസത്തെ നിസ്കാര Scoreboard</h2>
-                  <select onchange="ui.salahMonth=this.value; render()" class="px-2 py-1 border rounded-lg text-xs font-bold">
+              <div class="minimal-card p-5 anim-up anim-d2">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <div>
+                    <h2 class="font-bold text-base text-slate-900">ഒരു മാസത്തെ നിസ്കാര Scoreboard</h2>
+                    <p class="text-xs text-slate-500">ജമാഅത്ത് (3), ഒറ്റയ്ക്ക് (2), ഖളാ (1) പോയിന്റുകൾ</p>
+                  </div>
+                  <select onchange="ui.salahMonth=this.value; render()" class="px-2.5 py-1.5 border border-slate-200 rounded-xl text-xs font-bold">
                     ${FEE_MONTHS.map(m => `<option value="${m.key}" ${ui.salahMonth===m.key?'selected':''}>${m.ml}</option>`).join('')}
                   </select>
                 </div>
-                <p class="text-xs text-slate-500 mb-3">ജമാഅത്ത് (3 pts), ഒറ്റയ്ക്ക് (2 pts), ഖളാ (1 pt) അടിസ്ഥാനത്തിൽ</p>
                 <div class="space-y-2.5">
                   ${salahBoard.slice(0, 5).map((s, idx) => {
-                    const medal = idx === 0 ? '🥇 1st' : idx === 1 ? '🥈 2nd' : idx === 2 ? '🥉 3rd' : `#${idx+1}`;
-                    const bg = idx === 0 ? 'bg-emerald-50 border-emerald-300' : idx === 1 ? 'bg-sky-50 border-sky-200' : idx === 2 ? 'bg-amber-50 border-amber-200' : 'bg-white border-slate-200';
+                    const rankBadge = idx === 0 ? '1st' : idx === 1 ? '2nd' : idx === 2 ? '3rd' : `#${idx+1}`;
+                    const rankStyle = idx === 0 ? 'bg-emerald-700 text-white' : idx === 1 ? 'bg-slate-800 text-white' : idx === 2 ? 'bg-slate-600 text-white' : 'bg-slate-100 text-slate-600';
                     return `
-                      <div class="p-3 rounded-xl border ${bg} flex items-center justify-between">
-                        <div class="flex items-center gap-2.5">
-                          <span class="px-2.5 py-1 rounded-lg bg-emerald-800 text-white text-xs font-extrabold">${medal}</span>
+                      <div class="p-3 rounded-xl border border-slate-100 bg-slate-50/60 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                          <span class="w-9 h-9 rounded-xl ${rankStyle} flex items-center justify-center text-xs font-extrabold">${rankBadge}</span>
                           <div>
-                            <p class="font-bold text-sm">${s.name} <span class="text-xs text-slate-500">(${s.cls})</span></p>
-                            <p class="text-[11px] text-slate-600">🕌 ജമാഅത്ത്: ${s.jamaahCount} • 🤲 ഒറ്റയ്ക്ക്: ${s.aloneCount}</p>
+                            <p class="font-bold text-sm text-slate-900">${s.name}</p>
+                            <p class="text-[11px] text-slate-500">${s.cls} • ജമാഅത്ത്: ${s.jamaahCount}, ഒറ്റയ്ക്ക്: ${s.aloneCount}</p>
                           </div>
                         </div>
-                        <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-950 text-xs font-extrabold">${s.salahPts} Pts</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-extrabold border border-emerald-200">${s.salahPts} Pts</span>
                       </div>
                     `;
                   }).join('')}
@@ -1184,35 +1039,38 @@
               </div>
             </div>
 
-            <!-- Pending Fees Alert Table -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-              <h2 class="font-bold text-base text-slate-800 mb-3">⚠️ മുൻ മാസങ്ങളിലെ ഫീസ് പെൻഡിങ് ഉള്ളവരുടെ പട്ടിക</h2>
+            <!-- Pending Fees Overview -->
+            <div class="minimal-card p-5 anim-up anim-d3">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="font-bold text-base text-slate-900">മുൻ മാസങ്ങളിലെ ഫീസ് പെൻഡിങ് പട്ടിക</h2>
+                <button onclick="ui.activeTab='fees'; render()" class="text-xs font-bold text-emerald-700 hover:underline">എല്ലാ ഫീസ് വിവരങ്ങളും →</button>
+              </div>
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">
-                  <thead class="bg-slate-100 text-slate-700">
+                  <thead class="bg-slate-50 text-slate-500 border-y border-slate-200">
                     <tr>
-                      <th class="p-3">വിദ്യാർത്ഥി</th>
-                      <th class="p-3">ക്ലാസ്</th>
-                      <th class="p-3">പെൻഡിങ് ഉള്ള മാസങ്ങൾ</th>
-                      <th class="p-3">ആകെ ബാക്കി</th>
-                      <th class="p-3">Action</th>
+                      <th class="p-3 font-semibold">വിദ്യാർത്ഥിയുടെ പേര്</th>
+                      <th class="p-3 font-semibold">ക്ലാസ്</th>
+                      <th class="p-3 font-semibold">പെൻഡിങ് മാസങ്ങൾ</th>
+                      <th class="p-3 font-semibold">ആകെ ബാക്കി</th>
+                      <th class="p-3 font-semibold">Action</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-slate-100">
                     ${pendingStudentsList.map(s => {
                       const pend = getStudentPendingSummary(s);
                       return `
-                        <tr>
-                          <td class="p-3 font-bold text-sm">${s.name}</td>
-                          <td class="p-3 font-bold">${s.cls}</td>
+                        <tr class="hover:bg-slate-50/80 transition">
+                          <td class="p-3 font-bold text-sm text-slate-900">${s.name}</td>
+                          <td class="p-3 font-semibold text-slate-700">${s.cls}</td>
                           <td class="p-3">
                             <div class="flex flex-wrap gap-1">
-                              ${pend.pendingMonths.map(pm => `<span class="px-2 py-0.5 bg-rose-100 text-rose-800 rounded font-bold">${pm}</span>`).join('')}
+                              ${pend.pendingMonths.map(pm => `<span class="px-2 py-0.5 bg-rose-50 text-rose-700 border border-rose-200 rounded-md font-semibold">${pm}</span>`).join('')}
                             </div>
                           </td>
                           <td class="p-3 font-extrabold text-rose-600 text-sm">₹${pend.totalDue}</td>
                           <td class="p-3">
-                            <button onclick="openFeeReminderModal('${s.id}')" class="px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white rounded-lg text-xs font-bold">📲 Send Fee Reminder</button>
+                            <button onclick="openFeeReminderModal('${s.id}')" class="btn-press px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-bold">Send Reminder</button>
                           </td>
                         </tr>
                       `;
@@ -1223,74 +1081,89 @@
             </div>
           ` : ''}
 
-          <!-- TAB 2: STUDENTS (Kids 1-4 vs Senior 5-+2 vs Public Exam 6,8,10,+2) & LEAVE DIARY -->
+          <!-- TAB 2: STUDENTS DIRECTORY & LEAVE DIARY -->
           ${ui.activeTab === 'students' ? `
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="minimal-card p-5 anim-up">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <div>
-                  <h2 class="font-bold text-lg text-slate-800">🎓 വിദ്യാർത്ഥികൾ, ഹാജർ & ലീവ് ഡയറി</h2>
-                  <p class="text-xs text-slate-500">Class 1–4 (Kids Pattern), Class 5–+2 (Professional), കൂടാതെ <b>6, 8, 10, +2 പൊതുപരീക്ഷാ</b> ബാഡ്ജുകൾ.</p>
+                  <h2 class="font-bold text-lg text-slate-900">വിദ്യാർത്ഥികളുടെ പട്ടിക & ലീവ് ഡയറി</h2>
+                  <p class="text-xs text-slate-500">ആകെ ${state.students.length} വിദ്യാർത്ഥികൾ • പേര്, ക്ലാസ്, ഹാജർ, ലീവ് കാരണം എന്നിവ ഇവിടെ കാണാം.</p>
                 </div>
-                <button onclick="ui.showAddStudent=true; render()" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold">+ പുതിയ കുട്ടിയെ ചേർക്കുക</button>
+                <div class="flex flex-wrap gap-2">
+                  ${state.students.length === 0 ? `<button onclick="resetSampleStudentsIfEmpty()" class="px-3 py-2 bg-slate-200 text-slate-800 rounded-xl text-xs font-bold">Restore Sample Students</button>` : ''}
+                  <button onclick="ui.showAddStudent=true; render()" class="btn-press px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold shadow-sm">+ പുതിയ കുട്ടിയെ ചേർക്കുക</button>
+                </div>
               </div>
 
-              <div class="flex flex-wrap gap-2 mb-4">
-                <input type="text" placeholder="കുട്ടിയുടെ പേര് തിരയുക..." value="${ui.searchQuery}" oninput="ui.searchQuery=this.value; render()" class="px-3 py-2 border border-slate-300 rounded-xl text-xs w-full md:w-64" />
-                <select onchange="ui.classFilter=this.value; render()" class="px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold">
+              <div class="flex flex-wrap gap-2 mb-5">
+                <input type="text" placeholder="കുട്ടിയുടെ പേര് തിരയുക..." value="${ui.searchQuery}" oninput="ui.searchQuery=this.value; render()" class="px-3.5 py-2 border border-slate-200 rounded-xl text-xs w-full md:w-72 focus:outline-none focus:border-emerald-600" />
+                <select onchange="ui.classFilter=this.value; render()" class="px-3.5 py-2 border border-slate-200 rounded-xl text-xs font-semibold">
                   <option value="ALL" ${ui.classFilter==='ALL'?'selected':''}>എല്ലാ ക്ലാസുകളും (All Classes)</option>
-                  <option value="PUBLIC" ${ui.classFilter==='PUBLIC'?'selected':''}>🏛️ പൊതുപരീക്ഷ ക്ലാസുകൾ മാത്രം (6, 8, 10, +2)</option>
-                  ${CLASSES.map(c => `<option value="${c}" ${ui.classFilter===c?'selected':''}>${c} ${isPublicExamClass(c) ? '(പൊതുപരീക്ഷ)' : isKidsClass(c) ? '(Kids)' : ''}</option>`).join('')}
+                  <option value="PUBLIC" ${ui.classFilter==='PUBLIC'?'selected':''}>പൊതുപരീക്ഷ ക്ലാസുകൾ മാത്രം (6, 8, 10, +2)</option>
+                  ${CLASSES.map(c => `<option value="${c}" ${ui.classFilter===c?'selected':''}>${c}</option>`).join('')}
                 </select>
               </div>
 
+              <!-- Crisp Student Cards / Table with Guaranteed Name Display -->
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">
-                  <thead class="bg-slate-100 text-slate-700">
+                  <thead class="bg-slate-50 text-slate-500 border-y border-slate-200">
                     <tr>
-                      <th class="p-3">വിദ്യാർത്ഥി</th>
-                      <th class="p-3">ക്ലാസ് & കാറ്റഗറി</th>
-                      <th class="p-3">ഹാജർ (Scoreboard Days)</th>
-                      <th class="p-3">ലീവ് ഡയറി (Leave Reason)</th>
-                      <th class="p-3">Actions</th>
+                      <th class="p-3 font-semibold">#</th>
+                      <th class="p-3 font-semibold">വിദ്യാർത്ഥിയുടെ പേര് (Student Name)</th>
+                      <th class="p-3 font-semibold">ക്ലാസ് & വിഭാഗം</th>
+                      <th class="p-3 font-semibold">ഹാജർ & Notify</th>
+                      <th class="p-3 font-semibold">ലീവ് ഡയറി</th>
+                      <th class="p-3 font-semibold">Actions</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-slate-100">
-                    ${filteredStudents.map(s => {
+                    ${filteredStudents.map((s, idx) => {
                       const pub = isPublicExamClass(s.cls);
                       const kids = isKidsClass(s.cls);
                       const latestLeave = (s.leaves && s.leaves.length) ? s.leaves[s.leaves.length - 1] : null;
                       return `
-                        <tr class="${pub ? 'bg-indigo-50/40' : kids ? 'bg-amber-50/30' : ''}">
+                        <tr class="hover:bg-slate-50/80 transition">
+                          <td class="p-3 font-semibold text-slate-400">${idx + 1}</td>
                           <td class="p-3">
-                            <p class="font-bold text-sm text-slate-900">${s.name}</p>
-                            <p class="text-[11px] text-slate-500">WhatsApp: ${s.whatsapp}</p>
+                            <div class="flex items-center gap-2.5">
+                              <div class="w-8 h-8 rounded-full ${pub ? 'bg-indigo-100 text-indigo-800' : kids ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'} flex items-center justify-center font-extrabold text-xs shrink-0">
+                                ${(s.name || 'S').charAt(0)}
+                              </div>
+                              <div>
+                                <p class="font-extrabold text-sm text-slate-900">${s.name}</p>
+                                <p class="text-[11px] text-slate-500">${s.parent} • ${s.whatsapp}</p>
+                              </div>
+                            </div>
                           </td>
                           <td class="p-3">
-                            <span class="px-2.5 py-1 rounded-lg font-extrabold ${pub ? 'bg-indigo-700 text-white' : kids ? 'bg-amber-400 text-amber-950' : 'bg-emerald-100 text-emerald-900'}">
+                            <span class="px-2.5 py-1 rounded-lg font-bold ${pub ? 'bg-indigo-600 text-white' : kids ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-800'}">
                               ${s.cls}
                             </span>
-                            <div class="mt-1 text-[10px] font-bold ${pub ? 'text-indigo-700' : kids ? 'text-amber-700' : 'text-slate-500'}">
-                              ${pub ? '🏛️ പൊതുപരീക്ഷ (Public Exam)' : kids ? '🧸 Kids Section (1–4)' : '📘 Senior Section'}
+                            <div class="mt-1 text-[10px] font-semibold ${pub ? 'text-indigo-700' : 'text-slate-500'}">
+                              ${pub ? 'പൊതുപരീക്ഷ (Public Exam)' : kids ? 'Kids Section (1–4)' : 'Senior Section'}
                             </div>
                           </td>
                           <td class="p-3">
                             <div class="flex items-center gap-1.5 mb-1">
-                              <button onclick="toggleAttendance('${s.id}')" class="px-2.5 py-1 rounded-lg font-bold ${s.attendance==='Present' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">${s.attendance}</button>
-                              <button onclick="sendAttendanceNotification('${s.id}')" class="px-2 py-1 bg-green-600 text-white rounded-lg font-bold">🔔 Notify</button>
+                              <button onclick="toggleAttendance('${s.id}')" class="btn-press px-2.5 py-1 rounded-lg font-bold ${s.attendance==='Present' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">${s.attendance}</button>
+                              <button onclick="sendAttendanceNotification('${s.id}')" class="btn-press px-2 py-1 bg-slate-900 text-white rounded-lg font-semibold">Notify</button>
                             </div>
-                            <div class="flex items-center gap-1 text-[11px]">
-                              <span>Present Days:</span>
-                              <input type="number" value="${s.presentDays}" onchange="updatePresentDays('${s.id}', this.value)" class="w-12 px-1.5 py-0.5 border rounded font-bold text-center" />
+                            <div class="flex items-center gap-1 text-[11px] text-slate-500">
+                              <span>Days:</span>
+                              <input type="number" value="${s.presentDays}" onchange="updatePresentDays('${s.id}', this.value)" class="w-12 px-1.5 py-0.5 border border-slate-200 rounded font-bold text-center" />
                             </div>
                           </td>
                           <td class="p-3">
-                            <button onclick="ui.leaveModalStudentId='${s.id}'; render()" class="px-2.5 py-1 bg-orange-100 hover:bg-orange-200 text-orange-950 rounded-lg font-bold">📝 ലീവ് രേഖപ്പെടുത്തുക (${(s.leaves||[]).length})</button>
-                            ${latestLeave ? `<p class="text-[11px] text-slate-600 mt-1"><b>${latestLeave.date}:</b> ${latestLeave.reason}</p>` : ''}
+                            <button onclick="ui.leaveModalStudentId='${s.id}'; render()" class="btn-press px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg font-semibold">ലീവ് (${(s.leaves||[]).length})</button>
+                            ${latestLeave ? `<p class="text-[11px] text-slate-600 mt-1 max-w-[180px] truncate">${latestLeave.date}: ${latestLeave.reason}</p>` : ''}
                           </td>
-                          <td class="p-3 flex flex-wrap gap-1.5">
-                            <button onclick="ui.editingStudent=JSON.parse(JSON.stringify(state.students.find(x=>x.id==='${s.id}'))); render()" class="px-2.5 py-1 bg-amber-100 text-amber-950 rounded-lg font-bold">✏️ Edit</button>
-                            <button onclick="sharePortalWhatsApp('${s.id}')" class="px-2.5 py-1 bg-sky-100 text-sky-950 rounded-lg font-bold">🔗 Link</button>
-                            <button onclick="ui.deletingStudent=state.students.find(x=>x.id==='${s.id}'); render()" class="px-2.5 py-1 bg-rose-100 text-rose-700 rounded-lg font-bold">🗑️ Delete</button>
+                          <td class="p-3">
+                            <div class="flex flex-wrap gap-1.5">
+                              <button onclick="ui.editingStudent=JSON.parse(JSON.stringify(state.students.find(x=>x.id==='${s.id}'))); render()" class="btn-press px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg font-semibold">Edit</button>
+                              <button onclick="sharePortalWhatsApp('${s.id}')" class="btn-press px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded-lg font-semibold">Link</button>
+                              <button onclick="ui.deletingStudent=state.students.find(x=>x.id==='${s.id}'); render()" class="btn-press px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg font-semibold">Delete</button>
+                            </div>
                           </td>
                         </tr>
                       `;
@@ -1301,38 +1174,38 @@
             </div>
           ` : ''}
 
-          <!-- TAB 3: FEES (ADVANCE MULTI-MONTH PAYMENT + PREVIOUS PENDING MONTHS) -->
+          <!-- TAB 3: FEES (ADVANCE MULTI-MONTH + PENDING) -->
           ${ui.activeTab === 'fees' ? `
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-              <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-100">
+            <div class="minimal-card p-5 anim-up">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
                 <div>
-                  <h2 class="font-bold text-lg text-slate-800">💰 ഫീസ് മാനേജ്‌മെന്റ് (Advance Payment & Pending Months)</h2>
-                  <p class="text-xs text-slate-500">മുൻകൂട്ടി (Advance) ഒന്നിലധികം മാസത്തെ ഫീസ് ഒരുമിച്ച് രേഖപ്പെടുത്താനും, മുൻ മാസങ്ങളിൽ പെൻഡിങ് ഉള്ളത് കാണാനും സാധിക്കും.</p>
+                  <h2 class="font-bold text-lg text-slate-900">ഫീസ് മാനേജ്‌മെന്റ് (Advance & Pending Months)</h2>
+                  <p class="text-xs text-slate-500">മുൻകൂട്ടി (Advance) ഒന്നിലധികം മാസത്തെ ഫീസ് രേഖപ്പെടുത്താനും, മുൻ മാസത്തെ പെൻഡിങ് കാണാനും സാധിക്കും.</p>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                  <button onclick="downloadFeesPDF('paid')" class="px-3 py-2 bg-emerald-700 text-white rounded-xl text-xs font-bold">📥 അടച്ചവരുടെ ലിസ്റ്റ് (PDF)</button>
-                  <button onclick="downloadFeesPDF('pending')" class="px-3 py-2 bg-rose-600 text-white rounded-xl text-xs font-bold">📥 ബാലൻസ് ഉള്ളവരുടെ ലിസ്റ്റ് (PDF)</button>
+                  <button onclick="downloadFeesPDF('paid')" class="btn-press px-3 py-2 bg-emerald-700 text-white rounded-xl text-xs font-bold">അടച്ചവരുടെ ലിസ്റ്റ് PDF</button>
+                  <button onclick="downloadFeesPDF('pending')" class="btn-press px-3 py-2 bg-rose-600 text-white rounded-xl text-xs font-bold">ബാലൻസ് ലിസ്റ്റ് PDF</button>
                 </div>
               </div>
 
-              <div class="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="mb-4 p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                  <span class="text-xs font-extrabold text-emerald-950">📅 മാസം തിരഞ്ഞെടുക്കുക:</span>
-                  <select onchange="ui.selectedFeeMonth=this.value; render()" class="px-3 py-1.5 bg-white border border-emerald-400 rounded-lg text-xs font-extrabold">
+                  <span class="text-xs font-bold text-slate-700">മാസം തിരഞ്ഞെടുക്കുക:</span>
+                  <select onchange="ui.selectedFeeMonth=this.value; render()" class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold">
                     ${FEE_MONTHS.map(m => `<option value="${m.key}" ${activeFeeMonth===m.key?'selected':''}>${m.ml}</option>`).join('')}
                   </select>
                 </div>
-                <span class="text-xs font-bold text-emerald-900">തിരഞ്ഞെടുത്ത മാസം അടച്ചവർ: ${state.students.filter(s => getMonthRecord(s, activeFeeMonth).paid).length} / ${state.students.length}</span>
+                <span class="text-xs font-bold text-slate-700">അടച്ചവർ: ${state.students.filter(s => getMonthRecord(s, activeFeeMonth).paid).length} / ${state.students.length}</span>
               </div>
 
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">
-                  <thead class="bg-slate-100 text-slate-700">
+                  <thead class="bg-slate-50 text-slate-500 border-y border-slate-200">
                     <tr>
-                      <th class="p-3">വിദ്യാർത്ഥി & ക്ലാസ്</th>
-                      <th class="p-3">${monthLabel(activeFeeMonth)} സ്റ്റാറ്റസ്</th>
-                      <th class="p-3">മുൻ മാസത്തെ പെൻഡിങ് (Pending Months)</th>
-                      <th class="p-3">Actions</th>
+                      <th class="p-3 font-semibold">വിദ്യാർത്ഥി</th>
+                      <th class="p-3 font-semibold">${monthLabel(activeFeeMonth)}</th>
+                      <th class="p-3 font-semibold">മുൻ മാസത്തെ പെൻഡിങ്</th>
+                      <th class="p-3 font-semibold">Actions</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-slate-100">
@@ -1340,31 +1213,33 @@
                       const rec = getMonthRecord(s, activeFeeMonth);
                       const pend = getStudentPendingSummary(s);
                       return `
-                        <tr>
+                        <tr class="hover:bg-slate-50/80 transition">
                           <td class="p-3">
-                            <p class="font-bold text-sm">${s.name}</p>
-                            <p class="text-[11px] text-slate-500">${s.cls} • പ്രതിമാസ ഫീസ്: ₹${s.feeAmount}</p>
+                            <p class="font-bold text-sm text-slate-900">${s.name}</p>
+                            <p class="text-[11px] text-slate-500">${s.cls} • ₹${s.feeAmount}/മാസം</p>
                           </td>
                           <td class="p-3">
-                            <span class="px-2.5 py-1 rounded-full font-bold ${rec.paid ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
-                              ${rec.paid ? `✅ അടച്ചു (${rec.receiptNo} | ${rec.date})` : '❌ ബാക്കി (Pending)'}
+                            <span class="px-2.5 py-1 rounded-full font-bold ${rec.paid ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">
+                              ${rec.paid ? `അടച്ചു (${rec.receiptNo} | ${rec.date})` : 'ബാക്കി (Pending)'}
                             </span>
                           </td>
                           <td class="p-3">
                             ${pend.pendingMonths.length === 0
-                              ? `<span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-lg font-bold">✨ എല്ലാ മാസവും അടച്ചു (Clear)</span>`
+                              ? `<span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-md font-semibold">Clear</span>`
                               : `<div>
                                   <div class="flex flex-wrap gap-1 mb-1">
-                                    ${pend.pendingMonths.map(pm => `<span class="px-2 py-0.5 bg-rose-100 text-rose-800 rounded font-bold">${pm}</span>`).join('')}
+                                    ${pend.pendingMonths.map(pm => `<span class="px-2 py-0.5 bg-rose-50 text-rose-700 border border-rose-200 rounded font-semibold">${pm}</span>`).join('')}
                                   </div>
-                                  <p class="font-extrabold text-rose-700">ആകെ ബാക്കി: ₹${pend.totalDue}</p>
+                                  <p class="font-extrabold text-rose-600">ആകെ ബാക്കി: ₹${pend.totalDue}</p>
                                 </div>`
                             }
                           </td>
-                          <td class="p-3 flex flex-wrap gap-1.5">
-                            <button onclick="openAdvancePaymentModal('${s.id}')" class="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg font-bold">💳 ഫീസ് / Advance അടക്കുക</button>
-                            <button onclick="ui.ledgerModalStudentId='${s.id}'; render()" class="px-2.5 py-1.5 bg-sky-100 text-sky-950 rounded-lg font-bold">📒 മുഴുവൻ ഹിസ്റ്ററി</button>
-                            ${pend.pendingMonths.length > 0 ? `<button onclick="openFeeReminderModal('${s.id}')" class="px-2.5 py-1.5 bg-green-600 text-white rounded-lg font-bold">📲 Reminder</button>` : ''}
+                          <td class="p-3">
+                            <div class="flex flex-wrap gap-1.5">
+                              <button onclick="openAdvancePaymentModal('${s.id}')" class="btn-press px-3 py-1.5 bg-slate-900 text-white rounded-lg font-bold">ഫീസ് / Advance</button>
+                              <button onclick="ui.ledgerModalStudentId='${s.id}'; render()" class="btn-press px-2.5 py-1.5 bg-slate-100 text-slate-800 rounded-lg font-semibold">ഹിസ്റ്ററി</button>
+                              ${pend.pendingMonths.length > 0 ? `<button onclick="openFeeReminderModal('${s.id}')" class="btn-press px-2.5 py-1.5 bg-emerald-700 text-white rounded-lg font-bold">Reminder</button>` : ''}
+                            </div>
                           </td>
                         </tr>
                       `;
@@ -1375,44 +1250,44 @@
             </div>
           ` : ''}
 
-          <!-- TAB 4: EXAMS & DYNAMIC SUBJECT MANAGEMENT (Add/Edit/Delete Subjects) -->
+          <!-- TAB 4: EXAMS & SUBJECTS -->
           ${ui.activeTab === 'exams' ? `
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-              <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-100">
+            <div class="minimal-card p-5 anim-up">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
                 <div>
-                  <h2 class="font-bold text-lg text-slate-800">📝 പരീക്ഷാ മാർക്കുകൾ & വിഷയങ്ങൾ (Add / Edit Subjects)</h2>
-                  <p class="text-xs text-slate-500">പുതിയ വിഷയങ്ങൾ ചേർക്കാനും നിലവിലുള്ള വിഷയങ്ങളുടെ പേര് മാറ്റാനും ഡിലീറ്റ് ചെയ്യാനും സാധിക്കും.</p>
+                  <h2 class="font-bold text-lg text-slate-900">പരീക്ഷാ മാർക്കുകൾ & വിഷയങ്ങൾ</h2>
+                  <p class="text-xs text-slate-500">പുതിയ വിഷയങ്ങൾ Add/Edit ചെയ്യാനും ക്ലാസ് തിരിച്ചുള്ള മാർക്ക് ലിസ്റ്റ് PDF ഡൗൺലോഡ് ചെയ്യാനും സാധിക്കും.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <button onclick="ui.showSubjectModal=true; render()" class="px-3 py-2 bg-amber-400 hover:bg-amber-300 text-emerald-950 rounded-xl text-xs font-extrabold">📚 വിഷയങ്ങൾ Add / Edit ചെയ്യുക</button>
-                  <select onchange="ui.marklistClass=this.value; render()" class="px-2.5 py-2 border rounded-xl text-xs font-bold">
+                  <button onclick="ui.showSubjectModal=true; render()" class="btn-press px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-900 rounded-xl text-xs font-bold">വിഷയങ്ങൾ Add / Edit</button>
+                  <select onchange="ui.marklistClass=this.value; render()" class="px-2.5 py-2 border border-slate-200 rounded-xl text-xs font-bold">
                     ${CLASSES.map(c => `<option value="${c}" ${ui.marklistClass===c?'selected':''}>${c}</option>`).join('')}
                   </select>
-                  <button onclick="downloadClassMarklistPDF()" class="px-3 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold">📥 Class Marklist PDF</button>
+                  <button onclick="downloadClassMarklistPDF()" class="btn-press px-3 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">Class Marklist PDF</button>
                 </div>
               </div>
 
               <div class="space-y-4">
                 ${state.students.map(s => `
-                  <div class="border rounded-xl p-4 ${isPublicExamClass(s.cls) ? 'border-indigo-300 bg-indigo-50/30' : 'border-slate-200 bg-slate-50/50'}">
+                  <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/40">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                       <div class="flex items-center gap-2">
-                        <span class="font-bold text-base">${s.name}</span>
-                        <span class="px-2 py-0.5 rounded text-xs font-extrabold ${isPublicExamClass(s.cls) ? 'bg-indigo-700 text-white' : 'bg-emerald-100 text-emerald-900'}">${s.cls}</span>
-                        ${isPublicExamClass(s.cls) ? '<span class="text-[11px] font-bold text-indigo-700">🏛️ പൊതുപരീക്ഷ</span>' : ''}
+                        <span class="font-extrabold text-sm text-slate-900">${s.name}</span>
+                        <span class="px-2 py-0.5 rounded-md text-xs font-bold ${isPublicExamClass(s.cls) ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-800'}">${s.cls}</span>
+                        ${isPublicExamClass(s.cls) ? '<span class="text-[11px] font-bold text-indigo-700">പൊതുപരീക്ഷ</span>' : ''}
                       </div>
-                      <button onclick="sharePortalWhatsApp('${s.id}')" class="px-3 py-1 bg-green-600 text-white rounded-lg text-xs font-bold">📲 Send Result Link</button>
+                      <button onclick="sharePortalWhatsApp('${s.id}')" class="btn-press px-3 py-1 bg-emerald-700 text-white rounded-lg text-xs font-bold">Send Result Link</button>
                     </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
                       ${state.subjects.map(sub => {
                         const val = s.marks[sub] ?? 0;
                         const gr = getSubjectGrade(val);
                         return `
                           <div class="bg-white p-2.5 rounded-xl border border-slate-200">
-                            <label class="block text-[11px] font-bold text-slate-700 truncate">${sub}</label>
-                            <div class="flex items-center justify-between gap-1 mt-1">
-                              <input type="number" min="0" max="100" value="${val}" onchange="updateMark('${s.id}', '${sub}', this.value)" class="w-14 px-2 py-1 border border-slate-300 rounded text-xs font-bold" />
-                              <span class="px-2 py-0.5 rounded text-xs font-extrabold ${gr.grade==='Failed' ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-900'}">${gr.grade}</span>
+                            <label class="block text-[11px] font-semibold text-slate-600 truncate">${sub}</label>
+                            <div class="flex items-center justify-between gap-1 mt-1.5">
+                              <input type="number" min="0" max="100" value="${val}" onchange="updateMark('${s.id}', '${sub}', this.value)" class="w-14 px-2 py-1 border border-slate-300 rounded-lg text-xs font-bold" />
+                              <span class="px-2 py-0.5 rounded-md text-xs font-extrabold ${gr.grade==='Failed' ? 'bg-rose-100 text-rose-700' : 'bg-emerald-50 text-emerald-800'}">${gr.grade}</span>
                             </div>
                           </div>
                         `;
@@ -1424,17 +1299,17 @@
             </div>
           ` : ''}
 
-          <!-- TAB 5: SALAH CHART (1-DAY & 1-MONTH PDF + MONTHLY SCOREBOARD) -->
+          <!-- TAB 5: SALAH CHART -->
           ${ui.activeTab === 'salah' ? `
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-              <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-100">
+            <div class="minimal-card p-5 anim-up">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
                 <div>
-                  <h2 class="font-bold text-lg text-slate-800">🕌 നിസ്കാര ചാർട്ട് (1-Day & 1-Month PDF + Scoreboard)</h2>
-                  <p class="text-xs text-slate-500">ഓരോ കുട്ടിയുടെയും ഒരു ദിവസത്തെ (Daily) ചാർട്ടും ഒരു മാസത്തെ (Monthly) ചാർട്ടും PDF ആയി ഡൗൺലോഡ് ചെയ്യാം.</p>
+                  <h2 class="font-bold text-lg text-slate-900">നിസ്കാര ചാർട്ട് (1-Day & 1-Month PDF + Scoreboard)</h2>
+                  <p class="text-xs text-slate-500">ഒരു ദിവസത്തെ (Daily) ചാർട്ടും ഒരു മാസത്തെ (Monthly) ചാർട്ടും PDF ഡൗൺലോഡ് ചെയ്യാം.</p>
                 </div>
                 <div class="flex items-center gap-2">
-                  <span class="text-xs font-bold">മാസം:</span>
-                  <select onchange="ui.salahMonth=this.value; render()" class="px-3 py-2 border rounded-xl text-xs font-bold">
+                  <span class="text-xs font-semibold text-slate-600">മാസം:</span>
+                  <select onchange="ui.salahMonth=this.value; render()" class="px-3 py-1.5 border border-slate-200 rounded-xl text-xs font-bold">
                     ${FEE_MONTHS.map(m => `<option value="${m.key}" ${ui.salahMonth===m.key?'selected':''}>${m.ml}</option>`).join('')}
                   </select>
                 </div>
@@ -1442,35 +1317,37 @@
 
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">
-                  <thead class="bg-slate-100 text-slate-700">
+                  <thead class="bg-slate-50 text-slate-500 border-y border-slate-200">
                     <tr>
-                      <th class="p-3">Rank</th>
-                      <th class="p-3">വിദ്യാർത്ഥി</th>
-                      <th class="p-3">ക്ലാസ്</th>
-                      <th class="p-3">ഇന്നത്തെ 5 നിസ്കാരങ്ങൾ</th>
-                      <th class="p-3">Monthly Score</th>
-                      <th class="p-3">PDF Downloads</th>
+                      <th class="p-3 font-semibold">Rank</th>
+                      <th class="p-3 font-semibold">വിദ്യാർത്ഥിയുടെ പേര്</th>
+                      <th class="p-3 font-semibold">ക്ലാസ്</th>
+                      <th class="p-3 font-semibold">ഇന്നത്തെ നിലവാരം</th>
+                      <th class="p-3 font-semibold">Score</th>
+                      <th class="p-3 font-semibold">PDF Downloads</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-slate-100">
                     ${salahBoard.map((s, idx) => `
-                      <tr>
-                        <td class="p-3 font-extrabold text-sm">${idx===0?'🥇 1st':idx===1?'🥈 2nd':idx===2?'🥉 3rd':`#${idx+1}`}</td>
-                        <td class="p-3 font-bold text-sm">${s.name}</td>
-                        <td class="p-3 font-bold">${s.cls}</td>
+                      <tr class="hover:bg-slate-50/80 transition">
+                        <td class="p-3 font-extrabold text-slate-900">#${idx+1}</td>
+                        <td class="p-3 font-bold text-sm text-slate-900">${s.name}</td>
+                        <td class="p-3 font-semibold text-slate-700">${s.cls}</td>
                         <td class="p-3">
                           <div class="flex flex-wrap gap-1">
                             ${['fajr','dhuhr','asr','maghrib','isha'].map(p => {
                               const v = s.salah[p];
-                              const c = v==='jamaah' ? 'bg-emerald-100 text-emerald-900' : v==='alone' ? 'bg-sky-100 text-sky-900' : 'bg-amber-100 text-amber-900';
-                              return `<span class="px-1.5 py-0.5 rounded font-bold ${c}">${p.toUpperCase()}: ${v}</span>`;
+                              const c = v==='jamaah' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : v==='alone' ? 'bg-sky-50 text-sky-800 border-sky-200' : 'bg-amber-50 text-amber-800 border-amber-200';
+                              return `<span class="px-1.5 py-0.5 rounded border font-semibold ${c}">${p}: ${v}</span>`;
                             }).join('')}
                           </div>
                         </td>
-                        <td class="p-3 font-extrabold text-emerald-800">${s.salahPts} Pts</td>
-                        <td class="p-3 flex flex-wrap gap-1.5">
-                          <button onclick="downloadDailySalahPDF('${s.id}')" class="px-2.5 py-1.5 bg-sky-700 text-white rounded-lg font-bold">📄 1-Day PDF</button>
-                          <button onclick="downloadMonthlySalahPDF('${s.id}')" class="px-2.5 py-1.5 bg-rose-600 text-white rounded-lg font-bold">📅 1-Month PDF</button>
+                        <td class="p-3 font-extrabold text-emerald-700">${s.salahPts} Pts</td>
+                        <td class="p-3">
+                          <div class="flex flex-wrap gap-1.5">
+                            <button onclick="downloadDailySalahPDF('${s.id}')" class="btn-press px-2.5 py-1.5 bg-slate-800 text-white rounded-lg font-bold">1-Day PDF</button>
+                            <button onclick="downloadMonthlySalahPDF('${s.id}')" class="btn-press px-2.5 py-1.5 bg-emerald-700 text-white rounded-lg font-bold">1-Month PDF</button>
+                          </div>
                         </td>
                       </tr>
                     `).join('')}
@@ -1480,34 +1357,33 @@
             </div>
           ` : ''}
 
-          <!-- TAB 6: CLASS PROMOTION & ALUMNI (+2 PASSED OUT) -->
+          <!-- TAB 6: CLASS PROMOTION & ALUMNI -->
           ${ui.activeTab === 'promotion' ? `
-            <div class="grid md:grid-cols-2 gap-6">
-              <!-- Class Promotion Panel -->
-              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="grid md:grid-cols-2 gap-6 anim-up">
+              <div class="minimal-card p-5">
+                <div class="flex items-center justify-between gap-2 mb-4">
                   <div>
-                    <h2 class="font-bold text-base text-slate-800">🎖️ വിജയിച്ച കുട്ടികൾക്ക് ക്ലാസ്സ് കയറ്റം (Class Promotion)</h2>
-                    <p class="text-xs text-slate-500">വിജയിച്ചവരെ അടുത്ത ക്ലാസ്സിലേക്കും, <b>+2</b> കഴിഞ്ഞവരെ <b>Alumni</b>-യിലേക്കും മാറ്റാം.</p>
+                    <h2 class="font-bold text-base text-slate-900">ക്ലാസ്സ് കയറ്റം (Class Promotion)</h2>
+                    <p class="text-xs text-slate-500">വിജയിച്ചവരെ അടുത്ത ക്ലാസ്സിലേക്കും +2 കഴിഞ്ഞവരെ Alumni-യിലേക്കും മാറ്റാം.</p>
                   </div>
-                  <button onclick="promoteAllPassedStudents()" class="px-3 py-2 bg-emerald-800 hover:bg-emerald-900 text-white rounded-xl text-xs font-bold">🚀 വിജയിച്ച എല്ലാവരെയും പ്രൊമോട്ട് ചെയ്യുക</button>
+                  <button onclick="promoteAllPassedStudents()" class="btn-press px-3 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">Promote All Passed</button>
                 </div>
 
                 <div class="space-y-2.5 max-h-[500px] overflow-y-auto">
                   ${state.students.map(s => {
                     const passed = isStudentPassed(s);
                     const cIdx = CLASSES.indexOf(s.cls);
-                    const nextCls = s.cls === '+2' ? '🎓 Alumni (+2 Passed)' : (cIdx >= 0 && cIdx < CLASSES.length - 1 ? CLASSES[cIdx + 1] : 'Next Class');
+                    const nextCls = s.cls === '+2' ? 'Alumni (+2 Passed)' : (cIdx >= 0 && cIdx < CLASSES.length - 1 ? CLASSES[cIdx + 1] : 'Next Class');
                     return `
                       <div class="p-3 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <p class="font-bold text-sm">${s.name} <span class="text-xs px-2 py-0.5 rounded bg-slate-100">${s.cls}</span></p>
-                          <p class="text-[11px] font-bold ${passed ? 'text-emerald-700' : 'text-rose-600'}">
-                            ${passed ? `✅ വിജയിച്ചു → ${nextCls}` : '⚠️ ചില വിഷയങ്ങളിൽ Failed ഉണ്ട്'}
+                          <p class="font-bold text-sm text-slate-900">${s.name} <span class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-700">${s.cls}</span></p>
+                          <p class="text-[11px] font-semibold mt-0.5 ${passed ? 'text-emerald-700' : 'text-rose-600'}">
+                            ${passed ? `വിജയിച്ചു → ${nextCls}` : 'ചില വിഷയങ്ങളിൽ Failed ഉണ്ട്'}
                           </p>
                         </div>
-                        <button onclick="promoteSingleStudent('${s.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${s.cls==='+2' ? 'bg-amber-500 text-emerald-950' : 'bg-emerald-700 text-white'}">
-                          ${s.cls === '+2' ? '🎓 Move to Alumni' : `⬆️ Promote to ${nextCls}`}
+                        <button onclick="promoteSingleStudent('${s.id}')" class="btn-press px-3 py-1.5 rounded-lg text-xs font-bold ${s.cls==='+2' ? 'bg-amber-400 text-slate-950' : 'bg-emerald-700 text-white'}">
+                          ${s.cls === '+2' ? 'Move to Alumni' : `Promote → ${nextCls}`}
                         </button>
                       </div>
                     `;
@@ -1515,18 +1391,17 @@
                 </div>
               </div>
 
-              <!-- Alumni Category (+2 Passed Students) -->
-              <div class="bg-white rounded-2xl border border-amber-300 p-5 shadow-sm">
-                <h2 class="font-bold text-base text-amber-950 mb-1">🎓 Alumni (+2 പഠനം പൂർത്തിയാക്കിയവർ)</h2>
-                <p class="text-xs text-slate-600 mb-4">+2 ക്ലാസ്സ് കഴിഞ്ഞ് മദ്റസയിൽ നിന്ന് പൂർത്തിയാക്കിയ പൂർവ്വ വിദ്യാർത്ഥികളുടെ ലിസ്റ്റ്.</p>
+              <div class="minimal-card p-5">
+                <h2 class="font-bold text-base text-slate-900 mb-1">Alumni (+2 പഠനം പൂർത്തിയാക്കിയവർ)</h2>
+                <p class="text-xs text-slate-500 mb-4">+2 ക്ലാസ്സ് കഴിഞ്ഞ് പൂർത്തിയാക്കിയ പൂർവ്വ വിദ്യാർത്ഥികളുടെ ലിസ്റ്റ്.</p>
                 <div class="space-y-2.5">
-                  ${state.alumni.length === 0 ? `<p class="text-xs text-slate-400">ഇതുവരെ Alumni ലിസ്റ്റിൽ ആരും ഇല്ല.</p>` : state.alumni.map(al => `
-                    <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 flex items-center justify-between">
+                  ${state.alumni.length === 0 ? `<p class="text-xs text-slate-400">Alumni ലിസ്റ്റിൽ ആരും ഇല്ല.</p>` : state.alumni.map(al => `
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
                       <div>
-                        <p class="font-bold text-sm text-amber-950">🎓 ${al.name}</p>
-                        <p class="text-xs text-slate-600">Batch: <b>${al.batchYear}</b> • രക്ഷിതാവ്: ${al.parent} • ${al.phone}</p>
+                        <p class="font-bold text-sm text-slate-900">${al.name}</p>
+                        <p class="text-xs text-slate-500">Batch: <b>${al.batchYear}</b> • ${al.parent} • ${al.phone}</p>
                       </div>
-                      <button onclick="deleteAlumni('${al.id}')" class="px-2.5 py-1 bg-rose-100 text-rose-700 rounded-lg text-xs font-bold">✕</button>
+                      <button onclick="deleteAlumni('${al.id}')" class="px-2.5 py-1 bg-rose-50 text-rose-700 rounded-lg text-xs font-bold">✕</button>
                     </div>
                   `).join('')}
                 </div>
@@ -1534,64 +1409,62 @@
             </div>
           ` : ''}
 
-          <!-- TAB 7: EDITABLE NOTIFICATION TEMPLATES & USTAD MANAGEMENT + BACKUP -->
+          <!-- TAB 7: NOTIFICATION TEMPLATES & USTADS -->
           ${ui.activeTab === 'templates' ? `
-            <div class="grid md:grid-cols-2 gap-6">
-              <!-- Editable & Saveable Notification Templates -->
-              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                <h2 class="font-bold text-base text-slate-800 mb-1">🔔 Notification Templates (എഡിറ്റ് ചെയ്ത് Save ചെയ്തു വെക്കാം)</h2>
-                <p class="text-xs text-slate-500 mb-3">ഫീസ് റിമൈൻഡറിൽ രക്ഷിതാവിന്റെ പേര് ഒഴിവാക്കി <b>കുട്ടിയുടെ പേര്, പെൻഡിങ് മാസങ്ങൾ, ടോട്ടൽ ഫീസ്</b> എന്നിവ മാത്രമാണ് ഉൾപ്പെടുത്തിയിരിക്കുന്നത്.</p>
+            <div class="grid md:grid-cols-2 gap-6 anim-up">
+              <div class="minimal-card p-5">
+                <h2 class="font-bold text-base text-slate-900 mb-1">Notification Templates (എഡിറ്റ് ചെയ്ത് Save ചെയ്യാം)</h2>
+                <p class="text-xs text-slate-500 mb-4">ഫീസ് റിമൈൻഡറിൽ കുട്ടിയുടെ പേര്, പെൻഡിങ് മാസങ്ങൾ, ടോട്ടൽ ഫീസ് എന്നിവ മാത്രമാണ് ഉൾപ്പെടുത്തിയിരിക്കുന്നത്.</p>
                 <div class="space-y-3 text-xs">
                   <div>
-                    <label class="font-bold block mb-1 text-emerald-900">1. Fees Reminder Template ({student}, {class}, {pending_months}, {total_fee})</label>
-                    <textarea id="tpl-fee" rows="5" class="w-full p-2.5 border rounded-xl">${state.templates.feeReminder}</textarea>
+                    <label class="font-bold block mb-1 text-slate-700">1. Fees Reminder ({student}, {class}, {pending_months}, {total_fee})</label>
+                    <textarea id="tpl-fee" rows="5" class="w-full p-2.5 border border-slate-200 rounded-xl">${state.templates.feeReminder}</textarea>
                   </div>
                   <div>
-                    <label class="font-bold block mb-1 text-rose-800">2. Attendance Absent Alert Template ({student}, {class}, {date})</label>
-                    <textarea id="tpl-absent" rows="4" class="w-full p-2.5 border rounded-xl">${state.templates.attendanceAbsent}</textarea>
+                    <label class="font-bold block mb-1 text-slate-700">2. Attendance Absent ({student}, {class}, {date})</label>
+                    <textarea id="tpl-absent" rows="4" class="w-full p-2.5 border border-slate-200 rounded-xl">${state.templates.attendanceAbsent}</textarea>
                   </div>
                   <div>
-                    <label class="font-bold block mb-1 text-sky-800">3. Attendance Present Alert Template ({student}, {class}, {date})</label>
-                    <textarea id="tpl-present" rows="3" class="w-full p-2.5 border rounded-xl">${state.templates.attendancePresent}</textarea>
+                    <label class="font-bold block mb-1 text-slate-700">3. Attendance Present ({student}, {class}, {date})</label>
+                    <textarea id="tpl-present" rows="3" class="w-full p-2.5 border border-slate-200 rounded-xl">${state.templates.attendancePresent}</textarea>
                   </div>
                   <div>
-                    <label class="font-bold block mb-1 text-orange-800">4. Leave Notification Template ({student}, {class}, {date}, {reason})</label>
-                    <textarea id="tpl-leave" rows="3" class="w-full p-2.5 border rounded-xl">${state.templates.leaveNotice}</textarea>
+                    <label class="font-bold block mb-1 text-slate-700">4. Leave Notice ({student}, {class}, {date}, {reason})</label>
+                    <textarea id="tpl-leave" rows="3" class="w-full p-2.5 border border-slate-200 rounded-xl">${state.templates.leaveNotice}</textarea>
                   </div>
-                  <button onclick="saveNotificationTemplates()" class="px-4 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white rounded-xl font-bold">💾 എല്ലാ Notification Templates-ഉം Save ചെയ്യുക</button>
+                  <button onclick="saveNotificationTemplates()" class="btn-press px-4 py-2.5 bg-slate-900 text-white rounded-xl font-bold">Save Templates</button>
                 </div>
               </div>
 
-              <!-- Ustad Management (Add/Edit/Delete) & Backup/Restore -->
               <div class="space-y-6">
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <div class="minimal-card p-5">
                   <div class="flex items-center justify-between mb-3">
-                    <h2 class="font-bold text-base text-slate-800">👳 ക്ലാസ്സ് ഉസ്താദുമാർ (Add / Edit Ustads)</h2>
-                    <button onclick="ui.editingUstad={id:'', name:'', role:'ക്ലാസ്സ് ഉസ്താദ്', classes:'Class 1', phone:''}; ui.showUstadModal=true; render()" class="px-3 py-1.5 bg-emerald-700 text-white rounded-xl text-xs font-bold">+ ഉസ്താദിനെ ചേർക്കുക</button>
+                    <h2 class="font-bold text-base text-slate-900">ക്ലാസ്സ് ഉസ്താദുമാർ</h2>
+                    <button onclick="ui.editingUstad={id:'', name:'', role:'ക്ലാസ്സ് ഉസ്താദ്', classes:'Class 1', phone:''}; ui.showUstadModal=true; render()" class="btn-press px-3 py-1.5 bg-slate-900 text-white rounded-xl text-xs font-bold">+ ഉസ്താദിനെ ചേർക്കുക</button>
                   </div>
                   <div class="space-y-2.5">
                     ${state.ustads.map(u => `
                       <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
                         <div>
-                          <p class="font-bold text-sm">${u.name}</p>
-                          <p class="text-xs text-slate-600">${u.role} • ക്ലാസ്: <b>${u.classes}</b> • ${u.phone}</p>
+                          <p class="font-bold text-sm text-slate-900">${u.name}</p>
+                          <p class="text-xs text-slate-500">${u.role} • ക്ലാസ്: <b>${u.classes}</b> • ${u.phone}</p>
                         </div>
                         <div class="flex gap-1.5">
-                          <button onclick="ui.editingUstad=JSON.parse(JSON.stringify(state.ustads.find(x=>x.id==='${u.id}'))); ui.showUstadModal=true; render()" class="px-2.5 py-1 bg-amber-100 text-amber-950 rounded-lg text-xs font-bold">✏️ Edit</button>
-                          <button onclick="deleteUstad('${u.id}')" class="px-2.5 py-1 bg-rose-100 text-rose-700 rounded-lg text-xs font-bold">✕</button>
+                          <button onclick="ui.editingUstad=JSON.parse(JSON.stringify(state.ustads.find(x=>x.id==='${u.id}'))); ui.showUstadModal=true; render()" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-xs font-semibold">Edit</button>
+                          <button onclick="deleteUstad('${u.id}')" class="px-2.5 py-1 bg-rose-50 text-rose-700 rounded-lg text-xs font-bold">✕</button>
                         </div>
                       </div>
                     `).join('')}
                   </div>
                 </div>
 
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                  <h2 class="font-bold text-base mb-1">💾 ഡാറ്റാ സുരക്ഷ (Backup & Restore)</h2>
-                  <p class="text-xs text-slate-500 mb-3">അപ്ഡേറ്റുകൾ വരുമ്പോൾ ഡാറ്റ നഷ്ടപ്പെടാതെ സൂക്ഷിക്കാൻ ബാക്കപ്പ് ഫയൽ എടുത്തു വെക്കാനും തിരിച്ചെടുക്കാനും സാധിക്കും.</p>
+                <div class="minimal-card p-5">
+                  <h2 class="font-bold text-base text-slate-900 mb-1">ഡാറ്റാ ബാക്കപ്പ് & റീസ്റ്റോർ</h2>
+                  <p class="text-xs text-slate-500 mb-3">നിങ്ങളുടെ ഡാറ്റ സുരക്ഷിതമായി സൂക്ഷിക്കാൻ JSON ബാക്കപ്പ് എടുത്തു വെക്കാം.</p>
                   <div class="flex flex-wrap gap-2">
-                    <button onclick="exportBackup()" class="px-4 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold">📥 Download JSON Backup</button>
-                    <label class="px-4 py-2 bg-slate-800 text-white rounded-xl text-xs font-bold cursor-pointer">
-                      📤 Restore Backup File
+                    <button onclick="exportBackup()" class="btn-press px-4 py-2 bg-emerald-700 text-white rounded-xl text-xs font-bold">Download Backup</button>
+                    <label class="btn-press px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold cursor-pointer">
+                      Restore Backup
                       <input type="file" accept=".json" onchange="importBackup(event)" class="hidden" />
                     </label>
                   </div>
@@ -1601,92 +1474,79 @@
           ` : ''}
         </main>
 
-        <!-- ADVANCE / MULTI-MONTH FEE PAYMENT MODAL -->
+        <!-- MODALS -->
         ${ui.advancePayStudentId ? (() => {
           const ps = state.students.find(x => x.id === ui.advancePayStudentId);
           if (!ps) return '';
           const totalSelectedAmt = ui.advanceSelectedMonths.length * (Number(ps.feeAmount) || 300);
           return `
-          <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="animate-modal bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl max-h-[90vh] overflow-y-auto">
-              <h3 class="font-bold text-base mb-1">💳 ഫീസ് രേഖപ്പെടുത്തുക (മുൻകൂട്ടി / Advance ഉൾപ്പെടെ)</h3>
-              <p class="text-xs text-slate-600 mb-3"><b>${ps.name}</b> (${ps.cls}) — ഒന്നിലധികം മാസത്തെ ഫീസ് (ഉദാ: നവംബർ + ഡിസംബർ) ഒരുമിച്ച് ടിക്ക് ചെയ്ത് രേഖപ്പെടുത്താം.</p>
-
-              <div class="mb-3">
-                <label class="text-xs font-bold block mb-1.5">ഫീസ് അടയ്ക്കുന്ന മാസങ്ങൾ തിരഞ്ഞെടുക്കുക:</label>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  ${FEE_MONTHS.map(m => {
-                    const rec = getMonthRecord(ps, m.key);
-                    const checked = ui.advanceSelectedMonths.includes(m.key);
-                    return `
-                      <label class="p-2 rounded-xl border text-xs font-bold flex items-center justify-between cursor-pointer ${rec.paid ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : checked ? 'bg-amber-50 border-amber-400 text-amber-950' : 'bg-white border-slate-200'}">
-                        <span class="flex items-center gap-1.5">
-                          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleAdvanceMonth('${m.key}')" class="accent-emerald-700" />
-                          <span>${m.ml}</span>
-                        </span>
-                        ${rec.paid ? '<span class="text-[10px]">✅</span>' : ''}
-                      </label>
-                    `;
-                  }).join('')}
-                </div>
+          <div class="fixed inset-0 bg-slate-950/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+            <div class="anim-modal bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+              <h3 class="font-bold text-base text-slate-900 mb-1">ഫീസ് രേഖപ്പെടുത്തുക (Advance / Monthly)</h3>
+              <p class="text-xs text-slate-500 mb-3"><b>${ps.name}</b> (${ps.cls}) — അടയ്ക്കുന്ന മാസങ്ങൾ ടിക്ക് ചെയ്യുക:</p>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
+                ${FEE_MONTHS.map(m => {
+                  const rec = getMonthRecord(ps, m.key);
+                  const checked = ui.advanceSelectedMonths.includes(m.key);
+                  return `
+                    <label class="p-2 rounded-xl border text-xs font-bold flex items-center justify-between cursor-pointer ${rec.paid ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : checked ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white border-slate-200 text-slate-700'}">
+                      <span class="flex items-center gap-1.5">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleAdvanceMonth('${m.key}')" />
+                        <span>${m.ml}</span>
+                      </span>
+                      ${rec.paid ? '<span>✓</span>' : ''}
+                    </label>
+                  `;
+                }).join('')}
               </div>
-
               <div class="space-y-3 text-xs">
                 <div>
-                  <label class="font-bold block mb-1">മദ്രസ രസീത് നമ്പർ (Receipt No)</label>
-                  <input id="adv-rcp" type="text" placeholder="ഉദാ: RCP-420" class="w-full px-3 py-2 border rounded-xl font-bold uppercase" />
+                  <label class="font-bold block mb-1">മദ്രസ രസീത് നമ്പർ</label>
+                  <input id="adv-rcp" type="text" placeholder="RCP-420" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold uppercase" />
                 </div>
                 <div>
-                  <label class="font-bold block mb-1">ഫീസ് അടച്ച തീയതി (Payment Date)</label>
-                  <input id="adv-date" type="date" value="${new Date().toISOString().slice(0,10)}" class="w-full px-3 py-2 border rounded-xl font-bold" />
+                  <label class="font-bold block mb-1">തീയതി (Date)</label>
+                  <input id="adv-date" type="date" value="${new Date().toISOString().slice(0,10)}" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold" />
                 </div>
-                <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 font-extrabold text-emerald-950 flex justify-between">
-                  <span>തിരഞ്ഞെടുത്ത മാസങ്ങൾ: ${ui.advanceSelectedMonths.length}</span>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 font-bold flex justify-between">
+                  <span>മാസങ്ങൾ: ${ui.advanceSelectedMonths.length}</span>
                   <span>ആകെ തുക: ₹${totalSelectedAmt}</span>
                 </div>
               </div>
-
               <div class="flex justify-end gap-2 mt-4">
-                <button onclick="ui.advancePayStudentId=null; render()" class="px-4 py-2 border rounded-xl text-xs font-bold">Cancel</button>
-                <button onclick="saveAdvancePayment('${ps.id}')" class="px-4 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold">💾 Save Payment</button>
+                <button onclick="ui.advancePayStudentId=null; render()" class="px-4 py-2 border border-slate-200 rounded-xl text-xs font-bold">Cancel</button>
+                <button onclick="saveAdvancePayment('${ps.id}')" class="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">Save Payment</button>
               </div>
             </div>
           </div>
           `;
         })() : ''}
 
-        <!-- STUDENT COMPLETE FEE LEDGER MODAL -->
         ${ui.ledgerModalStudentId ? (() => {
           const ls = state.students.find(x => x.id === ui.ledgerModalStudentId);
           if (!ls) return '';
           return `
-          <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="animate-modal bg-white rounded-2xl max-w-2xl w-full p-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div class="fixed inset-0 bg-slate-950/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+            <div class="anim-modal bg-white rounded-2xl max-w-2xl w-full p-5 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
               <div class="flex items-center justify-between gap-2 mb-3">
                 <div>
-                  <h3 class="font-bold text-base">📒 മുഴുവൻ ഫീസ് രജിസ്റ്റർ — ${ls.name} (${ls.cls})</h3>
-                  <p class="text-xs text-slate-500">2026 ഏപ്രിൽ മുതൽ അടച്ചതും പെൻഡിങ് ഉള്ളതുമായ എല്ലാ മാസങ്ങളും</p>
+                  <h3 class="font-bold text-base text-slate-900">ഫീസ് രജിസ്റ്റർ — ${ls.name} (${ls.cls})</h3>
+                  <p class="text-xs text-slate-500">2026 ഏപ്രിൽ മുതൽ അടച്ചതും പെൻഡിങ് ഉള്ളതുമായ മാസങ്ങൾ</p>
                 </div>
-                <button onclick="downloadStudentFeeLedgerPDF('${ls.id}')" class="px-3 py-1.5 bg-rose-600 text-white rounded-xl text-xs font-bold">📥 Fee Card PDF</button>
+                <button onclick="downloadStudentFeeLedgerPDF('${ls.id}')" class="px-3 py-1.5 bg-slate-900 text-white rounded-xl text-xs font-bold">Fee Card PDF</button>
               </div>
               <table class="w-full text-left text-xs border border-slate-200">
-                <thead class="bg-slate-100">
-                  <tr>
-                    <th class="p-2">മാസം</th>
-                    <th class="p-2">സ്റ്റാറ്റസ്</th>
-                    <th class="p-2">രസീത് നമ്പർ</th>
-                    <th class="p-2">തീയതി</th>
-                    <th class="p-2">തുക</th>
-                  </tr>
+                <thead class="bg-slate-50">
+                  <tr><th class="p-2">മാസം</th><th class="p-2">സ്റ്റാറ്റസ്</th><th class="p-2">രസീത്</th><th class="p-2">തീയതി</th><th class="p-2">തുക</th></tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                   ${FEE_MONTHS.map(m => {
                     const rec = getMonthRecord(ls, m.key);
                     return `
-                      <tr class="${rec.paid ? 'bg-emerald-50/40' : 'bg-rose-50/30'}">
+                      <tr>
                         <td class="p-2 font-bold">${m.ml}</td>
-                        <td class="p-2 font-bold ${rec.paid ? 'text-emerald-700' : 'text-rose-600'}">${rec.paid ? '✅ Paid' : '❌ Pending'}</td>
-                        <td class="p-2 font-mono font-bold">${rec.paid ? rec.receiptNo : '-'}</td>
+                        <td class="p-2 font-bold ${rec.paid ? 'text-emerald-700' : 'text-rose-600'}">${rec.paid ? 'Paid' : 'Pending'}</td>
+                        <td class="p-2 font-mono">${rec.paid ? rec.receiptNo : '-'}</td>
                         <td class="p-2 font-mono">${rec.paid ? rec.date : '-'}</td>
                         <td class="p-2 font-bold">₹${rec.amount || ls.feeAmount}</td>
                       </tr>
@@ -1695,202 +1555,183 @@
                 </tbody>
               </table>
               <div class="flex justify-end mt-4">
-                <button onclick="ui.ledgerModalStudentId=null; render()" class="px-4 py-2 bg-slate-200 rounded-xl text-xs font-bold">Close</button>
+                <button onclick="ui.ledgerModalStudentId=null; render()" class="px-4 py-2 bg-slate-100 rounded-xl text-xs font-bold">Close</button>
               </div>
             </div>
           </div>
           `;
         })() : ''}
 
-        <!-- LEAVE DIARY MODAL (ADMIN) -->
         ${ui.leaveModalStudentId ? (() => {
           const lvs = state.students.find(x => x.id === ui.leaveModalStudentId);
           if (!lvs) return '';
           return `
-          <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="animate-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl">
-              <h3 class="font-bold text-base mb-1">📝 മദ്റസ ലീവ് ഡയറി — ${lvs.name} (${lvs.cls})</h3>
-              <p class="text-xs text-slate-500 mb-3">ലീവ് എടുത്ത തീയതിയും കാരണവും രേഖപ്പെടുത്തുക:</p>
+          <div class="fixed inset-0 bg-slate-950/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+            <div class="anim-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200">
+              <h3 class="font-bold text-base text-slate-900 mb-1">ലീവ് ഡയറി — ${lvs.name} (${lvs.cls})</h3>
+              <p class="text-xs text-slate-500 mb-3">ലീവ് എടുത്ത തീയതിയും കാരണവും:</p>
               <div class="space-y-2.5 text-xs mb-4">
-                <input id="admin-leave-date" type="date" value="${new Date().toISOString().slice(0,10)}" class="w-full px-3 py-2 border rounded-xl font-bold" />
-                <textarea id="admin-leave-reason" rows="3" placeholder="ലീവ് എടുത്തതിന്റെ കാരണം എഴുതുക (ഉദാ: പനി / കുടുംബ ആവശ്യം)..." class="w-full px-3 py-2 border rounded-xl"></textarea>
-                <button onclick="addLeaveEntry('${lvs.id}', 'Admin')" class="w-full py-2 bg-emerald-800 text-white rounded-xl font-bold">💾 ലീവ് സേവ് ചെയ്യുക</button>
+                <input id="admin-leave-date" type="date" value="${new Date().toISOString().slice(0,10)}" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold" />
+                <textarea id="admin-leave-reason" rows="3" placeholder="കാരണം എഴുതുക..." class="w-full px-3 py-2 border border-slate-300 rounded-xl"></textarea>
+                <button onclick="addLeaveEntry('${lvs.id}', 'Admin')" class="w-full py-2 bg-slate-900 text-white rounded-xl font-bold">Save Leave</button>
               </div>
               <div class="border-t pt-3 max-h-40 overflow-y-auto space-y-1.5 text-xs">
-                ${(lvs.leaves || []).map(l => `
-                  <div class="p-2 bg-orange-50 rounded-lg border border-orange-200">
-                    <b>${l.date}</b> (${l.by}): ${l.reason}
-                  </div>
-                `).join('') || '<p class="text-slate-400">മുൻപ് ലീവുകൾ രേഖപ്പെടുത്തിയിട്ടില്ല.</p>'}
+                ${(lvs.leaves || []).map(l => `<div class="p-2 bg-slate-50 rounded-lg border border-slate-200"><b>${l.date}</b> (${l.by}): ${l.reason}</div>`).join('') || '<p class="text-slate-400">ലീവുകൾ രേഖപ്പെടുത്തിയിട്ടില്ല.</p>'}
               </div>
               <div class="flex justify-end mt-3">
-                <button onclick="ui.leaveModalStudentId=null; render()" class="px-4 py-1.5 bg-slate-200 rounded-xl text-xs font-bold">Close</button>
+                <button onclick="ui.leaveModalStudentId=null; render()" class="px-4 py-1.5 bg-slate-100 rounded-xl text-xs font-bold">Close</button>
               </div>
             </div>
           </div>
           `;
         })() : ''}
 
-        <!-- SUBJECTS ADD / EDIT / DELETE MODAL -->
         ${ui.showSubjectModal ? `
-          <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="animate-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl">
-              <h3 class="font-bold text-base mb-2">📚 പരീക്ഷാ വിഷയങ്ങൾ Add / Edit ചെയ്യുക</h3>
+          <div class="fixed inset-0 bg-slate-950/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+            <div class="anim-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200">
+              <h3 class="font-bold text-base text-slate-900 mb-2">വിഷയങ്ങൾ Add / Edit ചെയ്യുക</h3>
               <div class="flex gap-2 mb-3">
-                <input id="new-subject-input" type="text" placeholder="പുതിയ വിഷയത്തിന്റെ പേര്..." class="flex-1 px-3 py-2 border rounded-xl text-xs font-bold" />
-                <button onclick="addNewSubject()" class="px-3 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold">+ Add</button>
+                <input id="new-subject-input" type="text" placeholder="പുതിയ വിഷയം..." class="flex-1 px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold" />
+                <button onclick="addNewSubject()" class="px-3 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">+ Add</button>
               </div>
               <div class="space-y-2 max-h-60 overflow-y-auto">
                 ${state.subjects.map((sub, idx) => `
                   <div class="flex items-center gap-2">
-                    <input type="text" value="${sub}" onchange="renameSubject(${idx}, this.value)" class="flex-1 px-3 py-1.5 border rounded-lg text-xs font-bold" />
-                    <button onclick="deleteSubject(${idx})" class="px-2.5 py-1.5 bg-rose-100 text-rose-700 rounded-lg text-xs font-bold">✕</button>
+                    <input type="text" value="${sub}" onchange="renameSubject(${idx}, this.value)" class="flex-1 px-3 py-1.5 border border-slate-300 rounded-lg text-xs font-bold" />
+                    <button onclick="deleteSubject(${idx})" class="px-2.5 py-1.5 bg-rose-50 text-rose-700 rounded-lg text-xs font-bold">✕</button>
                   </div>
                 `).join('')}
               </div>
               <div class="flex justify-end mt-4">
-                <button onclick="ui.showSubjectModal=false; render()" class="px-4 py-2 bg-slate-200 rounded-xl text-xs font-bold">Done</button>
+                <button onclick="ui.showSubjectModal=false; render()" class="px-4 py-2 bg-slate-100 rounded-xl text-xs font-bold">Done</button>
               </div>
             </div>
           </div>
         ` : ''}
 
-        <!-- ADD / EDIT USTAD MODAL -->
         ${ui.showUstadModal && ui.editingUstad ? `
-          <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="animate-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl">
-              <h3 class="font-bold text-base mb-3">👳 ക്ലാസ്സ് ഉസ്താദിന്റെ വിവരങ്ങൾ</h3>
+          <div class="fixed inset-0 bg-slate-950/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+            <div class="anim-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200">
+              <h3 class="font-bold text-base text-slate-900 mb-3">ഉസ്താദിന്റെ വിവരങ്ങൾ</h3>
               <div class="space-y-3 text-xs">
-                <input id="ustad-name" type="text" value="${ui.editingUstad.name}" placeholder="ഉസ്താദിന്റെ പേര്" class="w-full px-3 py-2 border rounded-xl font-bold" />
-                <input id="ustad-role" type="text" value="${ui.editingUstad.role}" placeholder="തസ്തിക (ഉദാ: ക്ലാസ്സ് ഉസ്താദ് / സദർ)" class="w-full px-3 py-2 border rounded-xl" />
-                <input id="ustad-classes" type="text" value="${ui.editingUstad.classes}" placeholder="ചുമതലയുള്ള ക്ലാസുകൾ (ഉദാ: Class 1, Class 2)" class="w-full px-3 py-2 border rounded-xl font-bold" />
-                <input id="ustad-phone" type="text" value="${ui.editingUstad.phone}" placeholder="ഫോൺ നമ്പർ" class="w-full px-3 py-2 border rounded-xl font-mono" />
+                <input id="ustad-name" type="text" value="${ui.editingUstad.name}" placeholder="ഉസ്താദിന്റെ പേര്" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold" />
+                <input id="ustad-role" type="text" value="${ui.editingUstad.role}" placeholder="തസ്തിക" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+                <input id="ustad-classes" type="text" value="${ui.editingUstad.classes}" placeholder="ക്ലാസുകൾ (ഉദാ: Class 1, Class 2)" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold" />
+                <input id="ustad-phone" type="text" value="${ui.editingUstad.phone}" placeholder="ഫോൺ നമ്പർ" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono" />
               </div>
               <div class="flex justify-end gap-2 mt-4">
-                <button onclick="ui.showUstadModal=false; render()" class="px-4 py-2 border rounded-xl text-xs font-bold">Cancel</button>
-                <button onclick="saveUstad()" class="px-4 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold">Save Ustad</button>
+                <button onclick="ui.showUstadModal=false; render()" class="px-4 py-2 border border-slate-200 rounded-xl text-xs font-bold">Cancel</button>
+                <button onclick="saveUstad()" class="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">Save</button>
               </div>
             </div>
           </div>
         ` : ''}
 
-        <!-- EDITABLE WHATSAPP MODAL -->
         ${ui.waModalData ? `
-          <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="animate-modal bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl">
-              <h3 class="font-bold text-base mb-1">${ui.waModalData.title}</h3>
-              <p class="text-xs text-slate-500 mb-3">സന്ദേശത്തിൽ ആവശ്യമായ മാറ്റങ്ങൾ വരുത്തിയ ശേഷം Send WhatsApp അമർത്തുക:</p>
+          <div class="fixed inset-0 bg-slate-950/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+            <div class="anim-modal bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-slate-200">
+              <h3 class="font-bold text-base text-slate-900 mb-1">${ui.waModalData.title}</h3>
+              <p class="text-xs text-slate-500 mb-3">സന്ദേശം ആവശ്യമെങ്കിൽ എഡിറ്റ് ചെയ്ത ശേഷം അയക്കുക:</p>
               <div class="space-y-3 text-xs">
-                <div>
-                  <label class="font-bold block mb-1">WhatsApp Number</label>
-                  <input id="wa-edit-phone" type="text" value="${ui.waModalData.phone}" class="w-full px-3 py-2 border rounded-xl font-mono font-bold" />
-                </div>
-                <div>
-                  <label class="font-bold block mb-1">Message Text</label>
-                  <textarea id="wa-edit-text" rows="6" class="w-full px-3 py-2 border rounded-xl leading-relaxed">${ui.waModalData.text}</textarea>
-                </div>
+                <input id="wa-edit-phone" type="text" value="${ui.waModalData.phone}" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono font-bold" />
+                <textarea id="wa-edit-text" rows="6" class="w-full px-3 py-2 border border-slate-300 rounded-xl leading-relaxed">${ui.waModalData.text}</textarea>
               </div>
               <div class="flex justify-end gap-2 mt-4">
-                <button onclick="ui.waModalData=null; render()" class="px-4 py-2 border rounded-xl text-xs font-bold">Cancel</button>
-                <button onclick="sendEditedWhatsAppNow()" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-xl text-xs font-bold">🚀 Send via WhatsApp</button>
+                <button onclick="ui.waModalData=null; render()" class="px-4 py-2 border border-slate-200 rounded-xl text-xs font-bold">Cancel</button>
+                <button onclick="sendEditedWhatsAppNow()" class="px-4 py-2 bg-emerald-700 text-white rounded-xl text-xs font-bold">Send WhatsApp</button>
               </div>
             </div>
           </div>
         ` : ''}
 
-        <!-- DELETE STUDENT CONFIRMATION MODAL -->
         ${ui.deletingStudent ? `
-          <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="animate-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border-2 border-rose-200">
-              <h3 class="font-bold text-base text-rose-700 mb-2">⚠️ വിദ്യാർത്ഥിയെ ഒഴിവാക്കുക</h3>
+          <div class="fixed inset-0 bg-slate-950/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+            <div class="anim-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-rose-200">
+              <h3 class="font-bold text-base text-rose-700 mb-2">വിദ്യാർത്ഥിയെ ഒഴിവാക്കുക</h3>
               <p class="text-xs text-slate-600 mb-4"><b>${ui.deletingStudent.name}</b> (${ui.deletingStudent.cls}) എന്ന വിദ്യാർത്ഥിയെ ഡിലീറ്റ് ചെയ്യണമെന്ന് ഉറപ്പാണോ?</p>
               <div class="flex justify-end gap-2">
-                <button onclick="ui.deletingStudent=null; render()" class="px-4 py-2 border rounded-xl text-xs font-bold">Cancel</button>
+                <button onclick="ui.deletingStudent=null; render()" class="px-4 py-2 border border-slate-200 rounded-xl text-xs font-bold">Cancel</button>
                 <button onclick="confirmDeleteStudent('${ui.deletingStudent.id}')" class="px-4 py-2 bg-rose-600 text-white rounded-xl text-xs font-bold">Delete</button>
               </div>
             </div>
           </div>
         ` : ''}
 
-        <!-- EDIT MADRASA MODAL -->
         ${ui.showEditMadrasa ? `
-          <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="animate-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl">
-              <h3 class="font-bold text-base mb-3">സ്ഥാപനത്തിന്റെ പേര് മാറ്റുക</h3>
+          <div class="fixed inset-0 bg-slate-950/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+            <div class="anim-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200">
+              <h3 class="font-bold text-base text-slate-900 mb-3">സ്ഥാപനത്തിന്റെ പേര് മാറ്റുക</h3>
               <div class="space-y-3 text-xs">
-                <input id="m-name-ml" type="text" value="${state.madrasa.nameMl}" class="w-full px-3 py-2 border rounded-xl" />
-                <input id="m-name-en" type="text" value="${state.madrasa.nameEn}" class="w-full px-3 py-2 border rounded-xl" />
-                <input id="m-reg" type="text" value="${state.madrasa.regNo}" class="w-full px-3 py-2 border rounded-xl" />
-                <input id="m-phone" type="text" value="${state.madrasa.phone}" class="w-full px-3 py-2 border rounded-xl" />
-                <input id="m-addr" type="text" value="${state.madrasa.address}" class="w-full px-3 py-2 border rounded-xl" />
+                <input id="m-name-ml" type="text" value="${state.madrasa.nameMl}" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold" />
+                <input id="m-name-en" type="text" value="${state.madrasa.nameEn}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+                <input id="m-reg" type="text" value="${state.madrasa.regNo}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+                <input id="m-phone" type="text" value="${state.madrasa.phone}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+                <input id="m-addr" type="text" value="${state.madrasa.address}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
               </div>
               <div class="flex justify-end gap-2 mt-4">
-                <button onclick="ui.showEditMadrasa=false; render()" class="px-4 py-2 border rounded-xl text-xs font-bold">Cancel</button>
-                <button onclick="saveMadrasaInfo()" class="px-4 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold">Save</button>
+                <button onclick="ui.showEditMadrasa=false; render()" class="px-4 py-2 border border-slate-200 rounded-xl text-xs font-bold">Cancel</button>
+                <button onclick="saveMadrasaInfo()" class="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">Save</button>
               </div>
             </div>
           </div>
         ` : ''}
 
-        <!-- EDIT / ADD STUDENT MODAL -->
         ${ui.editingStudent ? `
-          <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="animate-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl">
-              <h3 class="font-bold text-base mb-3">വിദ്യാർത്ഥിയുടെ വിവരങ്ങൾ തിരുത്തുക</h3>
+          <div class="fixed inset-0 bg-slate-950/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+            <div class="anim-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200">
+              <h3 class="font-bold text-base text-slate-900 mb-3">വിദ്യാർത്ഥിയുടെ വിവരങ്ങൾ തിരുത്തുക</h3>
               <div class="space-y-3 text-xs">
-                <input id="es-name" type="text" value="${ui.editingStudent.name}" placeholder="കുട്ടിയുടെ പേര്" class="w-full px-3 py-2 border rounded-xl font-bold" />
-                <select id="es-cls" class="w-full px-3 py-2 border rounded-xl font-bold">
+                <input id="es-name" type="text" value="${ui.editingStudent.name}" placeholder="കുട്ടിയുടെ പേര്" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold" />
+                <select id="es-cls" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold">
                   ${CLASSES.map(c => `<option value="${c}" ${ui.editingStudent.cls===c?'selected':''}>${c}</option>`).join('')}
                 </select>
-                <input id="es-parent" type="text" value="${ui.editingStudent.parent}" placeholder="രക്ഷിതാവിന്റെ പേര്" class="w-full px-3 py-2 border rounded-xl" />
-                <input id="es-wa" type="text" value="${ui.editingStudent.whatsapp}" placeholder="WhatsApp നമ്പർ" class="w-full px-3 py-2 border rounded-xl" />
-                <input id="es-fee" type="number" value="${ui.editingStudent.feeAmount}" placeholder="പ്രതിമാസ ഫീസ്" class="w-full px-3 py-2 border rounded-xl" />
+                <input id="es-parent" type="text" value="${ui.editingStudent.parent}" placeholder="രക്ഷിതാവിന്റെ പേര്" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+                <input id="es-wa" type="text" value="${ui.editingStudent.whatsapp}" placeholder="WhatsApp നമ്പർ" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+                <input id="es-fee" type="number" value="${ui.editingStudent.feeAmount}" placeholder="പ്രതിമാസ ഫീസ്" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
               </div>
               <div class="flex justify-end gap-2 mt-4">
-                <button onclick="ui.editingStudent=null; render()" class="px-4 py-2 border rounded-xl text-xs font-bold">Cancel</button>
-                <button onclick="saveEditedStudent()" class="px-4 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold">Save</button>
+                <button onclick="ui.editingStudent=null; render()" class="px-4 py-2 border border-slate-200 rounded-xl text-xs font-bold">Cancel</button>
+                <button onclick="saveEditedStudent()" class="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">Save</button>
               </div>
             </div>
           </div>
         ` : ''}
 
         ${ui.showAddStudent ? `
-          <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="animate-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl">
-              <h3 class="font-bold text-base mb-3">+ പുതിയ വിദ്യാർത്ഥിയെ ചേർക്കുക</h3>
+          <div class="fixed inset-0 bg-slate-950/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+            <div class="anim-modal bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200">
+              <h3 class="font-bold text-base text-slate-900 mb-3">+ പുതിയ വിദ്യാർത്ഥിയെ ചേർക്കുക</h3>
               <div class="space-y-3 text-xs">
-                <input id="ns-name" type="text" placeholder="കുട്ടിയുടെ പേര്" class="w-full px-3 py-2 border rounded-xl font-bold" />
-                <select id="ns-cls" class="w-full px-3 py-2 border rounded-xl font-bold">
+                <input id="ns-name" type="text" placeholder="കുട്ടിയുടെ പേര്" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold" />
+                <select id="ns-cls" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold">
                   ${CLASSES.map(c => `<option value="${c}">${c}</option>`).join('')}
                 </select>
-                <input id="ns-parent" type="text" placeholder="രക്ഷിതാവിന്റെ പേര്" class="w-full px-3 py-2 border rounded-xl" />
-                <input id="ns-wa" type="text" placeholder="WhatsApp നമ്പർ (10 അക്കം)" class="w-full px-3 py-2 border rounded-xl" />
-                <input id="ns-fee" type="number" value="300" placeholder="പ്രതിമാസ ഫീസ്" class="w-full px-3 py-2 border rounded-xl" />
+                <input id="ns-parent" type="text" placeholder="രക്ഷിതാവിന്റെ പേര്" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+                <input id="ns-wa" type="text" placeholder="WhatsApp നമ്പർ" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+                <input id="ns-fee" type="number" value="300" placeholder="പ്രതിമാസ ഫീസ്" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
               </div>
               <div class="flex justify-end gap-2 mt-4">
-                <button onclick="ui.showAddStudent=false; render()" class="px-4 py-2 border rounded-xl text-xs font-bold">Cancel</button>
-                <button onclick="addNewStudent()" class="px-4 py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold">Add Student</button>
+                <button onclick="ui.showAddStudent=false; render()" class="px-4 py-2 border border-slate-200 rounded-xl text-xs font-bold">Cancel</button>
+                <button onclick="addNewStudent()" class="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">Add Student</button>
               </div>
             </div>
           </div>
         ` : ''}
 
-        <!-- SHARE PORTAL LINKS MODAL -->
         ${ui.showShareModal ? `
-          <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div class="animate-modal bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl">
-              <h3 class="font-bold text-base mb-1">🔗 രക്ഷിതാക്കൾക്ക് ഷെയർ ചെയ്യാനുള്ള ലിങ്കുകൾ</h3>
-              <p class="text-xs text-slate-500 mb-4">രക്ഷിതാക്കൾക്ക് <b>കുട്ടിയുടെ പേരും ക്ലാസും</b> നൽകി പോർട്ടൽ തുറക്കാൻ സാധിക്കും.</p>
-              <div class="p-3 bg-slate-50 rounded-xl border mb-3">
-                <p class="text-xs font-bold mb-1">പൊതുവായ പേരന്റ് പോർട്ടൽ ലിങ്ക്</p>
-                <input readonly value="${getPortalShareUrl()}" class="w-full px-2.5 py-1.5 bg-white border rounded text-[11px] font-mono mb-2" />
+          <div class="fixed inset-0 bg-slate-950/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+            <div class="anim-modal bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-slate-200">
+              <h3 class="font-bold text-base text-slate-900 mb-1">രക്ഷിതാക്കൾക്ക് ഷെയർ ചെയ്യാനുള്ള ലിങ്ക്</h3>
+              <p class="text-xs text-slate-500 mb-4">കുട്ടിയുടെ പേരും ക്ലാസും നൽകി രക്ഷിതാക്കൾക്ക് പോർട്ടൽ തുറക്കാൻ സാധിക്കും.</p>
+              <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 mb-3">
+                <input readonly value="${getPortalShareUrl()}" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px] font-mono mb-2" />
                 <div class="flex gap-2">
-                  <button onclick="copyText('${getPortalShareUrl()}')" class="px-3 py-1.5 bg-slate-800 text-white rounded-lg text-xs font-bold">📋 Copy</button>
-                  <button onclick="sharePortalWhatsApp()" class="px-3 py-1.5 bg-green-600 text-white rounded-lg text-xs font-bold">📲 Share WhatsApp</button>
+                  <button onclick="copyText('${getPortalShareUrl()}')" class="px-3 py-1.5 bg-slate-900 text-white rounded-lg text-xs font-bold">Copy Link</button>
+                  <button onclick="sharePortalWhatsApp()" class="px-3 py-1.5 bg-emerald-700 text-white rounded-lg text-xs font-bold">Share WhatsApp</button>
                 </div>
               </div>
               <div class="flex justify-end">
-                <button onclick="ui.showShareModal=false; render()" class="px-4 py-2 bg-slate-200 rounded-xl text-xs font-bold">Close</button>
+                <button onclick="ui.showShareModal=false; render()" class="px-4 py-2 bg-slate-100 rounded-xl text-xs font-bold">Close</button>
               </div>
             </div>
           </div>
@@ -1898,94 +1739,77 @@
       `;
     }
 
-    // PARENT PORTAL: Login by Student Name + Class | Kids Pattern (1-4) vs Professional Pattern (5-+2) | Parent Leave Reason Only
     function renderParentPortal() {
       const qName = ui.parentSearchName.trim().toLowerCase();
       const found = state.students.find(s =>
-        s.cls === ui.parentSearchCls && (s.name.trim().toLowerCase() === qName || s.name.toLowerCase().includes(qName))
+        s.cls === ui.parentSearchCls && s.name && (s.name.trim().toLowerCase() === qName || s.name.toLowerCase().includes(qName))
       );
 
       const kidsMode = found ? isKidsClass(found.cls) : isKidsClass(ui.parentSearchCls);
       const pubExam = found ? isPublicExamClass(found.cls) : false;
 
       let totalMarks = 0;
-      if (found) {
-        state.subjects.forEach(sub => totalMarks += (Number(found.marks[sub]) || 0));
-      }
-
-      const headerStyle = kidsMode
-        ? 'bg-gradient-to-r from-amber-500 via-orange-500 to-pink-500 text-white'
-        : 'bg-emerald-950 text-white';
+      if (found) state.subjects.forEach(sub => totalMarks += (Number(found.marks[sub]) || 0));
 
       return `
-        ${ui.toast ? `<div class="fixed top-4 right-4 z-50 bg-emerald-800 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-semibold">${ui.toast}</div>` : ''}
-        <header class="${headerStyle} py-4 px-4 shadow-md">
+        ${ui.toast ? `<div class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl text-xs font-semibold">${ui.toast}</div>` : ''}
+        <header class="${kidsMode ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white' : 'bg-slate-900 text-white'} py-4 px-4 shadow-sm">
           <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h1 class="font-extrabold text-base md:text-lg">${kidsMode ? '🌟 ' : '🕌 '}${state.madrasa.nameMl}</h1>
-              <p class="text-xs opacity-90">${kidsMode ? 'Kids Learning & Fun Portal (Class 1 – 4)' : 'Academic & Parent Self-Service Portal (Class 5 – +2)'}</p>
+              <h1 class="font-extrabold text-base md:text-lg tracking-tight">${state.madrasa.nameMl}</h1>
+              <p class="text-xs opacity-85">${kidsMode ? 'Kids Learning Portal (Class 1 – 4)' : 'Student & Parent Portal (Class 5 – +2)'}</p>
             </div>
-            ${!ui.standaloneParent ? `<button onclick="ui.isParentPortal=false; render()" class="px-3 py-1.5 bg-white text-slate-900 rounded-lg text-xs font-bold">← Admin</button>` : ''}
+            ${!ui.standaloneParent ? `<button onclick="ui.isParentPortal=false; render()" class="px-3 py-1.5 bg-white text-slate-900 rounded-xl text-xs font-bold">← Admin</button>` : ''}
           </div>
         </header>
 
-        <main class="max-w-3xl mx-auto px-4 py-6 animate-fade-up">
-          <!-- Login by Student Name + Class -->
-          <div class="bg-white p-4 rounded-2xl border ${kidsMode ? 'border-amber-300 shadow-amber-100' : 'border-slate-200'} shadow-sm mb-5">
-            <h2 class="font-bold text-sm text-slate-800 mb-3">${kidsMode ? '🎈 കുട്ടിയുടെ ക്ലാസും പേരും തിരഞ്ഞെടുക്കുക' : 'കുട്ടിയുടെ ക്ലാസും പേരും രേഖപ്പെടുത്തുക'}</h2>
+        <main class="max-w-3xl mx-auto px-4 py-6 anim-up">
+          <div class="minimal-card p-4 mb-5">
+            <h2 class="font-bold text-sm text-slate-800 mb-3">കുട്ടിയുടെ ക്ലാസും പേരും നൽകുക</h2>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <select onchange="ui.parentSearchCls=this.value; render()" class="px-3 py-2.5 border border-slate-300 rounded-xl text-xs font-bold">
-                ${CLASSES.map(c => `<option value="${c}" ${ui.parentSearchCls===c?'selected':''}>${c} ${isPublicExamClass(c) ? '(പൊതുപരീക്ഷ)' : ''}</option>`).join('')}
+              <select onchange="ui.parentSearchCls=this.value; render()" class="px-3 py-2.5 border border-slate-200 rounded-xl text-xs font-bold">
+                ${CLASSES.map(c => `<option value="${c}" ${ui.parentSearchCls===c?'selected':''}>${c}</option>`).join('')}
               </select>
-              <input list="portal-student-names" type="text" value="${ui.parentSearchName}" oninput="ui.parentSearchName=this.value; render()" placeholder="കുട്ടിയുടെ പേര് എഴുതുക..." class="px-3 py-2.5 border border-slate-300 rounded-xl text-xs font-bold" />
+              <input list="portal-student-names" type="text" value="${ui.parentSearchName}" oninput="ui.parentSearchName=this.value; render()" placeholder="കുട്ടിയുടെ പേര്..." class="px-3 py-2.5 border border-slate-200 rounded-xl text-xs font-bold" />
               <datalist id="portal-student-names">
                 ${state.students.filter(s => s.cls === ui.parentSearchCls).map(s => `<option value="${s.name}"></option>`).join('')}
               </datalist>
-              <button onclick="render()" class="px-4 py-2.5 ${kidsMode ? 'bg-orange-500 hover:bg-orange-600' : 'bg-emerald-800 hover:bg-emerald-900'} text-white rounded-xl text-xs font-bold">🔍 തുറക്കുക (Open)</button>
+              <button onclick="render()" class="btn-press px-4 py-2.5 ${kidsMode ? 'bg-orange-500' : 'bg-slate-900'} text-white rounded-xl text-xs font-bold">Open</button>
             </div>
           </div>
 
           ${!found ? `
-            <div class="bg-amber-50 border border-amber-200 text-amber-900 p-4 rounded-2xl text-xs text-center font-semibold">
-              നൽകിയ ക്ലാസിൽ ഈ പേരുള്ള വിദ്യാർത്ഥിയെ കണ്ടെത്തിയില്ല. ദയവായി ശരിയായ ക്ലാസും കുട്ടിയുടെ പേരും നൽകുക.
+            <div class="minimal-card p-6 text-center text-xs text-slate-500 font-semibold">
+              നൽകിയ ക്ലാസിൽ ഈ പേരുള്ള വിദ്യാർത്ഥിയെ കണ്ടെത്തിയില്ല. ശരിയായ ക്ലാസും പേരും തിരഞ്ഞെടുക്കുക.
             </div>
           ` : `
-            <!-- Public Exam Special Banner for Class 6, 8, 10, +2 -->
             ${pubExam ? `
-              <div class="mb-4 p-3.5 rounded-2xl bg-indigo-900 text-white flex items-center justify-between">
+              <div class="mb-4 p-3.5 rounded-2xl bg-indigo-950 text-white flex items-center justify-between">
                 <div>
-                  <span class="px-2.5 py-0.5 bg-amber-400 text-indigo-950 rounded-full text-[11px] font-extrabold">🏛️ PUBLIC EXAM BOARD CLASS</span>
-                  <p class="font-bold text-sm mt-1">${found.name} — ${found.cls} പൊതുപരീക്ഷാ വിഭാഗം</p>
+                  <span class="px-2.5 py-0.5 bg-amber-400 text-slate-950 rounded-full text-[10px] font-extrabold">PUBLIC EXAM BOARD</span>
+                  <p class="font-bold text-sm mt-1">${found.name} — ${found.cls}</p>
                 </div>
-                <span class="text-2xl">🎓</span>
               </div>
             ` : ''}
 
-            <!-- Parent Portal Sub-Tabs: Result & Fees | Salah | Parent Leave Reason -->
             <div class="grid grid-cols-3 gap-2 mb-4">
-              <button onclick="ui.parentSubTab='result'; render()" class="py-2.5 rounded-xl text-xs font-bold ${ui.parentSubTab==='result' ? (kidsMode ? 'bg-orange-500 text-white' : 'bg-emerald-800 text-white') : 'bg-white border border-slate-200'}">
-                ${kidsMode ? '🌟 റിസൾട്ട് & ഫീസ്' : '📄 Result & Fees'}
-              </button>
-              <button onclick="ui.parentSubTab='salah'; render()" class="py-2.5 rounded-xl text-xs font-bold ${ui.parentSubTab==='salah' ? (kidsMode ? 'bg-pink-500 text-white' : 'bg-emerald-800 text-white') : 'bg-white border border-slate-200'}">
-                ${kidsMode ? '🕌 എന്റെ നിസ്കാരം' : '🕌 Salah Chart'}
-              </button>
-              <button onclick="ui.parentSubTab='leave'; render()" class="py-2.5 rounded-xl text-xs font-bold ${ui.parentSubTab==='leave' ? (kidsMode ? 'bg-amber-500 text-slate-950' : 'bg-emerald-800 text-white') : 'bg-white border border-slate-200'}">
-                📝 ലീവ് കാരണം (Leave)
-              </button>
+              <button onclick="ui.parentSubTab='result'; render()" class="py-2.5 rounded-xl text-xs font-bold transition ${ui.parentSubTab==='result' ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-700'}">റിസൾട്ട് & ഫീസ്</button>
+              <button onclick="ui.parentSubTab='salah'; render()" class="py-2.5 rounded-xl text-xs font-bold transition ${ui.parentSubTab==='salah' ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-700'}">നിസ്കാര ചാർട്ട്</button>
+              <button onclick="ui.parentSubTab='leave'; render()" class="py-2.5 rounded-xl text-xs font-bold transition ${ui.parentSubTab==='leave' ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-700'}">ലീവ് കാരണം</button>
             </div>
 
             ${ui.parentSubTab === 'result' ? `
-              <div class="bg-white rounded-2xl border ${kidsMode ? 'border-amber-300' : 'border-slate-200'} p-5 shadow-sm">
+              <div class="minimal-card p-5">
                 <div class="flex flex-wrap justify-end gap-2 mb-3">
-                  <button onclick="downloadStudentFeeLedgerPDF('${found.id}')" class="px-3 py-2 bg-emerald-700 text-white rounded-xl text-xs font-bold">📥 Fee History PDF</button>
-                  <button onclick="downloadReportPDF('${found.id}')" class="px-4 py-2 bg-rose-600 text-white rounded-xl text-xs font-bold">📥 Progress Card PDF</button>
+                  <button onclick="downloadStudentFeeLedgerPDF('${found.id}')" class="px-3 py-2 bg-emerald-700 text-white rounded-xl text-xs font-bold">Fee History PDF</button>
+                  <button onclick="downloadReportPDF('${found.id}')" class="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold">Progress Card PDF</button>
                 </div>
-                <div id="pdf-report-card" class="p-5 border-2 ${kidsMode ? 'border-orange-400 bg-amber-50/20' : 'border-emerald-800 bg-white'} rounded-xl">
-                  <div class="text-center border-b-2 border-emerald-800 pb-3 mb-4">
-                    <h2 class="text-lg font-extrabold text-emerald-950">${state.madrasa.nameMl}</h2>
+                <div id="pdf-report-card" class="p-5 border border-slate-200 rounded-xl bg-white">
+                  <div class="text-center border-b border-slate-200 pb-3 mb-4">
+                    <h2 class="text-lg font-extrabold text-slate-900">${state.madrasa.nameMl}</h2>
                     <p class="text-xs text-slate-500">${state.madrasa.address}</p>
-                    <span class="inline-block mt-2 px-3 py-0.5 ${kidsMode ? 'bg-orange-500' : 'bg-emerald-900'} text-white text-xs font-bold rounded-full">
-                      ${kidsMode ? '⭐ KIDS STAR REPORT CARD ⭐' : pubExam ? '🏛️ PUBLIC EXAM PROGRESS REPORT' : 'PROGRESS REPORT CARD'}
+                    <span class="inline-block mt-2 px-3 py-0.5 bg-slate-900 text-white text-xs font-bold rounded-full">
+                      ${kidsMode ? 'KIDS PROGRESS REPORT' : 'PROGRESS REPORT CARD'}
                     </span>
                   </div>
                   <div class="grid grid-cols-2 gap-2 text-xs mb-4 bg-slate-50 p-3 rounded-lg">
@@ -1994,37 +1818,27 @@
                     <div><b>രക്ഷിതാവ്:</b> ${found.parent}</div>
                     <div><b>ആകെ മാർക്ക്:</b> ${totalMarks} / ${state.subjects.length * 100}</div>
                   </div>
-                  <table class="w-full text-left text-xs border-collapse border border-slate-300">
-                    <thead class="${kidsMode ? 'bg-amber-100' : 'bg-emerald-50'}">
-                      <tr>
-                        <th class="border border-slate-300 p-2">വിഷയം (Subject)</th>
-                        <th class="border border-slate-300 p-2 text-center">മാർക്ക്</th>
-                        <th class="border border-slate-300 p-2 text-center">ഗ്രേഡ്</th>
-                      </tr>
+                  <table class="w-full text-left text-xs border-collapse border border-slate-200">
+                    <thead class="bg-slate-50">
+                      <tr><th class="border border-slate-200 p-2">വിഷയം</th><th class="border border-slate-200 p-2 text-center">മാർക്ക്</th><th class="border border-slate-200 p-2 text-center">ഗ്രേഡ്</th></tr>
                     </thead>
                     <tbody>
                       ${state.subjects.map(sub => {
                         const m = found.marks[sub] ?? 0;
                         const gr = getSubjectGrade(m);
-                        return `
-                          <tr>
-                            <td class="border border-slate-300 p-2 font-bold">${sub}</td>
-                            <td class="border border-slate-300 p-2 text-center font-bold">${m}</td>
-                            <td class="border border-slate-300 p-2 text-center font-extrabold text-emerald-900">${gr.grade} ${kidsMode && gr.grade.startsWith('A') ? '🌟' : ''}</td>
-                          </tr>
-                        `;
+                        return `<tr><td class="border border-slate-200 p-2 font-bold">${sub}</td><td class="border border-slate-200 p-2 text-center font-bold">${m}</td><td class="border border-slate-200 p-2 text-center font-extrabold text-emerald-800">${gr.grade}</td></tr>`;
                       }).join('')}
                     </tbody>
                   </table>
                 </div>
               </div>
             ` : ui.parentSubTab === 'salah' ? `
-              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <div class="minimal-card p-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <h3 class="font-bold text-base">${kidsMode ? '🌈 ഇന്നത്തെ 5 നിസ്കാരങ്ങൾ ടിക്ക് ചെയ്യാം!' : '🕌 ഇന്നത്തെ 5 നേരത്തെ നിസ്കാരങ്ങൾ രേഖപ്പെടുത്തുക'}</h3>
+                  <h3 class="font-bold text-base text-slate-900">ഇന്നത്തെ 5 നേരത്തെ നിസ്കാരങ്ങൾ</h3>
                   <div class="flex gap-1.5">
-                    <button onclick="downloadDailySalahPDF('${found.id}')" class="px-2.5 py-1.5 bg-sky-700 text-white rounded-lg text-xs font-bold">📄 1-Day PDF</button>
-                    <button onclick="downloadMonthlySalahPDF('${found.id}')" class="px-2.5 py-1.5 bg-rose-600 text-white rounded-lg text-xs font-bold">📅 1-Month PDF</button>
+                    <button onclick="downloadDailySalahPDF('${found.id}')" class="px-2.5 py-1.5 bg-slate-800 text-white rounded-lg text-xs font-bold">1-Day PDF</button>
+                    <button onclick="downloadMonthlySalahPDF('${found.id}')" class="px-2.5 py-1.5 bg-emerald-700 text-white rounded-lg text-xs font-bold">1-Month PDF</button>
                   </div>
                 </div>
                 <div class="space-y-3">
@@ -2035,33 +1849,27 @@
                     ['maghrib', 'മഗ്‌രിബ് (Maghrib)'],
                     ['isha', 'ഇശാ (Isha)']
                   ].map(([key, label]) => `
-                    <div class="p-3 rounded-xl border ${kidsMode ? 'border-amber-200 bg-amber-50/40' : 'border-slate-200 bg-slate-50'}">
+                    <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60">
                       <p class="font-bold text-sm mb-2">${label}</p>
                       <div class="grid grid-cols-3 gap-2 text-xs font-bold">
-                        <button onclick="setSalah('${found.id}', '${key}', 'jamaah')" class="py-2 rounded-lg border ${found.salah[key]==='jamaah' ? 'bg-emerald-700 text-white' : 'bg-white'}">🕌 ജമാഅത്തായി</button>
-                        <button onclick="setSalah('${found.id}', '${key}', 'alone')" class="py-2 rounded-lg border ${found.salah[key]==='alone' ? 'bg-sky-600 text-white' : 'bg-white'}">🤲 ഒറ്റയ്ക്ക്</button>
-                        <button onclick="setSalah('${found.id}', '${key}', 'qaza')" class="py-2 rounded-lg border ${found.salah[key]==='qaza' ? 'bg-amber-600 text-white' : 'bg-white'}">⏳ ഖളാ ആയി</button>
+                        <button onclick="setSalah('${found.id}', '${key}', 'jamaah')" class="py-2 rounded-lg border ${found.salah[key]==='jamaah' ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white border-slate-200'}">ജമാഅത്തായി</button>
+                        <button onclick="setSalah('${found.id}', '${key}', 'alone')" class="py-2 rounded-lg border ${found.salah[key]==='alone' ? 'bg-slate-800 text-white border-slate-800' : 'bg-white border-slate-200'}">ഒറ്റയ്ക്ക്</button>
+                        <button onclick="setSalah('${found.id}', '${key}', 'qaza')" class="py-2 rounded-lg border ${found.salah[key]==='qaza' ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-white border-slate-200'}">ഖളാ ആയി</button>
                       </div>
                     </div>
                   `).join('')}
                 </div>
               </div>
             ` : `
-              <!-- PARENT LEAVE REASON ONLY FORM -->
-              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                <h3 class="font-bold text-base text-slate-800 mb-1">📝 ലീവ് എടുത്തതിന്റെ കാരണം രേഖപ്പെടുത്തുക</h3>
-                <p class="text-xs text-slate-500 mb-3">രക്ഷിതാക്കൾക്ക് കുട്ടി ലീവ് എടുത്തതിന്റെ <b>കാരണം മാത്രം</b> താഴെ രേഖപ്പെടുത്തി സമർപ്പിക്കാം:</p>
+              <div class="minimal-card p-5">
+                <h3 class="font-bold text-base text-slate-900 mb-1">ലീവ് എടുത്തതിന്റെ കാരണം രേഖപ്പെടുത്തുക</h3>
+                <p class="text-xs text-slate-500 mb-3">രക്ഷിതാക്കൾക്ക് ലീവ് എടുത്തതിന്റെ കാരണം മാത്രം താഴെ എഴുതി സമർപ്പിക്കാം:</p>
                 <div class="space-y-3 text-xs">
-                  <textarea id="parent-leave-reason" rows="3" placeholder="ലീവ് എടുത്തതിന്റെ കാരണം ഇവിടെ എഴുതുക (ഉദാ: പനി കാരണം ഇന്ന് വരാൻ സാധിച്ചില്ല)..." class="w-full p-3 border border-slate-300 rounded-xl font-medium"></textarea>
-                  <button onclick="submitParentLeaveReason('${found.id}')" class="px-5 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white rounded-xl font-bold">✅ കാരണം രേഖപ്പെടുത്തുക (Submit Reason)</button>
+                  <textarea id="parent-leave-reason" rows="3" placeholder="കാരണം ഇവിടെ എഴുതുക..." class="w-full p-3 border border-slate-300 rounded-xl"></textarea>
+                  <button onclick="submitParentLeaveReason('${found.id}')" class="btn-press px-5 py-2.5 bg-slate-900 text-white rounded-xl font-bold">Submit Reason</button>
                 </div>
                 <div class="mt-4 border-t pt-3 space-y-2 text-xs">
-                  <p class="font-bold text-slate-700">രേഖപ്പെടുത്തിയ ലീവ് കാരണങ്ങൾ:</p>
-                  ${(found.leaves || []).map(l => `
-                    <div class="p-2.5 rounded-xl bg-orange-50 border border-orange-200">
-                      <span class="font-bold text-orange-950">${l.date}:</span> ${l.reason}
-                    </div>
-                  `).join('') || '<p class="text-slate-400">ഇതുവരെ ലീവ് കാരണങ്ങൾ രേഖപ്പെടുത്തിയിട്ടില്ല.</p>'}
+                  ${(found.leaves || []).map(l => `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>${l.date}:</b> ${l.reason}</div>`).join('') || '<p class="text-slate-400">ലീവുകൾ രേഖപ്പെടുത്തിയിട്ടില്ല.</p>'}
                 </div>
               </div>
             `}
@@ -2075,32 +1883,16 @@
       const s = state.students.find(x => x.id === studentId);
       if (!s) return;
       ui.advancePayStudentId = studentId;
-      // Pre-select unpaid months up to current month (e.g. Nov + Dec) so user can record easily
       const ledger = ensureFeeLedger(s);
       const unpaid = FEE_MONTHS.slice(0, DUE_UP_TO_INDEX + 1).filter(m => !ledger[m.key] || !ledger[m.key].paid).map(m => m.key);
       ui.advanceSelectedMonths = unpaid.length ? unpaid : [ui.selectedFeeMonth];
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
     }
 
     function toggleAdvanceMonth(mKey) {
-      if (ui.advanceSelectedMonths.includes(mKey)) {
-        ui.advanceSelectedMonths = ui.advanceSelectedMonths.filter(x => x !== mKey);
-      } else {
-        ui.advanceSelectedMonths.push(mKey);
-      }
+      if (ui.advanceSelectedMonths.includes(mKey)) ui.advanceSelectedMonths = ui.advanceSelectedMonths.filter(x => x !== mKey);
+      else ui.advanceSelectedMonths.push(mKey);
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
     }
 
     function saveAdvancePayment(studentId) {
@@ -2109,25 +1901,13 @@
       const ledger = ensureFeeLedger(s);
       const rcp = document.getElementById('adv-rcp').value.trim() || ('RCP-' + Math.floor(100 + Math.random()*900));
       const pDate = document.getElementById('adv-date').value || new Date().toISOString().slice(0,10);
-
       ui.advanceSelectedMonths.forEach(mKey => {
-        ledger[mKey] = {
-          paid: true,
-          date: pDate,
-          receiptNo: rcp,
-          amount: Number(s.feeAmount) || 300
-        };
+        ledger[mKey] = { paid: true, date: pDate, receiptNo: rcp, amount: Number(s.feeAmount) || 300 };
       });
       saveState();
       ui.advancePayStudentId = null;
-      showToast('✅ ഫീസ് & Advance മാസങ്ങൾ സ്ഥിരമായി സേവ് ചെയ്തു!');
+      showToast('ഫീസ് വിവരങ്ങൾ സേവ് ചെയ്തു');
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
     }
 
     function toggleAttendance(id) {
@@ -2136,33 +1916,14 @@
         s.attendance = s.attendance === 'Present' ? 'Absent' : 'Present';
         if (s.attendance === 'Present') s.presentDays = (Number(s.presentDays) || 0) + 1;
         saveState();
-        if (state.autoAttendanceNotify) {
-          sendAttendanceNotification(id);
-        } else {
-          render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
-        }
+        if (state.autoAttendanceNotify) sendAttendanceNotification(id);
+        else render();
       }
     }
 
     function updatePresentDays(id, val) {
       const s = state.students.find(x => x.id === id);
-      if (s) {
-        s.presentDays = Math.max(0, Number(val) || 0);
-        saveState();
-        render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
-      }
+      if (s) { s.presentDays = Math.max(0, Number(val) || 0); saveState(); render(); }
     }
 
     function addLeaveEntry(studentId, byWho) {
@@ -2173,14 +1934,8 @@
       if (!s.leaves) s.leaves = [];
       s.leaves.push({ id: 'lv' + Date.now(), date: d, reason: r, by: byWho });
       saveState();
-      showToast('✅ ലീവ് ഡയറിയിൽ രേഖപ്പെടുത്തി!');
+      showToast('ലീവ് രേഖപ്പെടുത്തി');
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
     }
 
     function submitParentLeaveReason(studentId) {
@@ -2190,14 +1945,8 @@
       if (!s.leaves) s.leaves = [];
       s.leaves.push({ id: 'lv' + Date.now(), date: new Date().toISOString().slice(0,10), reason: r, by: 'Parent' });
       saveState();
-      showToast('✅ ലീവ് കാരണം വിജയകരമായി രേഖപ്പെടുത്തി!');
+      showToast('കാരണം രേഖപ്പെടുത്തി');
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
     }
 
     function addNewSubject() {
@@ -2206,14 +1955,8 @@
       state.subjects.push(val);
       state.students.forEach(s => { s.marks[val] = 0; });
       saveState();
-      showToast('✅ പുതിയ വിഷയം ചേർത്തു!');
+      showToast('പുതിയ വിഷയം ചേർത്തു');
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
     }
 
     function renameSubject(idx, newName) {
@@ -2226,14 +1969,8 @@
         if (oldName !== clean) delete s.marks[oldName];
       });
       saveState();
-      showToast('✅ വിഷയത്തിന്റെ പേര് മാറ്റി!');
+      showToast('വിഷയം അപ്ഡേറ്റ് ചെയ്തു');
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
     }
 
     function deleteSubject(idx) {
@@ -2242,27 +1979,11 @@
       state.students.forEach(s => { delete s.marks[oldName]; });
       saveState();
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
     }
 
     function updateMark(id, sub, val) {
       const s = state.students.find(x => x.id === id);
-      if (s) {
-        s.marks[sub] = Math.max(0, Math.min(100, Number(val) || 0));
-        saveState();
-        render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
-      }
+      if (s) { s.marks[sub] = Math.max(0, Math.min(100, Number(val) || 0)); saveState(); render(); }
     }
 
     function setSalah(id, prayer, status) {
@@ -2275,14 +1996,8 @@
         if (idx !== -1) s.salahHistory[idx][prayer] = status;
         else s.salahHistory.push({ date: today, ...s.salah });
         saveState();
-        showToast('✅ നിസ്കാര വിവരം സേവ് ചെയ്തു!');
+        showToast('നിസ്കാര വിവരം സേവ് ചെയ്തു');
         render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
       }
     }
 
@@ -2291,38 +2006,19 @@
       if (idx === -1) return;
       const s = state.students[idx];
       if (s.cls === '+2') {
-        state.alumni.push({
-          id: 'al' + Date.now(),
-          admNo: s.admNo || '',
-          name: s.name,
-          batchYear: '2026–2027',
-          phone: s.whatsapp,
-          parent: s.parent
-        });
+        state.alumni.push({ id: 'al' + Date.now(), admNo: s.admNo || '', name: s.name, batchYear: '2026–2027', phone: s.whatsapp, parent: s.parent });
         state.students.splice(idx, 1);
         saveState();
-        showToast(`🎓 ${s.name} Alumni വിഭാഗത്തിലേക്ക് മാറ്റി!`);
+        showToast(`${s.name} Alumni വിഭാഗത്തിലേക്ക് മാറ്റി`);
         render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
         return;
       }
       const cIdx = CLASSES.indexOf(s.cls);
       if (cIdx >= 0 && cIdx < CLASSES.length - 1) {
         s.cls = CLASSES[cIdx + 1];
         saveState();
-        showToast(`⬆️ ${s.name} -> ${s.cls} ക്ലാസ്സിലേക്ക് പ്രൊമോട്ട് ചെയ്തു!`);
+        showToast(`${s.name} → ${s.cls}`);
         render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
       }
     }
 
@@ -2330,52 +2026,23 @@
       const remaining = [];
       let promotedCount = 0, alumniCount = 0;
       state.students.forEach(s => {
-        if (!isStudentPassed(s)) {
-          remaining.push(s);
-          return;
-        }
+        if (!isStudentPassed(s)) { remaining.push(s); return; }
         if (s.cls === '+2') {
-          state.alumni.push({
-            id: 'al' + Date.now() + Math.random(),
-            admNo: s.admNo || '',
-            name: s.name,
-            batchYear: '2026–2027',
-            phone: s.whatsapp,
-            parent: s.parent
-          });
+          state.alumni.push({ id: 'al' + Date.now() + Math.random(), admNo: s.admNo || '', name: s.name, batchYear: '2026–2027', phone: s.whatsapp, parent: s.parent });
           alumniCount++;
         } else {
           const cIdx = CLASSES.indexOf(s.cls);
-          if (cIdx >= 0 && cIdx < CLASSES.length - 1) {
-            s.cls = CLASSES[cIdx + 1];
-            promotedCount++;
-          }
+          if (cIdx >= 0 && cIdx < CLASSES.length - 1) { s.cls = CLASSES[cIdx + 1]; promotedCount++; }
           remaining.push(s);
         }
       });
       state.students = remaining;
       saveState();
-      showToast(`🚀 ${promotedCount} പേർക്ക് ക്ലാസ്സ് കയറ്റവും ${alumniCount} പേരെ Alumni-യിലേക്കും മാറ്റി!`);
+      showToast(`${promotedCount} പേർക്ക് ക്ലാസ്സ് കയറ്റവും ${alumniCount} പേരെ Alumni-യിലേക്കും മാറ്റി`);
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
     }
 
-    function deleteAlumni(id) {
-      state.alumni = state.alumni.filter(x => x.id !== id);
-      saveState();
-      render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
-    }
+    function deleteAlumni(id) { state.alumni = state.alumni.filter(x => x.id !== id); saveState(); render(); }
 
     function saveUstad() {
       const u = ui.editingUstad;
@@ -2393,27 +2060,11 @@
       }
       saveState();
       ui.showUstadModal = false;
-      showToast('✅ ഉസ്താദിന്റെ വിവരങ്ങൾ സേവ് ചെയ്തു!');
+      showToast('ഉസ്താദിന്റെ വിവരങ്ങൾ സേവ് ചെയ്തു');
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
     }
 
-    function deleteUstad(id) {
-      state.ustads = state.ustads.filter(x => x.id !== id);
-      saveState();
-      render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
-    }
+    function deleteUstad(id) { state.ustads = state.ustads.filter(x => x.id !== id); saveState(); render(); }
 
     function saveNotificationTemplates() {
       state.templates.feeReminder = document.getElementById('tpl-fee').value;
@@ -2421,14 +2072,8 @@
       state.templates.attendancePresent = document.getElementById('tpl-present').value;
       state.templates.leaveNotice = document.getElementById('tpl-leave').value;
       saveState();
-      showToast('💾 എല്ലാ Notification Templates-ഉം സ്ഥിരമായി സേവ് ചെയ്തു!');
+      showToast('Templates സേവ് ചെയ്തു');
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
     }
 
     function saveMadrasaInfo() {
@@ -2439,34 +2084,22 @@
       state.madrasa.address = document.getElementById('m-addr').value;
       saveState();
       ui.showEditMadrasa = false;
-      showToast('✅ സ്ഥാപനത്തിന്റെ വിവരങ്ങൾ സേവ് ചെയ്തു!');
+      showToast('സ്ഥാപനത്തിന്റെ പേര് സേവ് ചെയ്തു');
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
     }
 
     function saveEditedStudent() {
       const idx = state.students.findIndex(x => x.id === ui.editingStudent.id);
       if (idx !== -1) {
-        state.students[idx].name = document.getElementById('es-name').value;
+        state.students[idx].name = document.getElementById('es-name').value.trim() || state.students[idx].name;
         state.students[idx].cls = document.getElementById('es-cls').value;
         state.students[idx].parent = document.getElementById('es-parent').value;
         state.students[idx].whatsapp = document.getElementById('es-wa').value;
         state.students[idx].feeAmount = Number(document.getElementById('es-fee').value) || 300;
         saveState();
         ui.editingStudent = null;
-        showToast('✅ തിരുത്തലുകൾ സേവ് ചെയ്തു!');
+        showToast('വിവരങ്ങൾ സേവ് ചെയ്തു');
         render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
       }
     }
 
@@ -2480,7 +2113,7 @@
         admNo: 'ADM-' + Math.floor(100 + Math.random()*900),
         name: name,
         cls: document.getElementById('ns-cls').value,
-        parent: document.getElementById('ns-parent').value || 'Parent',
+        parent: document.getElementById('ns-parent').value || 'രക്ഷിതാവ്',
         whatsapp: document.getElementById('ns-wa').value || '8089763305',
         feeAmount: Number(document.getElementById('ns-fee').value) || 300,
         attendance: 'Present',
@@ -2494,37 +2127,19 @@
       });
       saveState();
       ui.showAddStudent = false;
-      showToast('✅ പുതിയ വിദ്യാർത്ഥിയെ ചേർത്തു!');
+      showToast('പുതിയ വിദ്യാർത്ഥിയെ ചേർത്തു');
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
     }
 
     function confirmDeleteStudent(id) {
       state.students = state.students.filter(x => x.id !== id);
       saveState();
       ui.deletingStudent = null;
-      showToast('🗑️ വിദ്യാർത്ഥിയെ നീക്കം ചെയ്തു!');
+      showToast('വിദ്യാർത്ഥിയെ നീക്കം ചെയ്തു');
       render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
     }
 
     render();
-    setTimeout(() => {
-      if (ui.showSplash) {
-        ui.showSplash = false;
-        render();
-      }
-    }, 1700);
   </script>
 </body>
 </html>
