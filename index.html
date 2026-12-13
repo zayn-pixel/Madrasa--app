@@ -13,41 +13,20 @@
   <style>
     :root {
       color-scheme: light only;
-      --bg-canvas: #f8fafc;
+      --bg-base: #eef2f6;
       --surface: #ffffff;
-      --ink-primary: #000000;
-      --ink-muted: #475569;
-      --accent: #047857;
-      --accent-soft: #ecfdf5;
+      --navy-950: #0b132b;
+      --navy-900: #1c2541;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --gold-400: #f59e0b;
     }
     html, body {
       color-scheme: light only !important;
       font-family: 'Inter', 'Noto Sans Malayalam', sans-serif;
-      background-color: #f8fafc !important;
-      color: #000000 !important;
+      background: radial-gradient(circle at 0% 0%, #e0f2fe 0%, #eef2f6 42%, #ecfdf5 100%) fixed !important;
+      color: #0f172a !important;
       -webkit-font-smoothing: antialiased;
-    }
-    table, td, th, p, span, div, h1, h2, h3, label {
-      forced-color-adjust: none;
-    }
-    /* Lock high-contrast dark ink on all light surfaces so student names are crystal clear */
-    .minimal-card, .minimal-card td, .minimal-card p.font-bold, .minimal-card p.font-extrabold, .minimal-card span.font-extrabold {
-      color: #090d16 !important;
-    }
-    .minimal-card .text-slate-500 {
-      color: #475569 !important;
-    }
-    .minimal-card .text-emerald-700, .minimal-card .text-emerald-800 {
-      color: #065f46 !important;
-    }
-    .minimal-card .text-rose-600, .minimal-card .text-rose-700 {
-      color: #be123c !important;
-    }
-    .minimal-card .text-indigo-700 {
-      color: #3730a3 !important;
-    }
-    .minimal-card .bg-slate-900, .minimal-card .bg-emerald-700, .minimal-card .bg-rose-600, .minimal-card .bg-indigo-600, .minimal-card .bg-slate-800 {
-      color: #ffffff !important;
     }
     input, select, textarea {
       color: #0f172a !important;
@@ -58,45 +37,69 @@
       color: #94a3b8 !important;
       opacity: 1;
     }
+    table, td, th, p, span, div, h1, h2, h3, label {
+      forced-color-adjust: none;
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Minimalist Apple/Linear-inspired Smooth Animations */
+    /* Rich Professional Keyframe Animations */
     @keyframes fadeSlideUp {
-      0% { opacity: 0; transform: translateY(12px); }
+      0% { opacity: 0; transform: translateY(18px); }
       100% { opacity: 1; transform: translateY(0); }
     }
-    @keyframes modalScale {
-      0% { opacity: 0; transform: scale(0.96); }
-      100% { opacity: 1; transform: scale(1); }
+    @keyframes modalSpring {
+      0% { opacity: 0; transform: scale(0.92) translateY(14px); }
+      65% { opacity: 1; transform: scale(1.01) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-    @keyframes subtlePulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.65; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
     }
-    .anim-up { animation: fadeSlideUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    .anim-d1 { animation-delay: 0.05s; }
-    .anim-d2 { animation-delay: 0.10s; }
-    .anim-d3 { animation-delay: 0.15s; }
-    .anim-modal { animation: modalScale 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @keyframes shimmerSweep {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .anim-up { animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .anim-d1 { animation-delay: 0.06s; }
+    .anim-d2 { animation-delay: 0.12s; }
+    .anim-d3 { animation-delay: 0.18s; }
+    .anim-modal { animation: modalSpring 0.34s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .anim-float { animation: floatSlow 3.5s ease-in-out infinite; }
 
+    /* Glassmorphic Pro Cards */
     .minimal-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 6px 16px -6px rgba(15, 23, 42, 0.05);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(203, 213, 225, 0.85);
+      border-radius: 20px;
+      box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.03);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease;
     }
     .minimal-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px -8px rgba(4, 120, 87, 0.12);
-      border-color: #cbd5e1;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -8px rgba(4, 120, 87, 0.14);
+      border-color: #6ee7b7;
+    }
+    .minimal-card, .minimal-card td, .minimal-card p.font-bold, .minimal-card p.font-extrabold, .minimal-card span.font-extrabold {
+      color: #0f172a !important;
+    }
+    .minimal-card .text-slate-500 { color: #475569 !important; }
+    .minimal-card .text-emerald-700, .minimal-card .text-emerald-800 { color: #047857 !important; }
+    .minimal-card .text-rose-600, .minimal-card .text-rose-700 { color: #be123c !important; }
+    .minimal-card .text-indigo-700 { color: #3730a3 !important; }
+    .minimal-card .bg-slate-900, .minimal-card .bg-emerald-700, .minimal-card .bg-rose-600, .minimal-card .bg-indigo-600, .minimal-card .bg-slate-800, .minimal-card .pro-dark-btn {
+      color: #ffffff !important;
     }
     .btn-press {
-      transition: transform 0.14s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.16s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .btn-press:hover {
+      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.18);
     }
     .btn-press:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
   </style>
 </head>
@@ -406,6 +409,9 @@
       selectedFeeMonth: '2026-12',
       salahMonth: '2026-12',
       searchQuery: '',
+      showSplash: true,
+      editMarksModalStudentId: null,
+      draftMarks: {},
       editingStudent: null,
       deletingStudent: null,
       ledgerModalStudentId: null,
@@ -428,6 +434,12 @@
     function showToast(msg) {
       ui.toast = msg;
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
       setTimeout(() => { ui.toast = ''; render(); }, 2800);
     }
 
@@ -435,6 +447,12 @@
       state.lang = lang;
       saveState();
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
     }
 
     function isPublicExamClass(cls) { return PUBLIC_EXAM_CLASSES.includes(cls); }
@@ -519,6 +537,12 @@
       });
       ui.waModalData = { phone: s.whatsapp, title: `ഫീസ് റിമൈൻഡർ — ${s.name}`, text: msg };
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
     }
 
     function sendAttendanceNotification(studentId) {
@@ -535,6 +559,12 @@
       });
       ui.waModalData = { phone: s.whatsapp, title: `ഹാജർ അറിയിപ്പ് — ${s.name} (${s.attendance})`, text: msg };
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
     }
 
     function sendEditedWhatsAppNow() {
@@ -546,6 +576,12 @@
       else window.open(url, '_blank');
       ui.waModalData = null;
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
     }
 
     function getPortalShareUrl(studentId = null) {
@@ -573,6 +609,12 @@
       };
       ui.showShareModal = false;
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
     }
 
     function copyText(text) {
@@ -868,6 +910,12 @@
             saveState();
             showToast('പഴയ ഡാറ്റ പൂർണ്ണമായി തിരിച്ചെടുത്തു');
             render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
           }
         } catch (err) {
           showToast('Invalid backup file');
@@ -881,6 +929,12 @@
         state.students = JSON.parse(JSON.stringify(DEFAULT_DATA.students));
         saveState();
         render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
       }
     }
 
@@ -909,44 +963,61 @@
       root.innerHTML = `
         ${ui.toast ? `<div class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl text-xs font-semibold tracking-wide anim-modal">${ui.toast}</div>` : ''}
 
-        <!-- Minimalist Executive Header -->
-        <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30">
+        <!-- Animated Professional Welcome Splash -->
+        ${ui.showSplash ? `
+          <div onclick="ui.showSplash=false; render()" class="fixed inset-0 z-[100] bg-gradient-to-br from-[#0b132b] via-[#1c2541] to-[#064e3b] text-white flex flex-col items-center justify-center p-6 text-center cursor-pointer">
+            <div class="w-20 h-20 rounded-3xl bg-gradient-to-tr from-amber-400 to-emerald-400 text-slate-950 flex items-center justify-center text-4xl font-extrabold shadow-2xl anim-float mb-5">
+              🕌
+            </div>
+            <span class="px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold tracking-widest uppercase text-amber-300 mb-2 anim-up">
+              Executive Madrasa ERP
+            </span>
+            <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight anim-up anim-d1">${madrasaTitle}</h1>
+            <p class="text-xs md:text-sm text-slate-300 mt-1.5 anim-up anim-d2">${state.madrasa.regNo} • ${state.madrasa.address}</p>
+            <div class="w-44 h-1.5 bg-white/15 rounded-full overflow-hidden mt-6">
+              <div class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 rounded-full w-full"></div>
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Midnight Navy & Emerald Executive Header -->
+        <header class="bg-gradient-to-r from-[#0b132b] via-[#1c2541] to-[#064e3b] text-white sticky top-0 z-30 shadow-lg border-b border-white/10">
           <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-bold text-lg shadow-sm">🕌</div>
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-400 to-emerald-400 text-slate-950 flex items-center justify-center font-extrabold text-xl shadow-md anim-float">🕌</div>
               <div>
                 <div class="flex items-center gap-2">
-                  <h1 class="font-extrabold text-base md:text-lg text-slate-900 tracking-tight leading-none">${madrasaTitle}</h1>
-                  <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">ERP</span>
+                  <h1 class="font-extrabold text-base md:text-lg text-white tracking-tight leading-none">${madrasaTitle}</h1>
+                  <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold border border-emerald-400/30">PRO</span>
                 </div>
-                <p class="text-[11px] text-slate-500 mt-1">${state.madrasa.regNo} • ${state.madrasa.address}</p>
+                <p class="text-[11px] text-slate-300 mt-1">${state.madrasa.regNo} • ${state.madrasa.address}</p>
               </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <div class="inline-flex rounded-xl bg-slate-100 p-0.5 border border-slate-200 text-xs font-semibold">
-                <button onclick="setLanguage('ml')" class="px-2.5 py-1 rounded-lg transition ${state.lang==='ml' ? 'bg-white text-slate-900 shadow-sm font-bold' : 'text-slate-500 hover:text-slate-800'}">മലയാളം</button>
-                <button onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg transition ${state.lang==='en' ? 'bg-white text-slate-900 shadow-sm font-bold' : 'text-slate-500 hover:text-slate-800'}">English</button>
+              <div class="inline-flex rounded-xl bg-white/10 p-0.5 border border-white/15 text-xs font-semibold">
+                <button onclick="setLanguage('ml')" class="px-2.5 py-1 rounded-lg transition ${state.lang==='ml' ? 'bg-amber-400 text-slate-950 shadow-sm font-extrabold' : 'text-slate-200 hover:text-white'}">മലയാളം</button>
+                <button onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg transition ${state.lang==='en' ? 'bg-amber-400 text-slate-950 shadow-sm font-extrabold' : 'text-slate-200 hover:text-white'}">English</button>
               </div>
-              <button onclick="ui.showEditMadrasa=true; render()" class="btn-press px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200">പേര് മാറ്റുക</button>
-              <button onclick="ui.showShareModal=true; render()" class="btn-press px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200">ലിങ്ക് ഷെയർ</button>
-              <button onclick="ui.isParentPortal=true; render()" class="btn-press px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm">Parent Portal →</button>
+              <button onclick="ui.showEditMadrasa=true; render()" class="btn-press px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15">✏️ പേര് മാറ്റുക</button>
+              <button onclick="ui.showShareModal=true; render()" class="btn-press px-3 py-1.5 rounded-xl bg-sky-500/25 hover:bg-sky-500/35 text-sky-200 text-xs font-semibold border border-sky-400/30">🔗 ലിങ്ക് ഷെയർ</button>
+              <button onclick="ui.isParentPortal=true; render()" class="btn-press px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-slate-950 text-xs font-extrabold shadow-md">Parent Portal →</button>
             </div>
           </div>
 
-          <!-- Clean Pill Navigation -->
-          <nav class="border-t border-slate-100 bg-slate-50/70 overflow-x-auto no-scrollbar">
+          <!-- Sleek Glass Pill Navigation -->
+          <nav class="border-t border-white/10 bg-black/25 backdrop-blur-md overflow-x-auto no-scrollbar">
             <div class="max-w-7xl mx-auto px-4 flex gap-1.5 py-2 text-xs font-semibold whitespace-nowrap">
               ${[
-                ['dashboard', 'ഡാഷ്‌ബോർഡ് & Scoreboards'],
-                ['students', 'കുട്ടികൾ & ലീവ് (1–+2)'],
-                ['fees', 'ഫീസ് (Advance & Pending)'],
-                ['exams', 'പരീക്ഷ & വിഷയങ്ങൾ'],
-                ['salah', 'നിസ്കാര ചാർട്ട് & Scoreboard'],
-                ['promotion', 'ക്ലാസ്സ് കയറ്റം & Alumni'],
-                ['templates', 'നോട്ടിഫിക്കേഷൻ & ഉസ്താദുമാർ']
+                ['dashboard', '📊 ഡാഷ്‌ബോർഡ് & Scoreboards'],
+                ['students', '🎓 കുട്ടികൾ & ലീവ് (1–+2)'],
+                ['fees', '💰 ഫീസ് (Advance & Pending)'],
+                ['exams', '📝 പരീക്ഷ & മാർക്ക് എഡിറ്റ്'],
+                ['salah', '🕌 നിസ്കാര ചാർട്ട് & Scoreboard'],
+                ['promotion', '🎖️ ക്ലാസ്സ് കയറ്റം & Alumni'],
+                ['templates', '🔔 നോട്ടിഫിക്കേഷൻ & ഉസ്താദുമാർ']
               ].map(([id, label]) => `
-                <button onclick="ui.activeTab='${id}'; render()" class="btn-press px-3.5 py-1.5 rounded-full transition ${ui.activeTab === id ? 'bg-emerald-700 text-white font-bold shadow-sm' : 'text-slate-600 hover:bg-slate-200/70 hover:text-slate-900'}">${label}</button>
+                <button onclick="ui.activeTab='${id}'; render()" class="btn-press px-3.5 py-1.5 rounded-full transition ${ui.activeTab === id ? 'bg-emerald-500 text-slate-950 font-extrabold shadow-md' : 'text-slate-200 hover:bg-white/10 hover:text-white'}">${label}</button>
               `).join('')}
             </div>
           </nav>
@@ -1160,6 +1231,7 @@
                           </td>
                           <td class="p-3">
                             <div class="flex flex-wrap gap-1.5">
+                              <button onclick="openEditMarksModal('${s.id}')" class="btn-press pro-dark-btn px-2.5 py-1 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg font-bold">✏️ Marks</button>
                               <button onclick="ui.editingStudent=JSON.parse(JSON.stringify(state.students.find(x=>x.id==='${s.id}'))); render()" class="btn-press px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg font-semibold">Edit</button>
                               <button onclick="sharePortalWhatsApp('${s.id}')" class="btn-press px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded-lg font-semibold">Link</button>
                               <button onclick="ui.deletingStudent=state.students.find(x=>x.id==='${s.id}'); render()" class="btn-press px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg font-semibold">Delete</button>
@@ -1276,7 +1348,10 @@
                         <span class="px-2 py-0.5 rounded-md text-xs font-bold ${isPublicExamClass(s.cls) ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-800'}">${s.cls}</span>
                         ${isPublicExamClass(s.cls) ? '<span class="text-[11px] font-bold text-indigo-700">പൊതുപരീക്ഷ</span>' : ''}
                       </div>
-                      <button onclick="sharePortalWhatsApp('${s.id}')" class="btn-press px-3 py-1 bg-emerald-700 text-white rounded-lg text-xs font-bold">Send Result Link</button>
+                      <div class="flex flex-wrap gap-1.5">
+                        <button onclick="openEditMarksModal('${s.id}')" class="btn-press pro-dark-btn px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-extrabold shadow-sm">✏️ മാർക്കുകൾ എഡിറ്റ് ചെയ്യുക</button>
+                        <button onclick="sharePortalWhatsApp('${s.id}')" class="btn-press pro-dark-btn px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold">📲 Send Result</button>
+                      </div>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
                       ${state.subjects.map(sub => {
@@ -1473,6 +1548,80 @@
             </div>
           ` : ''}
         </main>
+
+        <!-- DEDICATED PROFESSIONAL SUBJECT-WISE MARKS EDITOR MODAL -->
+        ${ui.editMarksModalStudentId ? (() => {
+          const ms = state.students.find(x => x.id === ui.editMarksModalStudentId);
+          if (!ms) return '';
+          let totalObtained = 0;
+          const maxTotal = state.subjects.length * 100;
+          state.subjects.forEach(sub => {
+            totalObtained += (Number(ui.draftMarks[sub]) || 0);
+          });
+          const pct = maxTotal > 0 ? Math.round((totalObtained / maxTotal) * 100) : 0;
+          const overallGrade = getSubjectGrade(pct);
+
+          return `
+          <div class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="anim-modal bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200">
+              <!-- Modal Gradient Header -->
+              <div class="bg-gradient-to-r from-[#0b132b] via-[#1c2541] to-[#064e3b] text-white p-5">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider">Subject-Wise Marks Editor</span>
+                    <h3 class="font-extrabold text-lg mt-1">${ms.name}</h3>
+                    <p class="text-xs text-slate-300">${ms.cls} • രക്ഷിതാവ്: ${ms.parent}</p>
+                  </div>
+                  <div class="text-right bg-white/10 px-3.5 py-2 rounded-2xl border border-white/15">
+                    <p class="text-[10px] uppercase text-slate-300 font-bold">Total & Grade</p>
+                    <p class="text-lg font-extrabold text-amber-300">${totalObtained}/${maxTotal} (${overallGrade.grade})</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Subject Marks Form Body -->
+              <div class="p-5 max-h-[62vh] overflow-y-auto space-y-3">
+                <p class="text-xs text-slate-500 font-medium">ഓരോ വിഷയത്തിന്റെയും മാർക്ക് (0 മുതൽ 100 വരെ) നൽകുക. ഗ്രേഡ് തനിയെ അപ്ഡേറ്റ് ആകും:</p>
+                ${state.subjects.map(sub => {
+                  const val = ui.draftMarks[sub] ?? 0;
+                  const gr = getSubjectGrade(val);
+                  const isFail = gr.grade === 'Failed';
+                  return `
+                    <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-3">
+                      <div class="flex-1">
+                        <p class="font-bold text-sm text-slate-900">${sub}</p>
+                        <p class="text-[11px] text-slate-500">${gr.remark || 'Out of 100'}</p>
+                      </div>
+                      <div class="flex items-center gap-2.5">
+                        <input
+                          type="number"
+                          min="0"
+                          max="100"
+                          value="${val}"
+                          oninput="updateDraftMark('${sub}', this.value)"
+                          class="w-20 px-3 py-2 border-2 border-slate-300 focus:border-emerald-600 rounded-xl text-sm font-extrabold text-center shadow-xs"
+                        />
+                        <span class="w-14 text-center py-1.5 rounded-xl text-xs font-extrabold ${isFail ? 'bg-rose-100 text-rose-700 border border-rose-200' : 'bg-emerald-100 text-emerald-900 border border-emerald-200'}">
+                          ${gr.grade}
+                        </span>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Modal Footer -->
+              <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-600">ശരാശരി (Percentage): <b class="text-slate-900">${pct}%</b></span>
+                <div class="flex gap-2">
+                  <button onclick="ui.editMarksModalStudentId=null; render()" class="btn-press px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-xl text-xs font-bold">Cancel</button>
+                  <button onclick="saveDraftMarks('${ms.id}')" class="btn-press px-5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-extrabold shadow-md">💾 മാർക്കുകൾ Save ചെയ്യുക</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          `;
+        })() : ''}
 
         <!-- MODALS -->
         ${ui.advancePayStudentId ? (() => {
@@ -1887,12 +2036,24 @@
       const unpaid = FEE_MONTHS.slice(0, DUE_UP_TO_INDEX + 1).filter(m => !ledger[m.key] || !ledger[m.key].paid).map(m => m.key);
       ui.advanceSelectedMonths = unpaid.length ? unpaid : [ui.selectedFeeMonth];
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
     }
 
     function toggleAdvanceMonth(mKey) {
       if (ui.advanceSelectedMonths.includes(mKey)) ui.advanceSelectedMonths = ui.advanceSelectedMonths.filter(x => x !== mKey);
       else ui.advanceSelectedMonths.push(mKey);
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
     }
 
     function saveAdvancePayment(studentId) {
@@ -1908,6 +2069,12 @@
       ui.advancePayStudentId = null;
       showToast('ഫീസ് വിവരങ്ങൾ സേവ് ചെയ്തു');
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
     }
 
     function toggleAttendance(id) {
@@ -1936,6 +2103,12 @@
       saveState();
       showToast('ലീവ് രേഖപ്പെടുത്തി');
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
     }
 
     function submitParentLeaveReason(studentId) {
@@ -1947,6 +2120,12 @@
       saveState();
       showToast('കാരണം രേഖപ്പെടുത്തി');
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
     }
 
     function addNewSubject() {
@@ -1957,6 +2136,12 @@
       saveState();
       showToast('പുതിയ വിഷയം ചേർത്തു');
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
     }
 
     function renameSubject(idx, newName) {
@@ -1971,6 +2156,12 @@
       saveState();
       showToast('വിഷയം അപ്ഡേറ്റ് ചെയ്തു');
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
     }
 
     function deleteSubject(idx) {
@@ -1978,6 +2169,38 @@
       state.subjects.splice(idx, 1);
       state.students.forEach(s => { delete s.marks[oldName]; });
       saveState();
+      render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
+    }
+
+    function openEditMarksModal(studentId) {
+      const s = state.students.find(x => x.id === studentId);
+      if (!s) return;
+      ui.editMarksModalStudentId = studentId;
+      ui.draftMarks = { ...(s.marks || {}) };
+      state.subjects.forEach(sub => {
+        if (ui.draftMarks[sub] === undefined) ui.draftMarks[sub] = 0;
+      });
+      render();
+    }
+
+    function updateDraftMark(sub, val) {
+      ui.draftMarks[sub] = Math.max(0, Math.min(100, Number(val) || 0));
+      render();
+    }
+
+    function saveDraftMarks(studentId) {
+      const s = state.students.find(x => x.id === studentId);
+      if (!s) return;
+      s.marks = { ...ui.draftMarks };
+      saveState();
+      ui.editMarksModalStudentId = null;
+      showToast('✅ മാർക്കുകൾ വിജയകരമായി സേവ് ചെയ്തു!');
       render();
     }
 
@@ -1998,6 +2221,12 @@
         saveState();
         showToast('നിസ്കാര വിവരം സേവ് ചെയ്തു');
         render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
       }
     }
 
@@ -2011,6 +2240,12 @@
         saveState();
         showToast(`${s.name} Alumni വിഭാഗത്തിലേക്ക് മാറ്റി`);
         render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
         return;
       }
       const cIdx = CLASSES.indexOf(s.cls);
@@ -2019,6 +2254,12 @@
         saveState();
         showToast(`${s.name} → ${s.cls}`);
         render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
       }
     }
 
@@ -2040,6 +2281,12 @@
       saveState();
       showToast(`${promotedCount} പേർക്ക് ക്ലാസ്സ് കയറ്റവും ${alumniCount} പേരെ Alumni-യിലേക്കും മാറ്റി`);
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
     }
 
     function deleteAlumni(id) { state.alumni = state.alumni.filter(x => x.id !== id); saveState(); render(); }
@@ -2062,6 +2309,12 @@
       ui.showUstadModal = false;
       showToast('ഉസ്താദിന്റെ വിവരങ്ങൾ സേവ് ചെയ്തു');
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
     }
 
     function deleteUstad(id) { state.ustads = state.ustads.filter(x => x.id !== id); saveState(); render(); }
@@ -2074,6 +2327,12 @@
       saveState();
       showToast('Templates സേവ് ചെയ്തു');
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
     }
 
     function saveMadrasaInfo() {
@@ -2086,6 +2345,12 @@
       ui.showEditMadrasa = false;
       showToast('സ്ഥാപനത്തിന്റെ പേര് സേവ് ചെയ്തു');
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
     }
 
     function saveEditedStudent() {
@@ -2100,6 +2365,12 @@
         ui.editingStudent = null;
         showToast('വിവരങ്ങൾ സേവ് ചെയ്തു');
         render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
       }
     }
 
@@ -2129,6 +2400,12 @@
       ui.showAddStudent = false;
       showToast('പുതിയ വിദ്യാർത്ഥിയെ ചേർത്തു');
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
     }
 
     function confirmDeleteStudent(id) {
@@ -2137,9 +2414,21 @@
       ui.deletingStudent = null;
       showToast('വിദ്യാർത്ഥിയെ നീക്കം ചെയ്തു');
       render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
     }
 
     render();
+    setTimeout(() => {
+      if (ui.showSplash) {
+        ui.showSplash = false;
+        render();
+      }
+    }, 1500);
   </script>
 </body>
 </html>
